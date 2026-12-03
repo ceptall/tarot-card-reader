@@ -252,6 +252,7 @@
     午: "fire", 未: "earth", 申: "metal", 酉: "metal", 戌: "earth", 亥: "water",
   };
   const FLOW = ["wood", "fire", "earth", "metal", "water"]; // 상생
+  const el = (k) => ELEMENT_INFO[k];
   const CONTROLS = { wood: "earth", earth: "water", water: "fire", fire: "metal", metal: "wood" };
 
   function relWord(a, b) {
@@ -377,16 +378,12 @@
       pae: "눌리는 기운이 있어요. 큰 결정보다 정리와 점검이 좋아요. 말 한마디를 아끼면 손해가 줄어요.",
     }[rel.t];
 
-    const elName = (k) => ELEMENT_INFO[k].n;
-
     // 오늘의 세부 운
     const r2 = rng(hash(`${seed}-detail`));
     const domain = (base, lo, hi) => clamp(base + Math.floor(r2() * (hi - lo)) - Math.floor((hi - lo) / 2), 15, 98);
     const love = domain(score, -12, 14);
     const money = domain(score, -16, 10);
     const work = domain(score, -8, 16);
-
-    const el = (k) => ELEMENT_INFO[k];
 
     return {
       lunar, solar, ec, pillars, pct, cnt, total, info, dayGan,
@@ -400,6 +397,7 @@
     try {
       s = calcSaju();
     } catch (e) {
+      console.error(e);
       toast("날짜를 확인해 주세요 (음력 윤달 여부 포함)");
       return;
     }

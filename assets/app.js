@@ -253,6 +253,8 @@
   };
   const FLOW = ["wood", "fire", "earth", "metal", "water"]; // 상생
   const el = (k) => ELEMENT_INFO[k];
+  const ZODIAC = { 子: "쥐", 丑: "소", 寅: "호랑이", 卯: "토끼", 辰: "용", 巳: "뱀", 午: "말", 未: "양", 申: "원숭이", 酉: "닭", 戌: "개", 亥: "돼지" };
+  const XZ = { 白羊: "양자리", 金牛: "황소자리", 双子: "쌍둥이자리", 巨蟹: "게자리", 狮子: "사자자리", 处女: "처녀자리", 天秤: "천칭자리", 天蝎: "전갈자리", 射手: "사수자리", 摩羯: "염소자리", 水瓶: "물병자리", 双鱼: "물고기자리" };
   const CONTROLS = { wood: "earth", earth: "water", water: "fire", fire: "metal", metal: "wood" };
 
   function relWord(a, b) {
@@ -428,9 +430,9 @@
         <div class="pillars">${pillarHtml}</div>
         <div class="tagline">
           <span>${s.solar.getYear()}년 ${s.solar.getMonth()}월 ${s.solar.getDay()}일 (양력)</span>
-          <span>음력 ${s.lunar.getMonthInChinese()}월 ${s.lunar.getDayInChinese()}</span>
-          <span>띠 ${s.lunar.getYearShengXiao()}</span>
-          <span>별자리 ${s.solar.getXingZuo()}</span>
+          <span>음력 ${Math.abs(s.lunar.getMonth())}월 ${s.lunar.getDay()}일${s.lunar.getMonth() < 0 ? " (윤달)" : ""}</span>
+          <span>띠 ${ZODIAC[s.lunar.getYearShengXiao()] || s.lunar.getYearShengXiao()}</span>
+          <span>별자리 ${XZ[s.solar.getXingZuo()] || s.solar.getXingZuo()}</span>
         </div>
         <p style="margin-top:12px;font-size:12px;color:var(--muted)">
           ${p.filter((x) => x.known).map((x) => `${x.pos}주 ${x.gan}${x.zhi}(${x.na})`).join(" · ")}

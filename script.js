@@ -259,11 +259,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function generateOverallFortune(c1, c2, c3) {
-        // A simple logic to combine keywords for a more "unique" reading
-        const part1 = c1.future.split('.')[0];
+        // A simple logic to combine keywords for a more "unique" reading.
+        // Each card text is already a complete sentence, so the parts are joined
+        // with connectives (…합니다. 특히 …) instead of being glued to a particle
+        // such as "…습니다의 기운이 강하며".
+        const part1 = c1.future.split('.')[0].trim();
         const part2 = c2.name.split('(')[0].trim();
-        const part3 = c3.love.split('.')[0];
+        const part3 = c3.love.split('.')[0].trim();
 
-        return `${part1}의 기운이 강하며, 특히 ${part2} 카드의 영향으로 ${part3}에 좋은 기운이 있습니다. 전반적으로 긍정적인 변화를 기대해 볼 수 있는 하루입니다.`;
+        return `${part1}. 특히 ${part2} 카드의 기운이 더해져 ${part3}. 전반적으로 긍정적인 변화를 기대해 볼 수 있는 하루입니다.`;
     }
 });

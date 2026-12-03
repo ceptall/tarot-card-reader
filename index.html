@@ -1,36 +1,121 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3카드 타로 운세</title>
-    <meta name="description" content="타로 카드 3장으로 오늘의 운세와 인연운, 앞으로 생길 일을 확인해보세요.">
-    <meta property="og:title" content="3카드 타로 운세">
-    <meta property="og:description" content="타로 카드 3장으로 오늘의 운세와 인연운, 앞으로 생길 일을 확인해보세요.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://ceptall.github.io/tarot-card-reader/">
-    <meta property="og:site_name" content="3카드 타로 운세">
-    <meta property="og:locale" content="ko_KR">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="3카드 타로 운세">
-    <meta name="twitter:description" content="타로 카드 3장으로 오늘의 운세와 인연운, 앞으로 생길 일을 확인해보세요.">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>타로 &amp; 만세력 사주 | 오늘의 운세</title>
+  <meta name="description" content="3장의 타로 카드로 연애운·금전운·직장운을 읽고, 만세력으로 사주팔자와 오행, 오늘의 운세·행운 컬러까지 확인하세요." />
+  <meta name="theme-color" content="#0b0b16" />
+  <link rel="canonical" href="https://ceptall.github.io/tarot-card-reader/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="타로 &amp; 만세력 사주 | 오늘의 운세" />
+  <meta property="og:description" content="3카드 타로로 오늘의 연애운·금전운·직장운을, 만세력으로 내 사주팔자와 오늘의 기운을." />
+  <meta property="og:image" content="https://ceptall.github.io/tarot-card-reader/images/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://ceptall.github.io/tarot-card-reader/" />
+  <meta property="og:site_name" content="타로 &amp; 만세력 사주" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="타로 &amp; 만세력 사주 | 오늘의 운세" />
+  <meta name="twitter:description" content="3카드 타로로 오늘의 운세를, 만세력으로 내 사주팔자를." />
+  <meta name="twitter:image" content="https://ceptall.github.io/tarot-card-reader/images/og.png" />
+
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <div class="container my-5 text-center">
-        <h1 class="display-4 text-white">3카드 타로 운세</h1>
-        <p class="lead text-white-50">당신의 운명을 확인해보세요.</p>
-        <button id="draw-button" class="btn btn-outline-light btn-lg my-4">카드 뽑기</button>
-        <div id="card-area" class="row justify-content-center g-4">
-            <!-- 카드가 여기에 표시됩니다. -->
-        </div>
-        <div id="result-area" class="mt-5 text-start">
-            <!-- 운세 결과가 여기에 표시됩니다. -->
-        </div>
-    </div>
+  <main class="app">
+    <header class="brand">
+      <span class="brand-mark"><span class="dot">🔮</span>타로 &amp; 사주</span>
+      <span class="brand-sub">mystic lab</span>
+    </header>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="script.js"></script>
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-tab="tarot" type="button" role="tab">🃏 3카드 타로</button>
+      <button class="tab" data-tab="saju" type="button" role="tab">🔮 만세력 사주</button>
+    </nav>
+
+    <!-- ============== TAROT ============== -->
+    <section id="tab-tarot" class="screen">
+      <span class="pill">오늘의 3카드 리딩</span>
+      <h1>세 장의 카드가<br /><em>오늘</em>을 말해요</h1>
+      <p class="lead">마음을 비우고 카드를 넘겨보세요. 마음 · 흐름 · 결과의 세 장으로 오늘의 연애운·금전운·직장운을 읽어드려요.</p>
+
+      <div class="spread">
+        <div class="spread-row" id="spread-row"></div>
+      </div>
+
+      <button class="btn btn-primary" id="draw-btn" type="button">카드 뽑기</button>
+      <p class="note">카드는 22장 메이저 아르카나에서 무작위로 뽑아요. 역방향 카드도 나올 수 있어요.</p>
+
+      <div id="tarot-result"></div>
+      <footer class="foot">
+        타로 &amp; 만세력 사주<br />
+        결과는 재미와 성찰을 위한 것이며, 중요한 결정의 근거는 아니에요.
+      </footer>
+    </section>
+
+    <!-- ============== SAJU ============== -->
+    <section id="tab-saju" class="screen hidden">
+      <span class="pill">만세력 · 오늘의 운세</span>
+      <h1>내 사주팔자와<br /><em>오늘의 기운</em></h1>
+      <p class="lead">생년월일시를 입력하면 사주팔자(년·월·일·시), 오행 비율, 일간 성격과 오늘의 운세를 계산해드려요.</p>
+
+      <div class="form-card" style="margin-top:18px">
+        <div class="field">
+          <label>달력</label>
+          <div class="seg" id="cal-seg">
+            <button type="button" class="on" data-cal="solar">양력</button>
+            <button type="button" data-cal="lunar">음력</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>생년월일</label>
+          <div class="selects">
+            <select id="sel-year" aria-label="년"></select>
+            <select id="sel-month" aria-label="월"></select>
+            <select id="sel-day" aria-label="일"></select>
+          </div>
+          <label class="hint" id="leap-wrap" style="display:none;margin-top:8px">
+            <input type="checkbox" id="chk-leap" /> 윤달(윤년의 반복된 달)이에요
+          </label>
+        </div>
+
+        <div class="field">
+          <label>태어난 시간</label>
+          <select id="sel-hour" aria-label="시간"></select>
+          <p class="hint">시간을 모르면 ‘모름’을 골라주세요. 시주를 제외하고 계산해요.</p>
+        </div>
+
+        <div class="field" style="margin-bottom:4px">
+          <label>이름 (선택)</label>
+          <input type="text" id="inp-name" placeholder="예: 의재" maxlength="10" />
+        </div>
+      </div>
+
+      <div style="margin-top:14px">
+        <button class="btn btn-primary" id="saju-btn" type="button">사주 보기</button>
+      </div>
+
+      <div id="saju-result"></div>
+      <footer class="foot">
+        사주 계산은 lunar-javascript(만세력 라이브러리)로 양력·음력 변환과 사주팔자를 계산합니다.<br />
+        결과는 재미로 보는 운세예요.
+      </footer>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.7.8/lunar.js"></script>
+  <script src="assets/art.js?v=1"></script>
+  <script src="assets/data.js?v=1"></script>
+  <script src="assets/app.js?v=1"></script>
 </body>
 </html>

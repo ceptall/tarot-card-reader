@@ -162,16 +162,20 @@
     <stop offset="0" stop-color="#2a2148"/><stop offset=".5" stop-color="#171129"/><stop offset="1" stop-color="#2d2350"/>
   </linearGradient>
 </defs>
-<rect width="200" height="320" fill="url(#${id})"/>
+<rect width="200" height="320" rx="14" fill="url(#${id})"/>
 <rect x="7" y="7" width="186" height="306" rx="12" fill="none" stroke="${GOLD}" stroke-width="1.2" opacity=".55"/>
 <rect x="13" y="13" width="174" height="294" rx="9" fill="none" stroke="${GOLD}" stroke-width="0.7" opacity=".3"/>
 <circle cx="100" cy="150" r="52" fill="none" stroke="${GOLD}" stroke-width="1" opacity=".45"/>
 <circle cx="100" cy="150" r="40" fill="none" stroke="${GOLD}" stroke-width="0.7" opacity=".3"/>
 <path d="M100 108l6 36 36 6-36 6-6 36-6-36-36-6 36-6z" fill="none" stroke="${GOLD_SOFT}" stroke-width="1.6" opacity=".9"/>
 <circle cx="100" cy="150" r="5" fill="none" stroke="${GOLD_SOFT}" stroke-width="1.2" opacity=".8"/>
-<g stroke="${GOLD}" stroke-width="0.8" opacity=".35">
+<g stroke="${GOLD}" stroke-width="0.6" opacity=".22">
   <path d="M22 48h156M22 252h156"/>
   <path d="M22 40c0 4 4 8 8 8M178 40c0 4-4 8-8 8M22 260c0-4 4-8 8-8M178 260c0-4-4-8-8-8"/>
+  <path d="M0 0l40 40M200 320l-40-40M200 0l-40 40M0 320l40-40" />
+</g>
+<g stroke="${GOLD}" stroke-width="0.5" opacity=".14">
+  <path d="M40 20l-20 20M200 300l-20 20M160 0l-20 20M20 320l20-20"/>
 </g>
 <g fill="${GOLD_SOFT}" opacity=".7">
   <circle cx="42" cy="84" r="1.4"/><circle cx="158" cy="96" r="1.2"/><circle cx="60" cy="230" r="1.2"/>
@@ -189,7 +193,7 @@
     <stop offset="0" stop-color="#1d1838"/><stop offset=".55" stop-color="#141026"/><stop offset="1" stop-color="#221a3f"/>
   </linearGradient>
 </defs>
-<rect width="200" height="320" fill="url(#${id})"/>
+<rect width="200" height="320" rx="14" fill="url(#${id})"/>
 <rect x="6" y="6" width="188" height="308" rx="12" fill="none" stroke="${GOLD}" stroke-width="1.4" opacity=".8"/>
 <rect x="12" y="12" width="176" height="296" rx="9" fill="none" stroke="${GOLD}" stroke-width="0.6" opacity=".35"/>
 <g transform="${c.rev ? "rotate(180 100 160)" : ""}">

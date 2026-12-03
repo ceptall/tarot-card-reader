@@ -65,10 +65,12 @@
 
   function renderSlots() {
     $("#spread-row").innerHTML = POS.map(
-      (p, i) => `<div class="card-slot unknown" data-i="${i}">
-        <div class="card3d" style="--d:${i * 0.12}s">
-          <div class="face back">${CardArt.cardBack()}</div>
-          <div class="face front" data-front="${i}"></div>
+      (p, i) => `<div class="slot-col">
+        <div class="card-slot unknown" data-i="${i}">
+          <div class="card3d" style="--d:${i * 0.12}s">
+            <div class="face back">${CardArt.cardBack()}</div>
+            <div class="face front" data-front="${i}"></div>
+          </div>
         </div>
         <div class="slot-label">${p.k}<b>${p.d}</b></div>
       </div>`

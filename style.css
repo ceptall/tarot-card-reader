@@ -257,6 +257,10 @@ h1 em {
   grid-template-columns: repeat(3, 1fr);
   gap: 9px;
 }
+.slot-col {
+  display: flex;
+  flex-direction: column;
+}
 .card-slot {
   position: relative;
   aspect-ratio: 5 / 8.2;

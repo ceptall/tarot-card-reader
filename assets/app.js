@@ -92,7 +92,7 @@
     for (let i = 0; i < 3; i++) {
       const idx = Math.floor(Math.random() * pool.length);
       const c = pool.splice(idx, 1)[0];
-      picked.push({ card: c, rev: Math.random() < 0.35 });
+      picked.push({ card: c, rev: Math.random() < 0.3 });
     }
     tarot.cards = picked;
 
@@ -121,13 +121,13 @@
   }
 
   function domainScore(key) {
-    const W = [1.0, 1.25, 1.5];
+    const W = [0.9, 1.05, 1.2];
     let s = 50;
     tarot.cards.forEach((c, i) => {
       const e = (c.card.e[key] || 0) * (c.rev ? -1 : 1);
-      s += e * W[i] * 7.5;
+      s += e * W[i] * 5.4;
     });
-    return clamp(Math.round(s), 16, 97);
+    return clamp(Math.round(s), 26, 95);
   }
 
   function scoreLabel(v) {

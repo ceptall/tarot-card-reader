@@ -198,7 +198,7 @@
 <rect x="12" y="12" width="176" height="296" rx="9" fill="none" stroke="${GOLD}" stroke-width="0.6" opacity=".35"/>
 <g transform="${c.rev ? "rotate(180 100 160)" : ""}">
   <text x="100" y="40" text-anchor="middle" font-family="Gowun Batang, serif" font-size="16" fill="${GOLD}" letter-spacing="2">${c.num}</text>
-  <g transform="translate(50 78)">${sym}</g>
+  <g transform="translate(31 72) scale(1.38)">${sym}</g>
   <text x="100" y="264" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="15" font-weight="700" fill="${GOLD_SOFT}" letter-spacing="1">${c.name}</text>
   <text x="100" y="282" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="7.5" fill="${GOLD}" opacity=".65" letter-spacing="1.6">${c.en.toUpperCase()}</text>
 </g>

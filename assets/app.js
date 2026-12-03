@@ -290,10 +290,11 @@
     let html = "";
     for (let i = now; i >= 1925; i--) html += `<option value="${i}">${i}년</option>`;
     y.innerHTML = html;
-    y.value = 1990;
+    y.value = 1996;
     m.innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">${i + 1}월</option>`).join("");
-    m.value = 1;
+    m.value = 5;
     fillDays();
+    d.value = 15;
     d.addEventListener("change", fillDays);
     m.addEventListener("change", fillDays);
     y.addEventListener("change", fillDays);

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>pro store check</title>
+<meta name="robots" content="noindex"></head>
+<body style="font-family:sans-serif;padding:24px">
+<p id="out">…</p>
+<p><a id="link" href="./?cb=store">앱 열기</a></p>
+<script>
+(function () {
+  var KEY = "ceptall_pro_purchase_v1";
+  var clear = /clear/.test(location.search);
+  try {
+    if (clear) localStorage.removeItem(KEY);
+    else localStorage.setItem(KEY, JSON.stringify({
+      code: "cs_test_5bdemo000000000", sessionId: "cs_test_5bdemo000000000",
+      product: "타로 & 사주 심화 리포트", at: new Date().toISOString()
+    }));
+    document.getElementById("out").textContent = clear ? "cleared" : "written";
+  } catch (e) {
+    document.getElementById("out").textContent = "error: " + e.message;
+  }
+})();
+</script>
+</body></html>

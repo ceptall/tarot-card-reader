@@ -1,0 +1,208 @@
+{
+ "chart": {
+  "titleName": "{name}'s chart and key element",
+  "titlePlain": "Your chart and key element",
+  "lead": "The day master is {gan} ({el}), the center of this chart. The energy that supports you is {support}%, {phrase}, so {body} That makes the key element {yong} and the supporting element {hui}.",
+  "phrase": {
+   "strong": "generous (a strong chart)",
+   "weak": "thin (a weak chart)",
+   "balanced": "close to balanced"
+  },
+  "body": {
+   "strong": "you produce results by spending strength outward — work, money, expression — and letting go serves you better than adding more.",
+   "weak": "you need to fill your own strength first — learning, people, rest — and then work and relationships steady.",
+   "balanced": "shifting where you spend it as the situation changes keeps the balance."
+  },
+  "unknown": "time unknown",
+  "noHour": "hour left out"
+ },
+ "balance": {
+  "title": "Element balance",
+  "p": "The strongest element is {strong} ({sp}%), the weakest is {weak} ({wp}%). {gi} Filling the missing {weakFull} together with the supporting element helps, and the remedies below are chosen around the key element {yongFull}.",
+  "giDayGan": "The same {gi} as the day master is packed in excess, so energy only circulates inward. Watch the pattern of looking after yourself while the real need goes untouched.",
+  "giStrong": "The unfavorable {gi} sits strongly here, so in years when it enters, the same mistakes tend to repeat.",
+  "giOk": "The strong element is not excessive, so daily habits can restore balance well."
+ },
+ "dayunSec": {
+  "title": "10-year cycles",
+  "head": "The larger arc"
+ },
+ "yearSec": {
+  "title": "Annual luck · {y1} / {y2}"
+ },
+ "fieldSec": {
+  "title": "Detail by area",
+  "meter": "Energy index",
+  "point": "energy"
+ },
+ "remedySec": {
+  "title": "Remedies · strengthening {el}",
+  "head": "How to strengthen {el}",
+  "intro": "This chart is most comfortable when {el} energy comes in. The items below are only things you can start today.",
+  "avoidTip": "{avoid} scatters your energy further. Especially on days when {gi} is strong (see annual luck), postpone it once more.",
+  "labels": {
+   "color": "Lucky color",
+   "dir": "Lucky direction",
+   "nums": "Lucky numbers",
+   "time": "Good hours",
+   "season": "Season of this energy",
+   "food": "Food",
+   "place": "Space · objects"
+  }
+ },
+ "fineprintSaju": "The deep report is built on the chart calculated with lunar-javascript and a key-element summary from the eokbu (support-and-suppress) method. The same birth date can give a different cycle direction and starting point depending on birth time and gender. Results are for fun and reflection, not a basis for medical, investment or legal decisions.",
+ "tarotDeep": {
+  "sub": "Three cards spoke of today's flow; two more reveal <b>what is blocking it</b> and <b>where to move</b>. The extra two were drawn fresh so they don't repeat the first three.",
+  "summaryHead": "Overall reading",
+  "obstTag": "core obstacle",
+  "adviceTag": "hidden advice",
+  "obstMain": "<b>{name}{rev} — the core obstacle.</b> {text} This card appearing as {posD} means the block is not outside but {root}.",
+  "rootRev": "a feeling not yet sorted",
+  "rootUp": "the way you are holding on",
+  "advMain": "<b>{name}{rev} — hidden advice.</b> {text} Overlay this card on the conclusion the three cards gave ({last}) and {advice}",
+  "advRev": "stepping back now is the answer rather than pushing.",
+  "advUp": "moving first, even a little, is the answer.",
+  "overall": {
+   "high": "The overall energy is good. Good flows make it easy to skip a check, so look once before deciding.",
+   "mid": "A fairly even day. Spend it steadying what you are doing rather than making big changes.",
+   "low": "Slowing down pays today. Postpone important decisions and spend the time sorting and checking."
+  },
+  "ratioTitle": "Upright and reversed, and the keywords",
+  "ratioPos": "{n} upright",
+  "ratioRev": "{n} reversed",
+  "ratioTotal": "overall {n}",
+  "ratioText": [
+   "Only {n} reversed. The cards mostly face forward, which says you don't need to change direction much. It isn't fully comfortable either, so check the one thing that needs checking and move.",
+   "Three upright, two reversed — half flowing, half catching. Put your weight on the side that flows, and don't decide today on the side that catches. Especially, hold back one beat in the area the reversed cards point at.",
+   "Three are reversed. There is more to stop and check now than to push. Cut today's goals down and spend the time finishing what is already open.",
+   "With {n} reversed, most are turned over. The cards point to clearing and letting go rather than starting something new. Postponing decisions to tomorrow is enough."
+  ],
+  "kwRepeat": "The keywords of this reading are <b>{top}</b>. In particular <b>{rep}</b> appears in more than one card. The more a word repeats, the more it is the center of your situation now.",
+  "kwScatter": "The keywords of this reading are <b>{top}</b>. They are scattered rather than overlapping. It's a day for running several things in parallel rather than focusing on one.",
+  "balanceTitle": "Balance with all five cards",
+  "balanceNote": "Recalculated with the two extra cards included — the numbers now reflect what is blocking you, not just the first three.",
+  "combiTitle": "Card combinations",
+  "combiHead": "The {roleA}, {a}, and the {roleB}, {b} — {orient}",
+  "combiOrientBoth": "both upright.",
+  "combiOrientBothRev": "both reversed.",
+  "combiOrientMixed": "one upright, one reversed.",
+  "combiAdviceBoth": "Conclusion and advice point the same way. That says the path is right, so don't overcorrect; add one small action.",
+  "combiAdviceBothRev": "Both conclusion and advice are turned over. Rather than forcing the outcome, clearing the board once and resetting is faster.",
+  "combiAdviceARev": "The conclusion is blocked while the advice card has the door open. Don't grab at the outcome; do the small action the advice points to first.",
+  "combiAdviceAUp": "The conclusion is open but the advice has no weight behind it. Don't leave a good flow there; turn it into one concrete step so the result stays.",
+  "combiObstBoth": "Mind and obstacle face the same way. So it's easy to push on without stopping — and easy to walk past the obstacle. Set one thing to check today.",
+  "combiObstBothRev": "The hesitation inside and the actual obstacle come from the same root. Instead of looking outside for the cause, handle the one thing you are postponing and both cards release.",
+  "combiObstARev": "The mind is tired already while the obstacle still has room to move. Recover your energy first, then touch it and the result changes.",
+  "combiObstAUp": "The mind is full while the obstacle catches your ankle. Don't push on willpower alone; spend time first removing one blocker.",
+  "combiBridge": "The middle card, {name}, is the bridge between the two pairs. {text}",
+  "roleMind": "mind card",
+  "roleObst": "obstacle card",
+  "roleResult": "outcome card",
+  "roleAdvice": "advice card",
+  "stepsTitle": "What to do",
+  "step1Title": "Right now — one step from {name}",
+  "step1Body": "{text} One thing today: pick a task that matches ‘{kw}’ and start a ten-minute timer.",
+  "step2Title": "This week — clear the blocker",
+  "step2Body": "{text} The obstacle card is {name}, so give this week's time first to removing what it points at. Shrinking it is enough; it doesn't have to be solved.",
+  "step3Title": "Relationships — start from {name}",
+  "step3Body": "{text} Cutting one conversation of guessing today already changes things.",
+  "step4Title": "Money and work — the outcome of {name}",
+  "step4Body": "{money} {work} Look again at big spending and big proposals around {when}.",
+  "step5Title": "Avoid — rushing {field}",
+  "step5Body": "Score for {field}: {score}. Don't start anything new there today; just continue what is already running.",
+  "timingTip": "Today's timing is <b>{when}</b> and the place is <b>{where}</b>. Handle the delayed call and settlement in that window.",
+  "onelineTitle": "One line for today",
+  "onelineTpl": "{name} says — “{text}”",
+  "gLove": "💗 Love",
+  "gMoney": "🪙 Money",
+  "gWork": "📚 Work · study",
+  "gGeneral": "✨ Overall",
+  "fieldLove": "love and relationships",
+  "fieldMoney": "money",
+  "fieldWork": "work and study",
+  "fineprint": "The deep reading combines the keywords, orientation and area scores of the five cards. The same card reads differently with the cards beside it; results are for fun and reflection."
+ },
+ "lock": {
+  "sajuTitle": "Open the full saju report",
+  "tarotTitle": "Two more cards & what to do",
+  "sajuDesc": "The free chart shows your eight characters and today's energy. The deep report looks at the next 80 years and gives answers by area.",
+  "tarotDesc": "Two more cards join the three you drew, to read what is blocking you and the hidden advice. The cards are actually calculated, and the advice comes from the cards drawn.",
+  "featSaju": [
+   "<b>10-year cycles</b> — the stem and branch of each decade, a flow index, and a reading of the cycle you are in",
+   "<b>Annual luck {y1} · {y2}</b> — what to do and avoid this year and next",
+   "<b>Detail by area</b> — wealth · career and business · love and people · health",
+   "<b>Personal remedies</b> — lucky color, direction, numbers and practical tips from your key element"
+  ],
+  "featTarot": [
+   "<b>Two more cards</b> — the core obstacle and the hidden advice",
+   "<b>Five-card reading</b> — how the cards relate to each other",
+   "<b>Upright and reversed, and keywords</b> — the center of this reading",
+   "<b>What to do</b> — real actions for today and this week"
+  ],
+  "expired": "The access period ({days} days) has ended and the report is locked again. Enter a new license key to open it.",
+  "cta": "Open the full report · {price}",
+  "keyBtn": "Enter license key",
+  "keyBtnOnly": "Enter a license key to open",
+  "lockfootSale": "This is a {days}-day pass. One purchase opens both the tarot and saju deep reports; enter the license key issued by Polar and it is saved in this browser for {days} days.",
+  "lockfootOnly": "With a license key you can open the deep reports. Once entered, the key is saved in this browser for {days} days.",
+  "previewTagSaju": "🔒 The deep report opens after a license key is checked",
+  "previewTagTarot": "🔒 The extra two cards and action advice open after a license key is checked",
+  "kindSaju": "saju deep report",
+  "kindTarot": "tarot deep reading"
+ },
+ "openbar": {
+  "preview": "Deep preview mode — opened without a real purchase",
+  "off": "Turn off",
+  "on": "Deep report open · key {code}{until}",
+  "until": " · until {date}",
+  "change": "Change key"
+ },
+ "sheet": {
+  "titlePay": "Open the deep report",
+  "titleKey": "Enter a license key",
+  "descPay": "Including the {kind}, one purchase opens both the tarot and saju deep reports for {days} days. After you pay in the Polar checkout, a license key is issued by email and in the Polar customer portal; enter it below and it is saved in this browser.",
+  "descKey": "If you have a license key, paste it as it is. Once it is verified the report unlocks, and the key is saved in this browser for {days} days.",
+  "boxNote": "{priceNote}<br>Payment is handled in Polar's (Polar Software, Inc.) secure checkout, and card details are not stored on this site.",
+  "payBtn": "Open Polar checkout · {price}",
+  "payNoLink": "Polar store not connected yet",
+  "noLinkNotice": "The payment link isn't connected yet. If you have a license key, enter it below.",
+  "label": "License key",
+  "placeholder": "e.g. TAROT-1C285B2D-6CE6-4BC7-B8BE-ADB6A7E304DA",
+  "activate": "Check the key and open",
+  "activating": "Checking the key…",
+  "portal": "Find my license key in the Polar customer portal",
+  "fine": "· Keys are checked with Polar's public customer License Key API; no auth token is included in the page. The verified record is stored only in this browser.<br>· If you can't see the key, the same key is in the payment email and in the Polar customer portal.",
+  "closeAria": "Close",
+  "dialogAria": "Open deep report"
+ },
+ "verify": {
+  "empty": "Please enter your license key.",
+  "notReady": "Polar isn't connected yet. Once the Organization ID is set, license keys can be checked right away.",
+  "expired": "This license key has expired or been disabled. Check its status in the Polar customer portal, or buy a new pass.",
+  "ok": "License key verified. The deep report is open.",
+  "limit": "This key has reached its usage limit. Check the remaining uses in the Polar customer portal.",
+  "orgBad": "The Polar setting (Organization ID) is not valid. The operator needs to check organizationId in assets/pro-config.js.",
+  "format": "The key format doesn't look right. Copy the code from the payment email exactly and paste it again.",
+  "net": "Couldn't reach Polar. Check your connection and try again.",
+  "server": "Polar isn't responding. Please try again in a moment.",
+  "notFound": "Couldn't verify this key. Paste the code exactly as it appears in the payment email or the Polar customer portal.",
+  "generic": "Couldn't verify the key. Please try again in a moment."
+ },
+ "toast": {
+  "previewOn": "Deep preview mode is on · nothing is saved",
+  "noLink": "The Polar store isn't connected yet",
+  "opened": "Key verified · the deep report is open",
+  "checking": "Checking the license key from your purchase…",
+  "returned": "Back from Polar. Paste the license key from the payment email or the Polar customer portal and the deep report opens.",
+  "noLinkSheet": "The Polar store isn't connected yet. Once the Checkout Link is set, this button opens the Polar checkout. For now you can look at the deep screens in preview."
+ },
+ "priceNote": "30-day pass · tarot + saju deep reports",
+ "productName": "Tarot & Saju Deep Report",
+ "yearCard": "{y} · {gz}",
+ "dayunCard": "{y1}–{y2} · {gz} cycle · {lv} {score}",
+ "yearHead": "{y} · {gz} · {tg} · {lv} {score}",
+ "yearTag": "{lv} {score}",
+ "posZhi": "{pos} branch {zhi}",
+ "chongListSep": ", ",
+ "ageRange": "{a}–{b}"
+}

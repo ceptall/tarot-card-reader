@@ -1,0 +1,851 @@
+{
+ "meta": {
+  "name": "Español",
+  "label": "ES",
+  "htmlLang": "es",
+  "locale": "es-ES"
+ },
+ "ui": {
+  "title": "Tarot y Cuatro Pilares — Tu fortuna de hoy",
+  "desc": "Lee amor, dinero y trabajo con una tirada de tres cartas, y consulta tu carta de Cuatro Pilares, el equilibrio de los cinco elementos, tu carácter y el color de la suerte de hoy.",
+  "ogTitle": "Tarot y Cuatro Pilares | Tu fortuna de hoy",
+  "ogDesc": "Tres cartas para hoy y tu carta de saju para la energía del día.",
+  "ogSite": "Tarot y Cuatro Pilares",
+  "twTitle": "Tarot y Cuatro Pilares | Tu fortuna de hoy",
+  "twDesc": "Tres cartas para hoy y tu carta de Cuatro Pilares para saber quién eres.",
+  "brand": "Tarot y Saju",
+  "brandSub": "mystic lab",
+  "tabTarot": "🃏 Tarot de 3 cartas",
+  "tabSaju": "🔮 Carta Saju",
+  "tPill": "La tirada de tres cartas de hoy",
+  "tH1": "Tres cartas hablan de <em>hoy</em>",
+  "tLead": "Vacía la mente y gira las cartas. Mente, flujo y resultado: tres cartas leen el amor, el dinero y el trabajo de hoy.",
+  "tBtn": "Sacar las cartas",
+  "tBtnAgain": "Sacar otra vez",
+  "tNote": "Se sacan tres cartas al azar de los 22 Arcanos Mayores. También pueden salir invertidas.",
+  "tFoot1": "Tarot y Cuatro Pilares",
+  "tFoot2": "Para disfrutar y reflexionar, no es base para decisiones importantes.",
+  "sPill": "Cuatro Pilares · fortuna de hoy",
+  "sH1": "Tu carta y <em>la energía de hoy</em>",
+  "sLead": "Introduce tu fecha y hora de nacimiento para ver tus cuatro pilares (año, mes, día y hora), el equilibrio de los elementos, tu carácter y la fortuna de hoy.",
+  "cal": "Calendario",
+  "solar": "Solar",
+  "lunar": "Lunar",
+  "birth": "Fecha de nacimiento",
+  "leap": "Es un mes bisiesto (un mes repetido del año bisiesto)",
+  "gender": "Sexo",
+  "male": "Hombre",
+  "female": "Mujer",
+  "genderHint": "Sirve para fijar la dirección de tus ciclos de 10 años.",
+  "time": "Hora de nacimiento",
+  "timeUnknown": "No la sé",
+  "timeHint": "Si no sabes la hora, elige «No la sé». Se calcula sin el pilar de la hora.",
+  "name": "Nombre (opcional)",
+  "namePh": "ej. Lucky Kim",
+  "sBtn": "Ver mi carta",
+  "sFoot1": "La carta se calcula con lunar-javascript (biblioteca de calendario coreano): conversión solar-lunar y los cuatro pilares.",
+  "sFoot2": "El resultado es para divertirse.",
+  "ceptLine": "Del estilo de hoy a una idea para comer, fortunas y tests de personalidad: sigue en ceptall.co.kr.",
+  "ceptHome": "Ir a ceptall",
+  "ceptCoupang": "Ofertas de Coupang de hoy",
+  "ceptChips": [
+   "🍚 Qué comer hoy",
+   "💘 Colección de tipos ideales",
+   "🧠 Test MBTI",
+   "⏱ Juego del sentido del tiempo"
+  ],
+  "toastCopyOk": "Enlace copiado",
+  "toastCopyFail": "No se pudo copiar",
+  "toastDateErr": "Revisa la fecha (también el mes bisiesto lunar)",
+  "yearOpt": "{y}",
+  "monthOpt": "{m}",
+  "dayOpt": "{d}",
+  "hourOpt": "{h}:00 – {h}:59",
+  "ariaYear": "Año",
+  "ariaMonth": "Mes",
+  "ariaDay": "Día",
+  "ariaHour": "Hora",
+  "ariaTabList": "Tarot y saju",
+  "ariaCept": "Más de ceptall",
+  "ariaCeptChips": "Otros tests, fortunas y juegos",
+  "ariaLang": "Idioma"
+ },
+ "tarot": {
+  "pos": [
+   {
+    "k": "Mente",
+    "d": "Lo que hay en mí ahora"
+   },
+   {
+    "k": "Flujo",
+    "d": "Lo que tengo delante"
+   },
+   {
+    "k": "Resultado",
+    "d": "Hacia dónde va"
+   }
+  ],
+  "pos5": [
+   {
+    "k": "Mente",
+    "d": "Lo que hay en mí ahora"
+   },
+   {
+    "k": "Flujo",
+    "d": "Lo que tengo delante"
+   },
+   {
+    "k": "Resultado",
+    "d": "Hacia dónde va"
+   },
+   {
+    "k": "Obstáculo",
+    "d": "el obstáculo"
+   },
+   {
+    "k": "Consejo",
+    "d": "el consejo oculto"
+   }
+  ],
+  "domains": [
+   {
+    "k": "love",
+    "n": "Amor",
+    "ico": "💗"
+   },
+   {
+    "k": "money",
+    "n": "Dinero",
+    "ico": "🪙"
+   },
+   {
+    "k": "work",
+    "n": "Trabajo · estudio",
+    "ico": "📚"
+   },
+   {
+    "k": "general",
+    "n": "General",
+    "ico": "✨"
+   }
+  ],
+  "levels": [
+   "Excelente",
+   "Bueno",
+   "Normal",
+   "Cuidado",
+   "Precaución"
+  ],
+  "orient": {
+   "up": "al derecho",
+   "rev": "inv."
+  },
+  "revShort": "inv.",
+  "heading": {
+   "reading": "La lectura de hoy",
+   "balance": "Equilibrio de la fortuna",
+   "cards": "Las tres cartas",
+   "oneline": "Una línea para hoy"
+  },
+  "share": "Compartir resultado",
+  "copy": "Copiar enlace",
+  "shareTitle": "El tarot de hoy",
+  "shareSajuTitle": "La fortuna de hoy",
+  "shareSajuBtn": "Compartir la fortuna de hoy",
+  "summary": {
+   "high": "Hoy {best} está especialmente fuerte. Toma una cosa que hayas aplazado. Con {worst} puedes ir más despacio.",
+   "mid": "Un día bastante equilibrado. Hay un pequeño logro en {best}, y {worst} queda a salvo si lo compruebas una vez más.",
+   "low": "Hoy conviene bajar la velocidad. No te apresures, sobre todo con {worst}. Basta con no perder la pequeña oportunidad que da {best}."
+  },
+  "shortNames": {
+   "love": "el amor",
+   "money": "el dinero",
+   "work": "el trabajo"
+  },
+  "shareLine": "{pos}: {name}{rev}",
+  "shareTpl": "Tarot de hoy ({date})\n{cards}\nAmor {love} · Dinero {money} · Trabajo {work}\n{general}",
+  "tarotDeepTitle": "Lectura profunda de tarot"
+ },
+ "saju": {
+  "pos": {
+   "년": "Año",
+   "월": "Mes",
+   "일": "Día",
+   "시": "Hora"
+  },
+  "posUnit": "",
+  "dayGan": {
+   "甲": {
+    "n": "Jia Madera (甲木)",
+    "t": "Un árbol alto que crece recto",
+    "d": "Cuando eliges una dirección, vas recto. Lideras, eres leal y la gente te sigue. No querer doblarte puede parecer terquedad."
+   },
+   "乙": {
+    "n": "Yi Madera (乙木)",
+    "t": "Una enredadera flexible",
+    "d": "Sobrevives doblándote con suavidad. Conectas bien a las personas y lees el ambiente. Por dentro eres firme."
+   },
+   "丙": {
+    "n": "Bing Fuego (丙火)",
+    "t": "El sol del mediodía",
+    "d": "Brillante y lleno de energía. Muestras lo que sientes, así que iluminas la sala. Tu ánimo varía, pero te recuperas rápido."
+   },
+   "丁": {
+    "n": "Ding Fuego (丁火)",
+    "t": "La llama de una vela",
+    "d": "Un fuego tranquilo que arde mucho tiempo. Das el corazón a fondo a una persona y lees bien la atmósfera. Necesitas tiempo a solas para recargarte."
+   },
+   "戊": {
+    "n": "Wu Tierra (戊土)",
+    "t": "Una gran montaña",
+    "d": "Sólido y fiable. No te tambaleas fácilmente y terminas lo que aceptas. Prefieres la estabilidad al cambio."
+   },
+   "己": {
+    "n": "Ji Tierra (己土)",
+    "t": "Tierra fértil",
+    "d": "Tienes talento para cuidar y hacer crecer a la gente. Flexible y práctico, con un corazón que cuida mucho. Guardas lo que sientes."
+   },
+   "庚": {
+    "n": "Geng Metal (庚金)",
+    "t": "Una gran hoja",
+    "d": "Decides rápido y empujas fuerte. No soportas lo que está mal y concluyes con limpieza. Tus palabras son directas y a veces se malinterpretan."
+   },
+   "辛": {
+    "n": "Xin Metal (辛金)",
+    "t": "Una joya",
+    "d": "Delicado y exigente. Tienes un alto sentido estético y un gusto propio muy claro. Suave por fuera, orgulloso por dentro."
+   },
+   "壬": {
+    "n": "Ren Agua (壬水)",
+    "t": "Un gran río",
+    "d": "Mente amplia y capacidad de aceptar. Te adaptas a cualquier lugar y absorbes conocimiento nuevo con rapidez."
+   },
+   "癸": {
+    "n": "Gui Agua (癸水)",
+    "t": "Lluvia fina",
+    "d": "Tranquilo, delicado e intuitivo. Recuerdas las cosas pequeñas mucho tiempo y comprendes bien el corazón de la gente."
+   }
+  },
+  "el": {
+   "wood": {
+    "n": "Madera",
+    "hanja": "木",
+    "full": "Madera (木)",
+    "desc": "crecimiento · planificación"
+   },
+   "fire": {
+    "n": "Fuego",
+    "hanja": "火",
+    "full": "Fuego (火)",
+    "desc": "pasión · expresión"
+   },
+   "earth": {
+    "n": "Tierra",
+    "hanja": "土",
+    "full": "Tierra (土)",
+    "desc": "centro · estabilidad"
+   },
+   "metal": {
+    "n": "Metal",
+    "hanja": "金",
+    "full": "Metal (金)",
+    "desc": "decisión · orden"
+   },
+   "water": {
+    "n": "Agua",
+    "hanja": "水",
+    "full": "Agua (水)",
+    "desc": "sabiduría · flexibilidad"
+   }
+  },
+  "zodiac": {
+   "鼠": "Rata",
+   "牛": "Buey",
+   "虎": "Tigre",
+   "兔": "Conejo",
+   "龍": "Dragón",
+   "龙": "Dragón",
+   "蛇": "Serpiente",
+   "馬": "Caballo",
+   "马": "Caballo",
+   "羊": "Cabra",
+   "猴": "Mono",
+   "雞": "Gallo",
+   "鸡": "Gallo",
+   "狗": "Perro",
+   "豬": "Cerdo",
+   "猪": "Cerdo"
+  },
+  "signs": {
+   "白羊": "Aries",
+   "金牛": "Tauro",
+   "双子": "Géminis",
+   "巨蟹": "Cáncer",
+   "狮子": "Leo",
+   "处女": "Virgo",
+   "天秤": "Libra",
+   "天蝎": "Escorpio",
+   "射手": "Sagitario",
+   "摩羯": "Capricornio",
+   "水瓶": "Acuario",
+   "双鱼": "Piscis"
+  },
+  "lucky": {
+   "colors": [
+    {
+     "n": "Azul marino",
+     "c": "#26314f"
+    },
+    {
+     "n": "Burdeos",
+     "c": "#7c2f3e"
+    },
+    {
+     "n": "Verde bosque",
+     "c": "#2f5d4a"
+    },
+    {
+     "n": "Oro champán",
+     "c": "#d9b878"
+    },
+    {
+     "n": "Lavanda",
+     "c": "#a98ad6"
+    },
+    {
+     "n": "Coral",
+     "c": "#e8765f"
+    },
+    {
+     "n": "Marfil",
+     "c": "#f3ead8"
+    },
+    {
+     "n": "Azul cielo",
+     "c": "#6f9ed4"
+    },
+    {
+     "n": "Oliva",
+     "c": "#7f8a4a"
+    }
+   ],
+   "numbers": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    17,
+    21,
+    27,
+    33
+   ],
+   "directions": [
+    "Este",
+    "Oeste",
+    "Sur",
+    "Norte",
+    "Sureste",
+    "Noroeste"
+   ],
+   "times": [
+    "7–9 h",
+    "9–11 h",
+    "12–13 h",
+    "14–16 h",
+    "18–20 h",
+    "21–23 h"
+   ]
+  },
+  "rel": {
+   "saeng": "Energía que te sostiene",
+   "same": "La misma energía",
+   "seol": "Un día en que das energía",
+   "geuk": "Un día que tú guías",
+   "pae": "Energía que te presiona",
+   "none": "Neutral"
+  },
+  "today": {
+   "saeng": "Hoy entra una energía que te ayuda. Es buen día para empezar lo aplazado, y habrá alguien que te ayude con gusto si lo pides.",
+   "same": "Tu propia energía sigue igual hoy. Sin forzar, todo avanza estable. Solo un paso más desde donde estás.",
+   "seol": "Hoy das energía hacia fuera, así que estarás ocupado y cansado. Decide lo importante por la mañana y descansa pronto.",
+   "geuk": "Hoy tú guías el flujo. Empujar funciona, pero cuida que tus palabras no se vuelvan duras.",
+   "pae": "Hoy algo te presiona. Ordenar y revisar te sienta mejor que las grandes decisiones. Ahorrarte un comentario reduce la pérdida."
+  },
+  "res": {
+   "chartTitle": "Cuatro Pilares",
+   "chartHeadName": "{name} · {count}",
+   "chartHeadPlain": "Tu carta · {count}",
+   "count8": "ocho caracteres",
+   "count6": "seis caracteres",
+   "solarLine": "Solar {d}/{m}/{y}",
+   "lunarLine": "Lunar {d}/{m}{leap}",
+   "leapMark": " (mes bisiesto)",
+   "zodiacLine": "Año chino: {z}",
+   "signLine": "{s}",
+   "pillarLine": "{pos} · {gan}{zhi}",
+   "timeUnknown": "hora desconocida",
+   "elementsTitle": "Equilibrio de los elementos",
+   "elementsP": "{strong} ({strongDesc}) es fuerte y {weak} ({weakDesc}) es débil. {tail}",
+   "elementsTailZero": "Rellenar {weak} a propósito devuelve el equilibrio.",
+   "elementsTailSome": "Puedes compensar el elemento que falta con hábitos diarios.",
+   "selfTitle": "Tronco del día · tu esencia",
+   "todayTitle": "Hoy · {d}/{m}",
+   "todayIljin": "Pilar de hoy {gz} ({el})",
+   "todayScore": "Energía {score}",
+   "love": "Amor",
+   "money": "Dinero",
+   "work": "Trabajo · estudio",
+   "luckyTitle": "Puntos de suerte de hoy",
+   "luckyColor": "Color de la suerte",
+   "luckyNum": "Número de la suerte",
+   "luckyDir": "Dirección de la suerte",
+   "luckyTime": "Buenas horas",
+   "shareNameTpl": "{name}: ",
+   "shareTpl": "{name}La fortuna de hoy ({date})\nTronco del día {gan} · pilar de hoy {gz}\nEnergía {score} — {text}\nSuerte: {color} / {num} / {dir}"
+  }
+ },
+ "cards": {
+  "fool": {
+   "name": "El Loco",
+   "kw": [
+    "Nuevo comienzo",
+    "Ligereza",
+    "Aventura"
+   ],
+   "up": {
+    "general": "Nada está decidido todavía, así que todo puede pasar. Un pequeño acto de valor abre la puerta a un gran cambio.",
+    "love": "El cosquilleo se mueve primero. Puedes acercarte sin calcular.",
+    "money": "Gasta ligero y planta una semilla para un ingreso nuevo.",
+    "work": "Bueno para un proyecto nuevo o un primer intento. No esperes a la perfección."
+   },
+   "rev": {
+    "general": "Salir sin preparación te hace tropezar. Hoy puedes esperar un paso.",
+    "love": "Un corazón acelerado puede hacerte perder a la otra persona. Baja un poco el ritmo.",
+    "money": "Cuidado con las compras impulsivas. Deja el carrito para mañana.",
+    "work": "Empezar sin plan significa rehacer el trabajo."
+   }
+  },
+  "magician": {
+   "name": "El Mago",
+   "kw": [
+    "Voluntad",
+    "Talento",
+    "Acción"
+   ],
+   "up": {
+    "general": "Ya tienes los materiales. Palabras y acción pueden construir lo que deseas hoy.",
+    "love": "Quien da el primer paso lleva ventaja. La expresión mueve la relación.",
+    "money": "Las ideas se convierten en dinero hoy. Eres fuerte negociando y proponiendo.",
+    "work": "La ejecución brilla. Empieza ahora la tarea aplazada y llegan los resultados."
+   },
+   "rev": {
+    "general": "Prometer más de lo que puedes cuesta confianza. Promete solo lo que harás.",
+    "love": "La honestidad funciona mejor que las palabras pulidas.",
+    "money": "Revisa dos veces una oferta exagerada.",
+    "work": "El exceso de confianza deja huecos. Empieza por revisar."
+   }
+  },
+  "priestess": {
+   "name": "La Sacerdotisa",
+   "kw": [
+    "Intuición",
+    "Secretos",
+    "Espera"
+   ],
+   "up": {
+    "general": "Hoy lo que sientes es más exacto que las palabras. La respuesta aparece cuando no te apresuras.",
+    "love": "Hay un sentimiento que aún no has dicho. No presiones el silencio del otro.",
+    "money": "Duerme las grandes decisiones. Muévete cuando tengas certeza.",
+    "work": "Estás reuniendo información en silencio. Prepara más que mostrar."
+   },
+   "rev": {
+    "general": "Demasiados pensamientos nublan tu juicio. Confía en lo que tu cuerpo ya sabe.",
+    "love": "¿Estás escribiendo una historia tú solo? Comprueba antes de creerla.",
+    "money": "Puede haber condiciones ocultas. Lee el contrato otra vez.",
+    "work": "No dejes pasar una instrucción vaga. Pregunta."
+   }
+  },
+  "empress": {
+   "name": "La Emperatriz",
+   "kw": [
+    "Abundancia",
+    "Cuidado",
+    "Sentidos"
+   ],
+   "up": {
+    "general": "La energía está llena hoy. Comer, crear y compartir trae buena suerte.",
+    "love": "La calidez llega tal cual al otro. No te contengas.",
+    "money": "Lo que gastas vuelve. Gastar en ti está bien.",
+    "work": "Tu papel cuidando al equipo brilla y llegan los resultados."
+   },
+   "rev": {
+    "general": "Cuidas a todos menos a ti. Hoy llénate primero.",
+    "love": "Demasiado cuidado se vuelve carga. Mantén algo de distancia.",
+    "money": "El gasto emocional crece. Cierra la cartera un momento.",
+    "work": "No lo cargues todo solo. Compártelo para que dure."
+   }
+  },
+  "emperor": {
+   "name": "El Emperador",
+   "kw": [
+    "Orden",
+    "Responsabilidad",
+    "Protección"
+   ],
+   "up": {
+    "general": "Pon un estándar y las cosas se aflojan. Hoy los planes y las reglas dan tranquilidad.",
+    "love": "La firmeza es atractiva. Deja la terquedad a un lado un momento.",
+    "money": "Buen día para ordenar gastos. Solo revisar los fijos ya vale la pena.",
+    "work": "Es hora de decidir. No lo aplaces; una decisión ayuda."
+   },
+   "rev": {
+    "general": "Querer controlar aleja a la gente. Afloja la mano.",
+    "love": "Sostener solo tu manera bloquea la conversación.",
+    "money": "Expandirse con fuerza es riesgoso. Ahora proteger es ganancia.",
+    "work": "Es probable la fricción con un superior. Suaviza el tono."
+   }
+  },
+  "hierophant": {
+   "name": "El Hierofante",
+   "kw": [
+    "Consejo",
+    "Tradición",
+    "Aprendizaje"
+   ],
+   "up": {
+    "general": "El consejo de alguien te fortalece hoy. Invertir en aprender es bueno.",
+    "love": "El enfoque convencional funciona ahora. Dilo con claridad y sinceridad.",
+    "money": "Los métodos probados son la respuesta. Aplaza los experimentos.",
+    "work": "Un senior o mentor tiene la pista. Pregunta."
+   },
+   "rev": {
+    "general": "Las reglas rígidas agobian. Busca tu propia manera.",
+    "love": "Tu ritmo importa más que el estándar de los demás.",
+    "money": "Seguir a la multitud te cuesta dinero.",
+    "work": "Recorta los trámites que solo guardan la forma."
+   }
+  },
+  "lovers": {
+   "name": "Los Enamorados",
+   "kw": [
+    "Elección",
+    "Vínculo",
+    "Armonía"
+   ],
+   "up": {
+    "general": "Llega un momento de entendimiento. Deja que el corazón elija.",
+    "love": "Un vínculo se profundiza. Bueno para declararte o dar un paso.",
+    "money": "Elegir juntos compensa. Hagan un plan compartido.",
+    "work": "La colaboración va bien. Dos pueden ser más rápidos que uno."
+   },
+   "rev": {
+    "general": "Estás aplazando una elección. Aplazar también es elegir.",
+    "love": "Sientes una diferencia de temperatura. Hace falta una charla honesta.",
+    "money": "Los gastos compartidos causan malentendidos. Aclárenlo primero.",
+    "work": "Los roles superpuestos crean fricción. Pongan límites."
+   }
+  },
+  "chariot": {
+   "name": "El Carro",
+   "kw": [
+    "Impulso",
+    "Concentración",
+    "Victoria"
+   ],
+   "up": {
+    "general": "Hoy gana la velocidad. Sostén una meta y el camino se abre.",
+    "love": "Dar el primer paso trae avance. No lo dejes desvanecer.",
+    "money": "Lo que has empujado da fruto. No perderás en una negociación.",
+    "work": "La concentración trae resultados. Termina una cosa hoy."
+   },
+   "rev": {
+    "general": "Tu energía está dispersa. Reduce a una dirección y se libera.",
+    "love": "Empujar cansa al otro. Ajusta el ritmo.",
+    "money": "Demasiada velocidad invita errores. Comprueba una vez más.",
+    "work": "La codicia te hace perder lo importante."
+   }
+  },
+  "strength": {
+   "name": "La Fuerza",
+   "kw": [
+    "Valor",
+    "Paciencia",
+    "Dominio"
+   ],
+   "up": {
+    "general": "Puedes ganar sin empujar fuerte. La convicción serena es fuerza.",
+    "love": "Dominar lo que sientes lo profundiza. Tragar la rabia compensa.",
+    "money": "La gestión paciente es estable. Aguanta un poco más.",
+    "work": "La constancia crea resultados. Hoy no flaquees."
+   },
+   "rev": {
+    "general": "La confianza tiembla. Logra primero un pequeño éxito.",
+    "love": "Aguantar no es lo mismo que no sentir. Puedes decirlo con honestidad.",
+    "money": "Tocar el dinero por ansiedad aumenta la pérdida.",
+    "work": "No te presiones. Una cosa hoy."
+   }
+  },
+  "hermit": {
+   "name": "El Ermitaño",
+   "kw": [
+    "Reflexión",
+    "Orden",
+    "Soledad"
+   ],
+   "up": {
+    "general": "El tiempo a solas es medicina. Ordenar en silencio trae la respuesta.",
+    "love": "Retirarte para ordenar el corazón está bien. Eso no es evitar.",
+    "money": "Es hora de revisar los gastos. Ordenar vale más que gastar nuevo.",
+    "work": "Un día para concentrarte. El trabajo solo rinde más que las reuniones."
+   },
+   "rev": {
+    "general": "Has estado solo demasiado tiempo. Hoy contacta con alguien.",
+    "love": "Si cierras el corazón, el otro espera sin saber por qué.",
+    "money": "No decidas solo. Búscalo una vez.",
+    "work": "Preguntar a la persona correcta resuelve la mitad."
+   }
+  },
+  "wheel": {
+   "name": "La Rueda de la Fortuna",
+   "kw": [
+    "Giro",
+    "Momento",
+    "Azar"
+   ],
+   "up": {
+    "general": "El flujo está girando. Algo inesperado se vuelve oportunidad.",
+    "love": "El momento es bueno. Un encuentro casual puede traer un vínculo.",
+    "money": "El dinero vuelve a su ciclo. Revisa pagos y devoluciones pendientes.",
+    "work": "El tablero cambia. Subirse pronto es ventaja."
+   },
+   "rev": {
+    "general": "El flujo se detiene un tiempo. Espera sin apurarte.",
+    "love": "Aunque no parezca el momento, no te apresures.",
+    "money": "Cuenta otra vez los gastos fijos. Verás la fuga.",
+    "work": "Aunque el cambio no guste, adáptate primero."
+   }
+  },
+  "justice": {
+   "name": "La Justicia",
+   "kw": [
+    "Equilibrio",
+    "Juicio",
+    "Consecuencia"
+   ],
+   "up": {
+    "general": "Lo que pones vuelve hoy. Juzgar con justicia no deja arrepentimiento.",
+    "love": "El dar y recibir se equilibra. ¿Una sola parte se esfuerza?",
+    "money": "Buen día para contratos y acuerdos. Deja las condiciones por escrito.",
+    "work": "Tu habilidad se juzga con justicia. Ten las pruebas listas."
+   },
+   "rev": {
+    "general": "Todo está inclinado. Mejor corregirlo aunque incomode.",
+    "love": "El resentimiento guardado estalla al final. Dilo ahora.",
+    "money": "Renegocia unas condiciones que te hacen perder.",
+    "work": "Si algo es injusto, anótalo. Llegará el momento de hablar."
+   }
+  },
+  "hanged": {
+   "name": "El Colgado",
+   "kw": [
+    "Pausa",
+    "Perspectiva",
+    "Ceder"
+   ],
+   "up": {
+    "general": "Quedarse quieto no es perder. Un cambio de mirada muestra la respuesta.",
+    "love": "Verlo desde su lado explica algo. Espera un día.",
+    "money": "Es una etapa de aguantar. Evita decisiones apresuradas.",
+    "work": "Suéltalo un momento y aparece una manera mejor."
+   },
+   "rev": {
+    "general": "No hace falta esperar más. Es hora de moverse.",
+    "love": "Una relación sin conclusión debe terminar para tu paz.",
+    "money": "Termina hoy la decisión de gasto pendiente.",
+    "work": "Retoma lo pausado y el flujo vuelve."
+   }
+  },
+  "death": {
+   "name": "La Muerte",
+   "kw": [
+    "Final",
+    "Transición",
+    "Renacer"
+   ],
+   "up": {
+    "general": "El final es el comienzo. Vacía y lo nuevo entra.",
+    "love": "Lo que debe terminar debe terminar. Aferrarse duele más.",
+    "money": "Cancela suscripciones y pagos recurrentes para cortar la fuga.",
+    "work": "Termina la tarea vieja y llega trabajo nuevo."
+   },
+   "rev": {
+    "general": "Estás sosteniendo lo que debe terminar. Soltarlo te alivia.",
+    "love": "¿Intentas revivir un sentimiento que ya terminó?",
+    "money": "Los gastos sin ordenar te siguen haciendo tropezar.",
+    "work": "No te quedes en un proyecto terminado."
+   }
+  },
+  "temperance": {
+   "name": "La Templanza",
+   "kw": [
+    "Mezcla",
+    "Equilibrio",
+    "Recuperación"
+   ],
+   "up": {
+    "general": "La moderación es la mejor respuesta. Mezclar y ajustar trae buenos resultados.",
+    "love": "Igualar el ritmo del otro profundiza el vínculo. Hoy con suavidad.",
+    "money": "Ingresos y gastos se equilibran. Un plan modesto es lo mejor.",
+    "work": "La colaboración y el ajuste brillan. Toma el papel intermedio."
+   },
+   "rev": {
+    "general": "Demasiado inclina la balanza. Hoy quita una cosa.",
+    "love": "La temperatura emocional difiere mucho. Da un paso atrás y ajusta.",
+    "money": "Evita una compra grande; divídela.",
+    "work": "Una agenda sobrecargada acaba aplazándose."
+   }
+  },
+  "devil": {
+   "name": "El Diablo",
+   "kw": [
+    "Apego",
+    "Tentación",
+    "Hábito"
+   ],
+   "up": {
+    "general": "La tentación fácil es la más peligrosa. Mira qué te ata.",
+    "love": "Los celos y el apego tensan la relación. No nublen tu juicio.",
+    "money": "Día de compras impulsivas. Espera diez minutos antes de pagar.",
+    "work": "¿Te acomodas a una manera conocida?"
+   },
+   "rev": {
+    "general": "Te liberas de lo que te ataba. La decisión de cortar toma fuerza.",
+    "love": "Soltar el apego hace la relación más ligera.",
+    "money": "Buen día para corregir hábitos de derroche. Empieza por las suscripciones.",
+    "work": "Cortar un mal hábito cambia tu productividad."
+   }
+  },
+  "tower": {
+   "name": "La Torre",
+   "kw": [
+    "Cambio brusco",
+    "Sacudida",
+    "Reconstrucción"
+   ],
+   "up": {
+    "general": "Algo inesperado puede sacudir las cosas. Pero solo lo que cae se puede reconstruir.",
+    "love": "Un problema oculto sale a la luz. Afrontarlo hace sólido el vínculo.",
+    "money": "Prepárate para gastos repentinos. Un pequeño colchón ayuda mucho.",
+    "work": "Aunque llegue un cambio repentino, tu habilidad permanece."
+   },
+   "rev": {
+    "general": "Estás frenando un gran cambio. Cambiar poco a poco evita el golpe.",
+    "love": "Repara las grietas pequeñas y la relación se sostiene.",
+    "money": "Revisar tus finanzas ahora evita una crisis.",
+    "work": "Corrige los puntos débiles uno a uno."
+   }
+  },
+  "star": {
+   "name": "La Estrella",
+   "kw": [
+    "Esperanza",
+    "Sanación",
+    "Intuición"
+   ],
+   "up": {
+    "general": "La oscuridad se despeja. Decir tu deseo en voz alta abre el flujo.",
+    "love": "La sinceridad llega. Las heridas antiguas sanan.",
+    "money": "Las ideas y la gente ayudan. Saca un plan aplazado.",
+    "work": "La mirada larga toma fuerza. La dirección es correcta."
+   },
+   "rev": {
+    "general": "La esperanza se apaga. Una alegría pequeña basta hoy.",
+    "love": "No te desgastes en la distancia entre el ideal y lo real.",
+    "money": "No inviertas fuerte solo por esperanza.",
+    "work": "Haz el plan un poco más realista."
+   }
+  },
+  "moon": {
+   "name": "La Luna",
+   "kw": [
+    "Ansiedad",
+    "Instinto",
+    "Secretos"
+   ],
+   "up": {
+    "general": "Lo que ves no es todo. Confía en tu instinto y luego comprueba.",
+    "love": "Las señales ambiguas te mueven. No adivines antes de comprobar.",
+    "money": "Busca condiciones ocultas. Un contrato apresurado es riesgoso.",
+    "work": "La información está incompleta. Decide tras comprobar."
+   },
+   "rev": {
+    "general": "Un malentendido se aclara. Nombra el origen de tu ansiedad.",
+    "love": "Decir el sentimiento oculto despeja el aire.",
+    "money": "Las condiciones confusas se ordenan. Revisa otra vez.",
+    "work": "La dirección borrosa se enfoca. Ordena ahora."
+   }
+  },
+  "sun": {
+   "name": "El Sol",
+   "kw": [
+    "Alegría",
+    "Logro",
+    "Vitalidad"
+   ],
+   "up": {
+    "general": "Un día claramente bueno. Mostrarlo abiertamente lo mejora.",
+    "love": "La risa ilumina el vínculo. Se sienten bien juntos.",
+    "money": "El dinero fluye claro. Cobra lo que te deben.",
+    "work": "Los resultados se ven. Presenta y comparte con confianza."
+   },
+   "rev": {
+    "general": "La alegría se apaga un poco. No hace falta forzar la sonrisa.",
+    "love": "¿Esperas demasiado de esa persona?",
+    "money": "Un pequeño optimismo aumenta el gasto. Comprueba una vez.",
+    "work": "Los resultados pueden tardar, pero no desaparecen."
+   }
+  },
+  "judgement": {
+   "name": "El Juicio",
+   "kw": [
+    "Despertar",
+    "Decisión",
+    "Llamada"
+   ],
+   "up": {
+    "general": "La respuesta vuelve. Toma hoy la decisión aplazada.",
+    "love": "Vuelve el contacto o se ordena el corazón. Ten valor.",
+    "money": "Los problemas viejos se resuelven. No aplaces el ajuste.",
+    "work": "Buen día para intentarlo otra vez. No es tarde."
+   },
+   "rev": {
+    "general": "Estás repitiendo la misma conclusión. Actúa distinto esta vez.",
+    "love": "¿Repites el mismo error?",
+    "money": "Revisa la factura pendiente antes de que crezca.",
+    "work": "No dejes pasar el comentario; aplícalo."
+   }
+  },
+  "world": {
+   "name": "El Mundo",
+   "kw": [
+    "Culminación",
+    "Logro",
+    "Siguiente"
+   ],
+   "up": {
+    "general": "Un ciclo se completa. Celebra el final y prepara lo siguiente.",
+    "love": "La relación entra en una etapa estable. Cuida lo que tienes.",
+    "money": "La preparación larga da fruto. Un día gratificante.",
+    "work": "El proyecto se cierra. El último detalle cambia la evaluación."
+   },
+   "rev": {
+    "general": "Casi llegas pero falta el remate. Rellena el último hueco.",
+    "love": "No pasa nada por no ser perfecto. No te apresures.",
+    "money": "Aparecen gastos de cierre. Revisa hasta lo pequeño.",
+    "work": "Saltarse la revisión final crea rehacer."
+   }
+  }
+ }
+}

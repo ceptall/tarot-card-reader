@@ -1,0 +1,370 @@
+{
+ "titleSaju": "Informe profundo de saju",
+ "titleTarot": "Lectura profunda de tarot",
+ "badge": "PRO",
+ "tgNames": {
+  "비견": "Par",
+  "겁재": "Rival",
+  "식신": "Producción",
+  "상관": "Expresión",
+  "편재": "Ganancia",
+  "정재": "Sueldo",
+  "편관": "Presión",
+  "정관": "Carrera",
+  "편인": "Intuición",
+  "정인": "Apoyo"
+ },
+ "groups": {
+  "비겁": "Yo",
+  "식상": "Producción",
+  "재성": "Riqueza",
+  "관성": "Carrera",
+  "인성": "Recurso"
+ },
+ "sibg": {
+  "비겁": {
+   "theme": "la energía que empuja con tu propia fuerza",
+   "open": "Trabajar codo con codo con amigos y colegas se convierte en resultados, y lo que empiezas con tu nombre toma fuerza.",
+   "care": "La competencia y el orgullo saltan fácil. Acuerden partes y roles al principio y habrá menos roces."
+  },
+  "식상": {
+   "theme": "la energía que expresa y crea",
+   "open": "Planificación, contenido, ventas: todo lo que pone tus ideas fuera va bien. Los intentos nuevos son bienvenidos.",
+   "care": "Las palabras se adelantan, o empiezas muchas cosas y terminas pocas. Termina una antes de empezar otra."
+  },
+  "재성": {
+   "theme": "la energía que recoge resultados reales",
+   "open": "Acabas donde se mueve el dinero. Buen momento para ampliar ingresos o cerrar contratos y tratos.",
+   "care": "La codicia crece junto con el gasto. Necesitas una regla: la mitad de lo que entra no se toca."
+  },
+  "관성": {
+   "theme": "la energía que trae responsabilidad y posición",
+   "open": "Tu posición evaluada y tu papel en una organización crecen. Favorable para ascensos, exámenes y trámites formales.",
+   "care": "Aumentan la presión y la carga. No lo cargues todo; haz hábito de informar hacia arriba."
+  },
+  "인성": {
+   "theme": "la energía que aprende y se llena",
+   "open": "El estudio, los títulos, los documentos y la ayuda de la gente se vuelven fuerza. Buen momento para la base de tu oficio.",
+   "care": "Crece el pensar y baja la acción. Fija primero la fecha límite de la decisión."
+  }
+ },
+ "tgDo": {
+  "재성": [
+   "Crear un libro nuevo de ingresos y gastos",
+   "Renegociar un contrato o un presupuesto"
+  ],
+  "관성": [
+   "Concretar la preparación de título, evaluación o ascenso",
+   "Escribir tu rol y presentarlo"
+  ],
+  "식상": [
+   "Empezar un contenido o un plan nuevo",
+   "Saca la propuesta de la que solo hablabas"
+  ],
+  "인성": [
+   "Apartar tiempo y dinero para aprender",
+   "Elegir una persona a la que pedir ayuda"
+  ],
+  "비겁": [
+   "Tomar un proyecto con colegas",
+   "Decir con claridad tu parte y tus límites"
+  ]
+ },
+ "tgAvoid": {
+  "재성": "gastos emocionales y avalar a alguien",
+  "관성": "las horas extra que cargas solo",
+  "식상": "promesas sin comprobar",
+  "인성": "aplazar decisiones y preparar de más",
+  "비겁": "peleas de orgullo y expandirse de más"
+ },
+ "stage": [
+  "Una etapa en que el entorno forma la base de quién eres.",
+  "Una etapa en que se arma el marco del aprendizaje y los vínculos.",
+  "Una etapa para encontrar tu lugar y ampliar la mirada.",
+  "Una etapa para acumular oficio y hacerte un nombre.",
+  "Una etapa para recoger resultados y ampliar el tablero.",
+  "Una etapa para conservar lo construido y formar a otros.",
+  "Una etapa para aprender a soltar y a disfrutar.",
+  "Una etapa en que la comodidad y la salud son la mayor riqueza."
+ ],
+ "lv": {
+  "good": "Bueno",
+  "mid": "Normal",
+  "warn": "Cuidado",
+  "low": "Precaución"
+ },
+ "nowLabel": "ahora",
+ "tags": {
+  "dayGan": "Tronco del día {gan} ({el})",
+  "strength": "{label} {pct}%",
+  "strengthLabel": {
+   "strong": "Fuerte",
+   "weak": "Débil",
+   "balanced": "Equilibrado"
+  },
+  "yong": "Elemento clave {el}",
+  "hui": "Elemento de apoyo {el}",
+  "chong": "choque {a}–{b}",
+  "hap": "armonía {a}–{b}",
+  "dayun": "Ciclos {dir}{start}",
+  "dayunStart": " desde los {age} años",
+  "fwd": "hacia adelante",
+  "back": "hacia atrás"
+ },
+ "yong": {
+  "hit": "En este ciclo entra el elemento clave de tu carta, {el}, así que lo que estaba bloqueado empieza a abrirse.",
+  "hui": "El elemento de apoyo, {el}, se suma y da fuerza a este ciclo.",
+  "gi": "El elemento desfavorable, {el}, crece aquí, así que vigila que el mismo error no se repita en el mismo lugar.",
+  "none": "El elemento clave, {el}, no entra directamente esta vez. Rellénalo con tonos {color} y la dirección {dir}."
+ },
+ "dayun": {
+  "p1": "{y1}–{y2} (de {a1} a {a2} años) es un periodo de {theme}. {stage} {open}",
+  "p2": "El tronco celestial se lee como {tg} ({grp}) y la rama terrestre como {ztg} ({zgrp}). {zcare} {care}{chong}",
+  "chong": " En este ciclo {list} choca, así que esa área de la vida puede tambalearse una vez.",
+  "start": "Tu primer ciclo de la suerte empieza hacia los {age} años, y la energía cambia cada diez años después.",
+  "now": " Ahora estás en el ciclo {gz} ({y1}–{y2}).",
+  "scoreNote": " Las puntuaciones son un índice de flujo calculado con los elementos clave y desfavorable de tu carta.",
+  "toggleOpen": "Ver los ocho ciclos completos ▾",
+  "toggleClose": "Ocultar la lectura de los ciclos ▴",
+  "nowHead": "Ciclo actual · {y1}–{y2} ({gz})",
+  "nextHead": "Ciclo siguiente · {y1}–{y2} ({gz})"
+ },
+ "year": {
+  "p1": "{y} es un año {gz}. Frente al tronco del día {gan}, el tronco celestial es {tg} y la rama terrestre es {ztg}, y {theme} es el centro del año.",
+  "p2": "{open}{zcare} {care}",
+  "chong": " {list} de tu carta choca con él. El trabajo en esas áreas (relaciones, empleo, salud) puede tambalearse, así que deja los cambios grandes para después del choque.",
+  "hap": " {list} forma una armonía, así que las cosas se abren a través de la gente. Acepta presentaciones y contactos.",
+  "noRel": " Llega sin un choque especial, así que construir con calma es mejor que sacudir el flujo.",
+  "doLabel": "Vale la pena hacerlo este año",
+  "avoidLabel": "Evítalo este año",
+  "avoidFoot": "Ten especial cuidado con {avoid}. Duerme las grandes decisiones."
+ },
+ "outcome": {
+  "dayunGood": " Este ciclo te da fuerza en general, así que resuelve dentro la gran decisión que aplazaste.",
+  "dayunMid": " Un ciclo estable si no te excedes.",
+  "dayunLow": " Baja el ritmo y apóyate en proteger; puedes recortar la pérdida.",
+  "yearGood": " El esfuerzo de este año queda como resultado.",
+  "yearMid": " Un año tranquilo: mejor cerrar lo abierto que empezar cosas nuevas.",
+  "yearLow": " Apóyate en proteger. Revisa otra vez los grandes gastos y las grandes decisiones."
+ },
+ "fields": {
+  "money": {
+   "title": "Riqueza",
+   "head": {
+    "high": "Una carta con fuerza para ganar y para conservar",
+    "mid": "Puedes ganar, pero la gestión decide el resultado",
+    "low": "Primero crea una estructura para que el dinero no se escape"
+   },
+   "p1": "El elemento de riqueza, {el}, es {pct}%, {level}. {body}",
+   "level": {
+    "high": "del lado fuerte de tu carta",
+    "mid": "en la media",
+    "low": "del lado débil"
+   },
+   "body": {
+    "strong": "El tronco del día es sólido, así que retienes lo que ganas. Tienes energía para empujar cuando llega una oportunidad.",
+    "weak": "El yo está del lado débil, así que el dinero se te escapa de las manos. Construir un sistema para retenerlo importa más que ganar más.",
+    "balanced": "El tronco del día y el elemento de riqueza se parecen, así que la gestión decide hasta dónde llega."
+   },
+   "p2": "{outcome} El elemento de riqueza aquí es {el}. {remedy}",
+   "outcome": {
+    "high": "Cuando la riqueza está apoyada no cedes en una negociación y puedes sostener un precio cercano al tuyo. Vale la pena crear una ruta más que convierta tu talento en dinero.",
+    "mid": "Varios ingresos pequeños son mucho más estables que perseguir una suma grande. Mantener el efectivo circulando es cómo esta carta conserva su riqueza.",
+    "low": "Antes del tamaño del ingreso, tapa los agujeros por donde sale el dinero. Registra pagos, suscripciones y gastos de un mes y verás las fugas."
+   },
+   "act": {
+    "high": "Este mes, anota tres fuentes de ingreso posibles y empieza a preparar una.",
+    "low": "Esta semana, apunta todos los gastos fijos y cancela uno que no uses."
+   }
+  },
+  "work": {
+   "title": "Carrera y negocio",
+   "head": {
+    "high": "Una carta que gana fuerza en organizaciones y evaluaciones",
+    "mid": "Te reconocen por tu oficio, pero la clave es expresarlo",
+    "low": "Tus puntos fuertes despiertan cuando trabajas a tu manera"
+   },
+   "p1": "El elemento de carrera, {el}, es {pct}%. {body}",
+   "body": {
+    "none": "Con casi nada de elemento de carrera trabajas a tu manera y no dentro de un marco fijo. Que te reconozcan por el resultado mismo te va mejor que la evaluación organizativa.",
+    "weak": "El yo está del lado débil, así que la responsabilidad y la evaluación pesan — pero eso también significa que ganas estabilidad dentro de una organización y sus sistemas.",
+    "strong": "Tu propia fuerza es fuerte, así que tiendes a controlar tú el elemento de carrera. Tu juicio va antes que las instrucciones de arriba.",
+    "balanced": "El elemento de carrera y el tronco del día están bien equilibrados, así que sostienes tu papel con estabilidad."
+   },
+   "p2": "{outcome} Para el trabajo, el elemento en el que apoyarte es {el}. {remedy}",
+   "outcome": {
+    "high": "Los procesos formales —ascenso, evaluación, contratos— te favorecen. Invierte en lo que deja nombre y registro (títulos, portafolio, proyectos oficiales) y los resultados llegan.",
+    "mid": "Tu oficio basta, pero pierdes terreno al explicarlo. Resumir lo que hiciste con números y resultados cambia cómo te evalúan.",
+    "low": "Produces resultados con tu método y no con un marco dado. Solo añade un paso en el que lo compartas una vez antes de decidir solo."
+   },
+   "act": {
+    "high": "Antes de la próxima evaluación o propuesta, pon tus resultados en una página.",
+    "low": "Elige una cosa que estés haciendo y déjala como trabajo terminado."
+   }
+  },
+  "love": {
+   "title": "Amor y gente",
+   "head": {
+    "high": "Un canal amplio para los vínculos",
+    "mid": "Un poco más de expresión profundiza el vínculo",
+    "low": "Gestionar la distancia importa"
+   },
+   "p1": "El elemento de pareja (riqueza para hombres, carrera para mujeres) es aquí {spouse}, el elemento {el}, un {pct}% de la carta. {level}",
+   "level": {
+    "high": "El elemento de vínculo es generoso, así que aprendes y te llenas a través de la gente.",
+    "mid": "El elemento de vínculo es moderado, así que cuando das el primer paso la relación se abre y aprendes mucho dentro de ella.",
+    "low": "El elemento de vínculo es escaso, así que si no das el primer paso cuesta que una relación empiece."
+   },
+   "p2": "{chong}{hap}{outcome}",
+   "chong": "Tu carta tiene {list}, así que el punto de fricción en las relaciones es claro. Cuando llegue el conflicto, mira primero la frase que repites en lugar de intentar cambiar al otro. ",
+   "hap": "{list} forman una armonía, así que los vínculos continúan a través de la gente. No evites presentaciones y reuniones. ",
+   "hapNone": "No hay muchas armonías, así que construyes tú las relaciones. ",
+   "outcome": {
+    "high": "Es momento de no guardarte nada. Si sientes algo, muéstralo una vez más con palabras y hechos.",
+    "mid": "Puede que ya esté enviando una señal. No la interpretes solo sin comprobar.",
+    "low": "Baja el ritmo y pregunta una vez qué distancia quiere. Esa pregunta reduce el malentendido."
+   },
+   "act": {
+    "high": "Esta semana, contacta con la persona que querías ver.",
+    "low": "Practica poner tu sentimiento en una frase y decirla."
+   }
+  },
+  "health": {
+   "title": "Salud",
+   "head": {
+    "high": "Una carta con un equilibrio bastante bueno",
+    "mid": "Donde uno sobra, otro falta",
+    "low": "La energía se rellena con el ritmo diario"
+   },
+   "p1": "El elemento más fuerte es {strong} ({sp}%) y el más débil es {weak} ({wp}%). El lado fuerte carga {strongOrgan}, y el débil avisa primero por {weakOrgan}.",
+   "p2": "{minZero}{maxOver}La salud depende más del ritmo que de lo que trajiste al nacer. {remedy} Sobre todo, no ignores las señales de fatiga de {strongOrgan}.",
+   "minZero": "Con casi nada de {weakFull}, la función que gobierna se cansa fácil. ",
+   "maxOver": "Con {strongFull} en exceso, las señales suelen aparecer primero como {excess}. ",
+   "act": {
+    "low": "«{habit}»: repite este hábito dos semanas.",
+    "high": "Mantener la hora de dormir estable basta para estabilizar tu energía."
+   }
+  }
+ },
+ "organ": {
+  "wood": "hígado y vesícula, ojos y músculos",
+  "fire": "corazón y vasos, vista y sueño",
+  "earth": "estómago y bazo, digestión y barrera de la piel",
+  "metal": "pulmones e intestino grueso, piel y respiración",
+  "water": "riñones y vejiga, zona lumbar y articulaciones"
+ },
+ "excess": {
+  "wood": "tensión en ojos y músculos, irritabilidad e impaciencia",
+  "fire": "calor en la cara, insomnio, palpitaciones",
+  "earth": "digestión pesada y aumento de peso, cuerpo pesado",
+  "metal": "sequedad, problemas de piel, tos seca",
+  "water": "frío y hinchazón, orinar a menudo, lumbar fría"
+ },
+ "remedy": {
+  "wood": {
+   "color": "Verde bosque",
+   "hex": "#2f5d4a",
+   "dir": "Este",
+   "nums": "3 · 8",
+   "time": "5–9 h",
+   "season": "Primavera",
+   "food": "brotes · té verde · ácido",
+   "place": "parque · bosque · librería · biblioteca",
+   "item": "plantas · objetos de madera · ropa verde",
+   "act": [
+    "Abrir el día con 15 minutos de caminata al despertar (la madera crece por la mañana)",
+    "Elegir algo nuevo que aprender y mantenerlo tres meses",
+    "Poner una planta o una rama al lado izquierdo del escritorio"
+   ],
+   "avoid": "Manejar cosas afiladas de noche o apurar decisiones",
+   "money": "Hacer crecer el dinero como un árbol te va bien. Fija una transferencia automática el mismo día de cada mes y ponla primero en activos que guardarás años.",
+   "work": "Ampliar tu rol y moverte hacia aprender algo nuevo abre oportunidades. Planificación, formación y contenido te sientan bien.",
+   "love": "Las relaciones que crecen despacio son más cómodas. Más que pedir seguridad, pasa más tiempo juntos.",
+   "health": "El hígado y los músculos avisan primero. Estira, descansa la vista y espacia las copas."
+  },
+  "fire": {
+   "color": "Rojo coral",
+   "hex": "#e8765f",
+   "dir": "Sur",
+   "nums": "2 · 7",
+   "time": "11–13 h",
+   "season": "Verano",
+   "food": "té caliente · fruta roja · amargo",
+   "place": "ventana con sol · cafetería · campo de deporte",
+   "item": "objetos rojos · luz · velas aromáticas",
+   "act": [
+    "Tomar diez minutos de sol por la mañana (el fuego vive con la luz)",
+    "Ver y hablar con alguien que te gusta, aunque sea breve",
+    "Encender una lámpara más en una esquina oscura"
+   ],
+   "avoid": "Pasar la noche frente a pantallas o soltar palabras alterado",
+   "money": "Gastas en cuanto entra. Divide la cuenta para que el dinero de gastar y el de guardar estén separados físicamente.",
+   "work": "Tienes fuerza delante de la gente, presentando y vendiendo. Deja reposar un día las palabras emocionales antes de enviarlas.",
+   "love": "Expresas rápido y caliente, y también te enfrías rápido. Mantener la temperatura un poco cada día dura más.",
+   "health": "El corazón y el sueño se cansan primero. Corta la cafeína tarde y las cenas nocturnas, y fija la hora de dormir."
+  },
+  "earth": {
+   "color": "Beige ocre",
+   "hex": "#c9a25e",
+   "dir": "Centro (de la casa u oficina)",
+   "nums": "5 · 10",
+   "time": "13–15 h",
+   "season": "Cambio de estación",
+   "food": "calabaza · granos · raíces · dulce",
+   "place": "lugares con tierra y piedra · barrios antiguos · mercados",
+   "item": "cerámica · objetos color tierra · una esterilla gruesa",
+   "act": [
+    "Comer una vez al día sentado y sin prisa (la tierra empieza en la digestión)",
+    "Vaciar un cajón desordenado",
+    "Caminar 20 minutos con zapatos que te dejen sentir el suelo"
+   ],
+   "avoid": "Saltarte comidas o rumiar una preocupación a solas",
+   "money": "Guardar activos como inmuebles o ahorros te va bien. Pero decides tarde cuando llega la oportunidad, así que fija por escrito tus reglas de compra y venta.",
+   "work": "Tu fuerza es terminar lo que aceptas. Mejora lo que ya haces en lugar de empezar cosas nuevas y crecen los resultados.",
+   "love": "Expresas el cariño cuidando. Pregunta una vez si quiere cuidado o tiempo juntos.",
+   "health": "El estómago y la digestión avisan primero. Comer a horas regulares y dejar la cena tardía ya cambia mucho."
+  },
+  "metal": {
+   "color": "Blanco plata",
+   "hex": "#dfe3ee",
+   "dir": "Oeste",
+   "nums": "4 · 9",
+   "time": "17–19 h",
+   "season": "Otoño",
+   "food": "pera · rábano · raíz de campanilla · picante suave",
+   "place": "oficina ordenada · galería · grandes almacenes",
+   "item": "objetos metálicos · reloj · camisa blanca",
+   "act": [
+    "Crear una rutina de 10 minutos de orden al final del día (el metal se aclara al vaciar)",
+    "Deshacerte hoy de tres cosas que no usas",
+    "Respirar exhalando largo durante cinco minutos"
+   ],
+   "avoid": "Cortar a la gente con palabras, concluir cosas de noche",
+   "money": "Decides rápido y también fijas las pérdidas rápido. Fijar stop-loss y objetivos en números te deja beneficio.",
+   "work": "Brillas fijando estándares y ordenando. Con la gente, suaviza una capa la entrega y cambian los resultados.",
+   "love": "Eres breve, y eso se malinterpreta fácil. Hablar a menudo y con cariño, aunque sea poco, protege la relación.",
+   "health": "Los pulmones y la piel se debilitan fácil. Prioriza humedad interior, ventilación y dormir suficiente."
+  },
+  "water": {
+   "color": "Azul marino",
+   "hex": "#26314f",
+   "dir": "Norte",
+   "nums": "1 · 6",
+   "time": "21–23 h",
+   "season": "Invierno",
+   "food": "algas · judía negra · marisco · sal suave",
+   "place": "junto al agua · sala de lectura · habitación tranquila",
+   "item": "cristal · espejos · objetos negros",
+   "act": [
+    "Diez minutos antes de dormir, escribe el día y suéltalo",
+    "Bebe agua a menudo y visita una vez al día un lugar con sonido de agua",
+    "Crea la regla de dormir un día las decisiones"
+   ],
+   "avoid": "Acumular pensamientos y decidir por impulso de noche",
+   "money": "El dinero que entra desde varios sitios te va bien. Pero si no tapas las fugas el total baja. Revisa primero suscripciones y pagos pequeños.",
+   "work": "Eres fuerte reuniendo información y leyendo el flujo. Empiezas tarde, así que pon la fecha límite primero en el calendario.",
+   "love": "Tu sentimiento es profundo pero tu expresión llega tarde. Ponerlo en palabras reduce el malentendido.",
+   "health": "Los riñones y la zona lumbar se cansan primero. Cuida el agua, los estiramientos de espalda y el exceso de trabajo de noche."
+  }
+ }
+}

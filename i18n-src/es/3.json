@@ -1,0 +1,208 @@
+{
+ "chart": {
+  "titleName": "La carta de {name} y su elemento clave",
+  "titlePlain": "Tu carta y tu elemento clave",
+  "lead": "El tronco del día es {gan} ({el}), el centro de esta carta. La energía que te sostiene es un {support}%, {phrase}, así que {body} Por eso el elemento clave es {yong} y el elemento de apoyo es {hui}.",
+  "phrase": {
+   "strong": "generoso (carta fuerte)",
+   "weak": "escaso (carta débil)",
+   "balanced": "cercano al equilibrio"
+  },
+  "body": {
+   "strong": "obtienes resultados gastando fuerza hacia fuera —trabajo, dinero, expresión— y soltar te sirve más que añadir.",
+   "weak": "necesitas llenar primero tu propia fuerza —aprendizaje, gente, descanso— y luego el trabajo y las relaciones se estabilizan.",
+   "balanced": "cambiar dónde la gastas según la situación mantiene el equilibrio."
+  },
+  "unknown": "hora desconocida",
+  "noHour": "sin pilar de hora"
+ },
+ "balance": {
+  "title": "Equilibrio de los elementos",
+  "p": "El elemento más fuerte es {strong} ({sp}%) y el más débil es {weak} ({wp}%). {gi} Compensar {weakFull} junto con el elemento de apoyo ayuda, y los remedios de abajo están elegidos en torno al elemento clave {yongFull}.",
+  "giDayGan": "El mismo {gi} del tronco del día está en exceso, así que la energía solo circula hacia dentro. Vigila el patrón de cuidarte mientras la necesidad real queda sin atender.",
+  "giStrong": "El {gi} desfavorable está muy asentado, así que en los años en que entra tienden a repetirse los mismos errores.",
+  "giOk": "El elemento fuerte no es excesivo, así que los hábitos diarios pueden devolver bien el equilibrio."
+ },
+ "dayunSec": {
+  "title": "Ciclos de 10 años",
+  "head": "El arco mayor"
+ },
+ "yearSec": {
+  "title": "Fortuna anual · {y1} / {y2}"
+ },
+ "fieldSec": {
+  "title": "Detalle por área",
+  "meter": "Índice de energía",
+  "point": "energía"
+ },
+ "remedySec": {
+  "title": "Remedios · reforzar {el}",
+  "head": "Cómo reforzar {el}",
+  "intro": "Esta carta está más cómoda cuando entra la energía de {el}. Los puntos de abajo son solo cosas que puedes empezar hoy.",
+  "avoidTip": "{avoid} dispersa más tu energía. Sobre todo los días en que {gi} es fuerte (ver fortuna anual), aplázalo una vez más.",
+  "labels": {
+   "color": "Color de la suerte",
+   "dir": "Dirección de la suerte",
+   "nums": "Números de la suerte",
+   "time": "Buenas horas",
+   "season": "Estación de esta energía",
+   "food": "Comida",
+   "place": "Espacio · objetos"
+  }
+ },
+ "fineprintSaju": "El informe profundo se construye con la carta calculada con lunar-javascript y un resumen del elemento clave según el método eokbu (apoyar y suprimir). La misma fecha de nacimiento puede dar distinta dirección y punto de partida de los ciclos según la hora y el sexo. El resultado es para disfrutar y reflexionar, no es base para decisiones médicas, de inversión o legales.",
+ "tarotDeep": {
+  "sub": "Tres cartas hablaron del flujo de hoy; dos más revelan <b>qué lo bloquea</b> y <b>hacia dónde moverte</b>. Las dos extra se sacaron nuevas para no repetir las tres primeras.",
+  "summaryHead": "Lectura general",
+  "obstTag": "obstáculo central",
+  "adviceTag": "consejo oculto",
+  "obstMain": "<b>{name}{rev} — el obstáculo central.</b> {text} Que esta carta aparezca como {posD} significa que el bloqueo no está fuera, sino en {root}.",
+  "rootRev": "un sentimiento aún sin ordenar",
+  "rootUp": "la manera en que te aferras",
+  "advMain": "<b>{name}{rev} — consejo oculto.</b> {text} Si superpones esta carta a la conclusión de las tres ({last}), {advice}",
+  "advRev": "dar un paso atrás ahora es la respuesta, más que empujar.",
+  "advUp": "moverte primero, aunque sea poco, es la respuesta.",
+  "overall": {
+   "high": "La energía general es buena. Los buenos flujos hacen fácil saltarse una comprobación, así que mira una vez antes de decidir.",
+   "mid": "Un día bastante equilibrado. Dedícalo a estabilizar lo que haces más que a grandes cambios.",
+   "low": "Hoy compensa bajar el ritmo. Aplaza las decisiones importantes y dedica el tiempo a ordenar y revisar."
+  },
+  "ratioTitle": "Al derecho e invertidas, y las palabras clave",
+  "ratioPos": "{n} al derecho",
+  "ratioRev": "{n} en posición invertida",
+  "ratioTotal": "{n} en total",
+  "ratioText": [
+   "Solo {n} invertida. Las cartas miran en su mayoría hacia adelante, lo que dice que no hace falta cambiar mucho de dirección. Tampoco es del todo cómodo, así que comprueba lo que haga falta y muévete.",
+   "Tres al derecho, dos invertidas: mitad fluye, mitad se atasca. Pon el peso en el lado que fluye y no decidas hoy en el que se atasca. Sobre todo, frena un compás en el área que señalan las invertidas.",
+   "Tres están invertidas. Ahora hay más que parar y comprobar que empujar. Reduce los objetivos de hoy y dedica el tiempo a terminar lo que ya está abierto.",
+   "Con {n} invertidas, la mayoría están dadas la vuelta. Las cartas apuntan a ordenar y soltar más que a empezar algo nuevo. Aplazar las decisiones a mañana es suficiente."
+  ],
+  "kwRepeat": "Las palabras clave de esta lectura son <b>{top}</b>. En especial <b>{rep}</b> aparece en más de una carta. Cuanto más se repite una palabra, más es el centro de tu situación.",
+  "kwScatter": "Las palabras clave de esta lectura son <b>{top}</b>. Están dispersas en lugar de repetirse. Es un día para llevar varias cosas en paralelo más que centrarte en una.",
+  "balanceTitle": "Equilibrio con las cinco cartas",
+  "balanceNote": "Recalculado con las dos cartas extra: los números reflejan ya lo que te bloquea, no solo las tres primeras.",
+  "combiTitle": "Combinaciones de cartas",
+  "combiHead": "La {roleA}, {a}, y la {roleB}, {b}: {orient}",
+  "combiOrientBoth": "las dos al derecho.",
+  "combiOrientBothRev": "las dos invertidas.",
+  "combiOrientMixed": "una al derecho y otra invertida.",
+  "combiAdviceBoth": "Conclusión y consejo apuntan al mismo lado. Eso dice que el camino es correcto, así que no corrijas de más; añade una acción pequeña.",
+  "combiAdviceBothRev": "Conclusión y consejo están dadas la vuelta. Más que forzar el resultado, ordenar el tablero una vez y volver a plantearlo es más rápido.",
+  "combiAdviceARev": "La conclusión está bloqueada mientras la carta de consejo tiene la puerta abierta. No agarres el resultado; haz primero la acción pequeña que señala el consejo.",
+  "combiAdviceAUp": "La conclusión está abierta pero el consejo no tiene fuerza detrás. No dejes ahí un buen flujo; conviértelo en un paso concreto para que el resultado quede.",
+  "combiObstBoth": "Mente y obstáculo miran al mismo lado. Por eso es fácil empujar sin parar, y fácil pasar de largo del obstáculo. Fija hoy una sola cosa que comprobar.",
+  "combiObstBothRev": "La duda de dentro y el obstáculo real vienen de la misma raíz. En lugar de buscar la causa fuera, atiende lo único que estás aplazando y las dos cartas se sueltan.",
+  "combiObstARev": "La mente ya está cansada mientras el obstáculo aún tiene margen. Recupera la energía primero y luego tócalo, y el resultado cambia.",
+  "combiObstAUp": "La mente está llena mientras el obstáculo te agarra el pie. No empujes solo con voluntad; dedica tiempo primero a quitar un bloqueo.",
+  "combiBridge": "La carta del medio, {name}, es el puente entre las dos parejas. {text}",
+  "roleMind": "carta de la mente",
+  "roleObst": "carta del obstáculo",
+  "roleResult": "carta del resultado",
+  "roleAdvice": "carta del consejo",
+  "stepsTitle": "Qué hacer",
+  "step1Title": "Ahora mismo: un paso de {name}",
+  "step1Body": "{text} Una cosa hoy: elige una tarea que encaje con «{kw}» y pon un temporizador de diez minutos.",
+  "step2Title": "Esta semana: quitar el bloqueo",
+  "step2Body": "{text} La carta del obstáculo es {name}, así que dedica el tiempo de esta semana primero a quitar lo que señala. Reducirlo basta; no hace falta resolverlo.",
+  "step3Title": "Relaciones: empieza por {name}",
+  "step3Body": "{text} Recortar hoy una conversación de suposiciones ya cambia las cosas.",
+  "step4Title": "Dinero y trabajo: el resultado de {name}",
+  "step4Body": "{money} {work} Vuelve a mirar los grandes gastos y las grandes propuestas hacia {when}.",
+  "step5Title": "Evita: apurarte en {field}",
+  "step5Body": "Índice de {field}: {score}. Hoy no empieces nada nuevo ahí; solo continúa lo que ya está en marcha.",
+  "timingTip": "El momento de hoy es <b>{when}</b> y el lugar es <b>{where}</b>. Resuelve en esa franja la llamada y el ajuste pendientes.",
+  "onelineTitle": "Una línea para hoy",
+  "onelineTpl": "{name} dice: «{text}»",
+  "gLove": "💗 Amor",
+  "gMoney": "🪙 Dinero",
+  "gWork": "📚 Trabajo · estudio",
+  "gGeneral": "✨ General",
+  "fieldLove": "el amor y las relaciones",
+  "fieldMoney": "el dinero",
+  "fieldWork": "el trabajo y el estudio",
+  "fineprint": "La lectura profunda combina las palabras clave, la orientación y las puntuaciones de área de las cinco cartas. La misma carta se lee distinto según las que la acompañan; el resultado es para disfrutar y reflexionar."
+ },
+ "lock": {
+  "sajuTitle": "Abrir el informe completo de saju",
+  "tarotTitle": "Dos cartas más y qué hacer",
+  "sajuDesc": "La carta gratuita muestra tus ocho caracteres y la energía de hoy. El informe profundo mira los próximos 80 años y da respuestas por área.",
+  "tarotDesc": "Dos cartas más se suman a las tres que sacaste para leer qué te bloquea y el consejo oculto. Las cartas se calculan de verdad y el consejo sale de las cartas sacadas.",
+  "featSaju": [
+   "<b>Ciclos de 10 años</b>: el tallo y la rama de cada década, un índice de flujo y la lectura del ciclo actual",
+   "<b>Fortuna anual {y1} · {y2}</b>: qué hacer y qué evitar este año y el siguiente",
+   "<b>Detalle por área</b>: riqueza · carrera y negocio · amor y gente · salud",
+   "<b>Remedios personales</b>: color, dirección, números y consejos prácticos desde tu elemento clave"
+  ],
+  "featTarot": [
+   "<b>Dos cartas más</b>: el obstáculo central y el consejo oculto",
+   "<b>Lectura de cinco cartas</b>: cómo se relacionan entre ellas",
+   "<b>Al derecho e invertidas, y palabras clave</b>: el centro de esta lectura",
+   "<b>Qué hacer</b>: acciones reales para hoy y esta semana"
+  ],
+  "expired": "El periodo de acceso ({days} días) ha terminado y el informe vuelve a estar bloqueado. Introduce una clave nueva para abrirlo.",
+  "cta": "Abrir el informe completo · {price}",
+  "keyBtn": "Introducir clave",
+  "keyBtnOnly": "Introducir una clave para abrir",
+  "lockfootSale": "Es un pase de {days} días. Una compra abre los informes profundos de tarot y saju; introduce la clave que emite Polar y queda guardada en este navegador {days} días.",
+  "lockfootOnly": "Con una clave puedes abrir los informes profundos. Al introducirla queda guardada en este navegador {days} días.",
+  "previewTagSaju": "🔒 El informe profundo se abre tras comprobar una clave",
+  "previewTagTarot": "🔒 Las dos cartas extra y el consejo se abren tras comprobar una clave",
+  "kindSaju": "informe profundo de saju",
+  "kindTarot": "lectura profunda de tarot"
+ },
+ "openbar": {
+  "preview": "Modo de previsualización — abierto sin una compra real",
+  "off": "Cerrar",
+  "on": "Informe profundo abierto · clave {code}{until}",
+  "until": " · hasta {date}",
+  "change": "Cambiar clave"
+ },
+ "sheet": {
+  "titlePay": "Abrir el informe profundo",
+  "titleKey": "Introducir una clave",
+  "descPay": "Incluido el {kind}, una compra abre los informes profundos de tarot y saju durante {days} días. Al terminar el pago en el checkout de Polar se emite una clave por correo y en el portal de cliente de Polar; introdúcela abajo y queda guardada en este navegador.",
+  "descKey": "Si tienes una clave, pégala tal cual. Cuando se verifique, el informe se desbloquea y la clave se guarda en este navegador {days} días.",
+  "boxNote": "{priceNote}<br>El pago se realiza en el checkout seguro de Polar (Polar Software, Inc.) y los datos de la tarjeta no se guardan en este sitio.",
+  "payBtn": "Abrir el checkout de Polar · {price}",
+  "payNoLink": "Tienda Polar aún no conectada",
+  "noLinkNotice": "El enlace de pago aún no está conectado. Si tienes una clave, introdúcela abajo.",
+  "label": "Clave de licencia",
+  "placeholder": "ej. TAROT-1C285B2D-6CE6-4BC7-B8BE-ADB6A7E304DA",
+  "activate": "Comprobar la clave y abrir",
+  "activating": "Comprobando la clave…",
+  "portal": "Buscar mi clave en el portal de cliente de Polar",
+  "fine": "· Las claves se comprueban con la API pública de License Key para clientes de Polar; no hay token de autenticación en la página. El registro verificado se guarda solo en este navegador.<br>· Si no ves la clave, está también en el correo de pago y en el portal de cliente de Polar.",
+  "closeAria": "Cerrar",
+  "dialogAria": "Abrir el informe profundo"
+ },
+ "verify": {
+  "empty": "Introduce tu clave de licencia.",
+  "notReady": "Polar aún no está conectado. Cuando se configure el Organization ID, las claves se podrán comprobar al momento.",
+  "expired": "Esta clave ha caducado o se ha desactivado. Revisa su estado en el portal de cliente de Polar o compra un pase nuevo.",
+  "ok": "Clave verificada. El informe profundo está abierto.",
+  "limit": "Esta clave ha llegado a su límite de uso. Revisa los usos restantes en el portal de cliente de Polar.",
+  "orgBad": "El ajuste de Polar (Organization ID) no es válido. El operador debe revisar organizationId en assets/pro-config.js.",
+  "format": "El formato de la clave no parece correcto. Copia el código del correo de pago exactamente y pégalo otra vez.",
+  "net": "No se pudo conectar con Polar. Revisa la conexión e inténtalo de nuevo.",
+  "server": "Polar no responde. Inténtalo de nuevo en un momento.",
+  "notFound": "No se pudo verificar esta clave. Pega el código tal como aparece en el correo de pago o en el portal de cliente de Polar.",
+  "generic": "No se pudo verificar la clave. Inténtalo de nuevo en un momento."
+ },
+ "toast": {
+  "previewOn": "Modo de previsualización activo · no se guarda nada",
+  "noLink": "La tienda Polar aún no está conectada",
+  "opened": "Clave verificada · el informe profundo está abierto",
+  "checking": "Comprobando la clave de tu compra…",
+  "returned": "Has vuelto de Polar. Pega la clave del correo de pago o del portal de cliente de Polar y se abre el informe profundo.",
+  "noLinkSheet": "La tienda Polar aún no está conectada. Cuando se configure el Checkout Link, este botón abrirá el checkout de Polar. Por ahora puedes ver las pantallas profundas en previsualización."
+ },
+ "priceNote": "Pase de 30 días · informes profundos de tarot y saju",
+ "productName": "Informe profundo de Tarot y Saju",
+ "yearCard": "{y} · {gz}",
+ "dayunCard": "{y1}–{y2} · ciclo {gz} · {lv} {score}",
+ "yearHead": "{y} · {gz} · {tg} · {lv} {score}",
+ "yearTag": "{lv} {score}",
+ "posZhi": "{pos} · {zhi}",
+ "chongListSep": ", ",
+ "ageRange": "{a}–{b} años"
+}

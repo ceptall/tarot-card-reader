@@ -1,0 +1,208 @@
+{
+ "chart": {
+  "titleName": "{name}的命盘与用神",
+  "titlePlain": "你的命盘与用神",
+  "lead": "日主是{gan}（{el}），这是本命的中心。助我之气占{support}%，{phrase}，所以{body} 因此本命的关键用神是{yong}，添力的喜神是{hui}。",
+  "phrase": {
+   "strong": "充裕（身强）",
+   "weak": "不足（身弱）",
+   "balanced": "接近均衡（中和）"
+  },
+  "body": {
+   "strong": "把力量向外用（工作、财、表达）会有成果，比起再加力，减掉一些更有利。",
+   "weak": "要先把补自己的那一侧（学习、人、休息）照顾好，工作与关系才稳定。",
+   "balanced": "随情况改变用力的方向，就能保持平衡。"
+  },
+  "unknown": "时辰不详",
+  "noHour": "不计时柱"
+ },
+ "balance": {
+  "title": "五行平衡",
+  "p": "最强的气是{strong}（{sp}%），最弱的气是{weak}（{wp}%）。{gi} 不足的{weakFull}之气适合与喜神一起补，下面的开运法是以用神{yongFull}为基准选的。",
+  "giDayGan": "与日主相同的{gi}之气过于集中，能量只在内部打转。小心为了照顾自己反而腾不出手去做真正需要的事。",
+  "giStrong": "忌神{gi}之气坐得很强，这股气进入的年份里同样的失误容易重复。",
+  "giOk": "强气并不过盛，靠生活习惯就足以调匀。"
+ },
+ "dayunSec": {
+  "title": "十年大运",
+  "head": "大运的大流向"
+ },
+ "yearSec": {
+  "title": "流年 · {y1} / {y2}"
+ },
+ "fieldSec": {
+  "title": "分领域详细报告",
+  "meter": "气指数",
+  "point": "气"
+ },
+ "remedySec": {
+  "title": "专属开运法 · 补{el}",
+  "head": "用神{el}的补法",
+  "intro": "本命在{el}之气进来时最舒服。下面只挑今天就能开始做的事。",
+  "avoidTip": "{avoid}——这些都会把气散得更开。尤其{gi}之气强的日子（参考流年），再往后推一天。",
+  "labels": {
+   "color": "幸运色",
+   "dir": "幸运方位",
+   "nums": "幸运数字",
+   "time": "好时辰",
+   "season": "之气的季节",
+   "food": "食物",
+   "place": "空间·小物"
+  }
+ },
+ "fineprintSaju": "深度报告基于用 lunar-javascript 算出的命盘与抑扶方式的用神总结。同一个出生日期，也会因出生时辰与性别不同而使大运的方向与起点不同。结果仅供娱乐与自省，不作为医疗、投资、法律判断的依据。",
+ "tarotDeep": {
+  "sub": "三张牌说了今天的流向，再加两张，<b>是什么在阻挡</b>与<b>该往哪里动</b>就显现出来了。追加的两张与原有牌不重叠，是重新抽的。",
+  "summaryHead": "综合解读",
+  "obstTag": "核心阻碍",
+  "adviceTag": "隐藏的建议",
+  "obstMain": "<b>{name}{rev} —— 核心阻碍。</b> {text} 这张牌作为{posD}出现，意味着现在的卡点不在外面，而在{root}。",
+  "rootRev": "还没理清的心",
+  "rootUp": "你抓着不放的方式",
+  "advMain": "<b>{name}{rev} —— 隐藏的建议。</b> {text} 把这张牌叠在三张牌给出的结论（{last}）上看，{advice}",
+  "advRev": "现在比起硬推，退一步才是答案。",
+  "advUp": "哪怕小，先动起来才是答案。",
+  "overall": {
+   "high": "整体之气偏好。只是好流向越容易跳过确认，决定前再回看一次。",
+   "mid": "平稳流过的一天。比起制造大变化，把现在做的事稳住更好。",
+   "low": "今天放慢速度更有利。重要决定往后推，把时间用在整理与检查。"
+  },
+  "ratioTitle": "正逆位比例与关键词",
+  "ratioPos": "正位 {n}张",
+  "ratioRev": "逆位 {n}张",
+  "ratioTotal": "综合 {n}",
+  "ratioText": [
+   "逆位只有{n}张。牌大多朝前，说明不必大幅改变现在的方向。但也不完全轻松，所以只确认该确认的，然后行动。",
+   "正3·逆2，一半顺畅一半卡住。把力加在顺的那侧，卡的那侧今天别做决定。尤其逆位牌指向的领域，慢一拍。",
+   "逆位三张。现在比起往前推，更该停下来确认。把今天的目标减下来，把时间用在收尾已展开的事。",
+   "逆位{n}张，大多翻了过来。牌在指今天不要新开始，而是整理与放下。决定推到明天也足够。"
+  ],
+  "kwRepeat": "这次解读的关键词是<b>{top}</b>。尤其<b>{rep}</b>在两张以上重叠。同一个词越重复，越说明那个主题是你现在状况的中心。",
+  "kwScatter": "这次解读的关键词是<b>{top}</b>。关键词没有重叠，比较分散。比起专注一件事，今天是并行处理几件事的日子。",
+  "balanceTitle": "五张牌运势平衡",
+  "balanceNote": "把追加的两张也算进去重新算了。比起只看三张，这组数字也反映了现在阻挡你的东西。",
+  "combiTitle": "牌面组合解读",
+  "combiHead": "{roleA}是{a}，{roleB}是{b} —— {orient}",
+  "combiOrientBoth": "两张都是正位。",
+  "combiOrientBothRev": "两张都是逆位。",
+  "combiOrientMixed": "一张正位，一张逆位。",
+  "combiAdviceBoth": "结论与建议指向同一方向。这是现在走的路是对的讯号，所以不要大改，再加一个小行动。",
+  "combiAdviceBothRev": "结论与建议都翻了过来。与其硬造结果，先把局面整理一次再重抓更快。",
+  "combiAdviceARev": "结论卡着，而建议牌的门是开的。别去抓结果，先做建议指向的小行动。",
+  "combiAdviceAUp": "结论是开的，但建议那侧没有力。别把好流向放着，要落到具体一步，结果才会留下。",
+  "combiObstBoth": "心与阻碍朝同一方向。所以容易不停往前推，也容易看不见阻碍就走过去。今天只定一件要确认的事。",
+  "combiObstBothRev": "心里的犹豫与实际阻碍出自同一个根。与其在外面找原因，先处理你正在拖的那一件，两张牌会一起松开。",
+  "combiObstARev": "心已经先累了，阻碍那边却还有动的余地。恢复能量之后再碰，结果会不同。",
+  "combiObstAUp": "心是满的，阻碍却拖住了脚。别只靠意志硬推，先把时间用在拿掉一个阻碍上。",
+  "combiBridge": "中间的流之牌（{name}）是连接两个组合的桥。{text}",
+  "roleMind": "心之牌",
+  "roleObst": "阻碍之牌",
+  "roleResult": "结果之牌",
+  "roleAdvice": "建议之牌",
+  "stepsTitle": "综合行动建议",
+  "step1Title": "现在就做 —— {name}给的一步",
+  "step1Body": "{text} 今天就这一件：挑一件符合“{kw}”的事，用十分钟计时开始。",
+  "step2Title": "这周 —— 清掉阻碍",
+  "step2Body": "{text} 阻碍牌是{name}，所以这周的时间先放在消除它指向的东西上。不必解决，缩小就够。",
+  "step3Title": "关系 —— 从{name}开始",
+  "step3Body": "{text} 今天少一次没确认就臆测的对话，就已经不一样了。",
+  "step4Title": "钱与事 —— {name}的结果",
+  "step4Body": "{money} {work} 大的支出与大的提案，在{when}再看一次。",
+  "step5Title": "要避开的 —— 在{field}上着急",
+  "step5Body": "{field}的指数是{score}。这个领域今天不要新开始，只延续已经在做的事。",
+  "timingTip": "今天的执行时机是<b>{when}</b>，方位以<b>{where}</b>为好。拖着的联系与结算放在这个时段处理。",
+  "onelineTitle": "今日一句",
+  "onelineTpl": "{name}传来的一句话 —— “{text}”",
+  "gLove": "💗 爱情",
+  "gMoney": "🪙 金钱",
+  "gWork": "📚 事业·学业",
+  "gGeneral": "✨ 综合",
+  "fieldLove": "爱情与关系",
+  "fieldMoney": "金钱",
+  "fieldWork": "事业与学业",
+  "fineprint": "深度解读把抽到的五张牌的关键词、方向与领域分数组合计算。同一张牌也会因同时出现的牌而解释不同，结果仅供娱乐与自省。"
+ },
+ "lock": {
+  "sajuTitle": "打开八字深度报告全文",
+  "tarotTitle": "追加两张深度解读 & 综合行动建议",
+  "sajuDesc": "现在看到的免费命盘只到八个字与今日之气。深度报告一起看未来八十年的流向与各领域的答案。",
+  "tarotDesc": "在现在抽的三张上再加两张，读到正在阻挡你的事与隐藏的建议。牌是真正计算出来的，建议也来自抽到的牌。",
+  "featSaju": [
+   "<b>十年大运</b> —— 各年龄段的干支与运势指数、现在大运的解读",
+   "<b>{y1}·{y2}流年</b> —— 今年与明年该做与该避的事",
+   "<b>分领域详细</b> —— 财·事业与生意·爱情与人际·健康",
+   "<b>专属开运法</b> —— 以用神为基准的幸运色·方位·数字·实践提示"
+  ],
+  "featTarot": [
+   "<b>追加两张</b> —— 核心阻碍·隐藏建议的牌",
+   "<b>五张综合解读</b> —— 连牌与牌之间的关系一起读",
+   "<b>正逆位比例与关键词</b> —— 这次解读的中心主题",
+   "<b>综合行动建议</b> —— 今天·这周实际要做的事"
+  ],
+  "expired": "使用期（{days}天）已结束，回到锁定状态。输入新的许可证密钥即可再打开。",
+  "cta": "打开深度报告全文 · {price}",
+  "keyBtn": "输入许可证密钥",
+  "keyBtnOnly": "输入密钥并打开",
+  "lockfootSale": "这是{days}天通行证。付款后塔罗深度与八字深度一起打开，输入 Polar 发出的许可证密钥后保存在本浏览器{days}天。",
+  "lockfootOnly": "有许可证密钥就能看深度报告。输入后保存在本浏览器{days}天。",
+  "previewTagSaju": "🔒 深度报告正文在确认许可证密钥后打开",
+  "previewTagTarot": "🔒 追加两张与行动建议在确认许可证密钥后打开",
+  "kindSaju": "八字深度报告",
+  "kindTarot": "塔罗深度解读"
+ },
+ "openbar": {
+  "preview": "深度预览模式 —— 没有实际付款就打开的页面",
+  "off": "关闭",
+  "on": "深度报告已打开 · 密钥 {code}{until}",
+  "until": " · 到{date}为止",
+  "change": "更换密钥"
+ },
+ "sheet": {
+  "titlePay": "打开深度报告",
+  "titleKey": "输入许可证密钥",
+  "descPay": "包含{kind}，一次付款让塔罗深度与八字深度一起打开{days}天。在 Polar 付款完成后，许可证密钥会发到邮箱与 Polar 客户门户，把它输入下面就会保存在本浏览器，下次也能打开。",
+  "descKey": "拿到许可证密钥就原样粘贴。确认后锁定解除，并保存在本浏览器{days}天。",
+  "boxNote": "{priceNote}<br>付款在 Polar（Polar Software, Inc.）的安全结账页完成，卡信息不会保存在本站。",
+  "payBtn": "打开 Polar 结账页 · {price}",
+  "payNoLink": "Polar 商店尚未连接",
+  "noLinkNotice": "付款链接还没接上。如果有许可证密钥，请在下面输入。",
+  "label": "许可证密钥 (License Key)",
+  "placeholder": "例：TAROT-1C285B2D-6CE6-4BC7-B8BE-ADB6A7E304DA",
+  "activate": "确认密钥并打开",
+  "activating": "正在确认密钥…",
+  "portal": "在 Polar 客户门户查找我的许可证密钥",
+  "fine": "· 密钥使用 Polar 面向客户的公开 License Key API 确认，页面中不含认证令牌。确认记录只保存在本浏览器。<br>· 找不到密钥时，付款完成邮件里的链接与 Polar 客户门户也能看到同一个密钥。",
+  "closeAria": "关闭",
+  "dialogAria": "打开深度报告"
+ },
+ "verify": {
+  "empty": "请输入许可证密钥。",
+  "notReady": "Polar 还在准备中。Organization ID 连接后就能立刻确认密钥。",
+  "expired": "许可证密钥的使用期已结束或已停用。请在 Polar 客户门户查看状态，或购买新的通行证。",
+  "ok": "许可证密钥已确认。深度报告已打开。",
+  "limit": "许可证密钥已超过使用上限。请在 Polar 客户门户查看剩余次数。",
+  "orgBad": "Polar 设置（Organization ID）不正确。运营者需要检查 assets/pro-config.js 的 organizationId。",
+  "format": "密钥格式不对。请把付款邮件里的代码原样复制粘贴。",
+  "net": "连接不上 Polar。请检查网络后再试。",
+  "server": "Polar 没有响应。请稍后再试。",
+  "notFound": "没能确认这个密钥。请把付款完成邮件或 Polar 客户门户里的代码原样粘贴。",
+  "generic": "没能确认密钥。请稍后再试。"
+ },
+ "toast": {
+  "previewOn": "已进入深度预览模式 · 不会保存",
+  "noLink": "Polar 商店尚未连接",
+  "opened": "密钥已确认 · 深度报告已打开",
+  "checking": "正在确认付款后收到的许可证密钥…",
+  "returned": "已从 Polar 返回。粘贴付款完成邮件或 Polar 客户门户里的许可证密钥，深度报告就会打开。",
+  "noLinkSheet": "Polar 商店尚未连接。Checkout Link 接上后，这个按钮会直接打开 Polar 结账页。现在可以用预览查看深度页面。"
+ },
+ "priceNote": "30天通行证 · 塔罗深度 + 八字深度",
+ "productName": "塔罗 & 八字深度报告",
+ "yearCard": "{y}年 {gz}年",
+ "dayunCard": "{y1}~{y2} · {gz} 大运 · {lv} {score}",
+ "yearHead": "{y}年 {gz} · {tg} · {lv} {score}",
+ "yearTag": "{lv} {score}",
+ "posZhi": "{pos}支 {zhi}",
+ "chongListSep": "、",
+ "ageRange": "{a}~{b}岁"
+}

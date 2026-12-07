@@ -853,7 +853,7 @@
         '<div class="pro-tip" style="margin-top:11px"><span class="ti">✅</span><span><b>이 해에 하면 좋은 것</b><br>' +
         t.do.map((x) => "· " + x).join("<br>") + "</span></div>" +
         '<div class="pro-tip" style="margin-top:7px;background:rgba(232,118,95,.09);border-color:rgba(232,118,95,.26);color:#f0b6a6"><span class="ti">⚠️</span><span><b>이 해에 피할 것</b><br>' +
-        eun(t.avoid) + " 이 해에 특히 조심하세요. 큰 결정은 하루 묵혀서 다시 보세요.</span></div>" +
+        eun(t.avoid) + " 특히 조심하세요. 큰 결정은 하루 묵혀서 다시 보세요.</span></div>" +
         "</div>";
     }).join("");
 
@@ -897,8 +897,8 @@
       '<div class="pro-card">' +
       "<h4><span class=\"ico\">🌿</span>오행 균형</h4>" +
       elBarsHTML(A) +
-      "<p style=\"margin-top:12px\">" + ELN[A.strongest] + "(" + (A.pct[A.strongest] || 0) + "%)가 가장 강하고 " + ELN[A.weakest] +
-      "(" + (A.pct[A.weakest] || 0) + "%)가 가장 약해요. " +
+      "<p style=\"margin-top:12px\">가장 강한 기운은 " + ELN[A.strongest] + "(" + (A.pct[A.strongest] || 0) + "%), 가장 약한 기운은 " + ELN[A.weakest] +
+      "(" + (A.pct[A.weakest] || 0) + "%)예요. " +
       (A.giEl === A.dayEl
         ? "일간과 같은 " + ELFULL[A.giEl] + " 기운이 과하게 몰려 있어 에너지가 안으로만 도는 구조예요. 나를 챙기느라 정작 필요한 곳에 손을 못 대는 패턴을 조심하세요."
         : A.pct[A.giEl] >= 35

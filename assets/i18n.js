@@ -7,7 +7,8 @@
   "use strict";
 
   var LANGS = ["ko", "en", "ja", "es", "zh"];
-  var STORE_KEY = "ceptall_lang_v1";
+  var STORE_KEY = "ceptall_lang";
+  var LEGACY_KEY = "ceptall_lang_v1";
   var packs = window.CEP_PACKS || {};
 
   function normalize(code) {
@@ -24,7 +25,18 @@
     try { return normalize(new URLSearchParams(window.location.search).get("lang")); } catch (e) { return ""; }
   }
   function fromStore() {
-    try { return normalize(window.localStorage.getItem(STORE_KEY)); } catch (e) { return ""; }
+    try {
+      var v = normalize(window.localStorage.getItem(STORE_KEY));
+      if (v) return v;
+      // 이전 버전 키에서 한 번 옮겨온다 (다른 ceptall 앱과 같은 키를 쓴다)
+      var old = normalize(window.localStorage.getItem(LEGACY_KEY));
+      if (old) {
+        window.localStorage.setItem(STORE_KEY, old);
+        window.localStorage.removeItem(LEGACY_KEY);
+        return old;
+      }
+      return "";
+    } catch (e) { return ""; }
   }
   function fromBrowser() {
     var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || navigator.userLanguage || ""];

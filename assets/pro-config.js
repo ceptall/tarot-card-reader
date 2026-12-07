@@ -26,10 +26,10 @@
    5) portalUrl (선택) Polar 고객 포털 주소. 예) "https://polar.sh/ceptall/portal"
    ========================================================= */
 window.POLAR_CONFIG = {
-  checkoutUrl: "",
-  organizationId: "",
-  benefitId: "",
-  portalUrl: "",
+  checkoutUrl: "https://buy.polar.sh/polar_cl_5eUEYyLA5s7vToBhci5fS96NbLj3GmN31aJl33o71BK",
+  organizationId: "8ddc3e9e-f7ed-4f91-b6eb-e15a7196560c",
+  benefitId: "45149bf1-004f-482f-b377-ae7e8ba236c5",
+  portalUrl: "https://polar.sh/ceptall/portal",
   priceText: "$2.99",
   priceNote: "1회 결제 · 타로 심화 + 사주 심화 모두 열림",
   productName: "타로 & 사주 심화 리포트",

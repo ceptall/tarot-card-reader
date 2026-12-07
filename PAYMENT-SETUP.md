@@ -106,8 +106,22 @@ POST https://api.polar.sh/v1/customer-portal/license-keys/activate
 
 미리보기 상태는 `localStorage` 에 저장되지 않아 일반 방문자에게 열리지 않습니다.
 
-## 7. 미결 사항
+## 7. 현재 적용된 값 (2026-12-08 연결)
+
+| 항목 | 값 |
+| --- | --- |
+| Organization ID | `8ddc3e9e-f7ed-4f91-b6eb-e15a7196560c` |
+| 상품 | `ceptall Digital Insight & Reflection Pass` ($2.99 one-time) · ID `2aefa986-02ee-43fd-b83c-5bcb1da2e0b8` |
+| License Key Benefit | `타로·사주 심화 리포트 이용권` · prefix `CEPTALL` · ID `45149bf1-004f-482f-b377-ae7e8ba236c5` |
+| Checkout Link | `https://buy.polar.sh/polar_cl_5eUEYyLA5s7vToBhci5fS96NbLj3GmN31aJl33o71BK` |
+| Success / Return URL | `https://ceptall.github.io/tarot-card-reader/?checkout_id={CHECKOUT_ID}` / `https://ceptall.co.kr/tarot-saju/` |
+| 고객 포털 | `https://polar.sh/ceptall/portal` |
+
+> Polar 조직이 아직 **test mode** 라서 실제 카드 결제는 승인되지 않습니다. Polar 대시보드 → Finance → Account 의 남은 단계(신원 확인 · 정산 계좌 연결 · Account Review 제출 → Go live)를 운영자가 마쳐야 실결제가 열립니다.
+
+## 8. 미결 사항
 
 - `checkoutUrl` / `organizationId` 가 비어 있는 동안에는 결제 버튼이 **"Polar 스토어 연동 준비 중"** 안내를 띄우고 이용권 코드 입력으로 유도합니다. 실제 결제·검증은 두 값이 채워진 뒤에만 동작합니다.
+- Polar 조직이 test mode 인 동안에는 결제 페이지에 "ceptall is in test mode · Payments are currently unavailable" 안내가 뜨고 Pay now 가 잠깁니다.
 - 코드를 바꿨을 때는 `index.html` 의 `?v=` 캐시 버스터를 함께 올려야 방문자 브라우저에 바로 반영됩니다.
 - Polar는 판매 대행(Merchant of Record)이라 카드 명세서에 Polar 이름이 찍히고, 세금·영수증은 Polar가 처리합니다.

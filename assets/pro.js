@@ -55,6 +55,7 @@
   }
   function ro(word) { return word + (hasBatchim(word) ? "으로" : "로"); }
   function eun(word) { return word + (hasBatchim(word) ? "은" : "는"); }
+  function iga(word) { return word + (hasBatchim(word) ? "이" : "가"); }
 
   const ORGAN = {
     wood: "간·담낭, 눈과 근육", fire: "심장·혈관, 시력과 수면",
@@ -1138,7 +1139,7 @@
     const where = LUCKY.directions[Math.floor(seed / 7) % LUCKY.directions.length];
 
     const steps = [
-      { t: "지금 바로 — " + a1.card.name + "이 주는 한 걸음", b: t1.general + " 오늘 안에 이 하나만: '" + (a1.card.kw[0] || "정리") + "'에 해당하는 일을 골라 10분 타이머로 시작해 보세요." },
+      { t: "지금 바로 — " + iga(a1.card.name) + " 주는 한 걸음", b: t1.general + " 오늘 안에 이 하나만: '" + (a1.card.kw[0] || "정리") + "'에 해당하는 일을 골라 10분 타이머로 시작해 보세요." },
       { t: "이번 주 — 걸림돌 치우기", b: t0.general + " 장애물 카드가 " + a0.card.name + "이니, 이 카드가 가리키는 것을 없애는 데 이번 주 시간을 먼저 배정하세요. 해결이 아니라 축소만 해도 충분해요." },
       { t: "관계 — " + mind.card.name + "에서 시작", b: t1.love + " 확인하지 않고 넘겨짚는 대화를 오늘 하나 줄이는 것만으로도 달라져요." },
       { t: "돈·일 — " + last.card.name + "의 결과", b: t0.money + " " + t0.work + " 큰 지출과 큰 제안은 " + when + "에 다시 보세요." },
@@ -1212,7 +1213,7 @@
       '<div class="pro-card" style="background:rgba(217,184,120,.08);border-color:rgba(217,184,120,.28)">' +
       "<h4><span class=\"ico\">🕯</span>오늘의 한 줄</h4>" +
       "<p style=\"font-family:var(--serif);font-size:14.5px;line-height:1.8;color:#f4e6c9\">" +
-      a1.card.name + "이 건네는 말 — “" + (a1.rev ? a1.card.rev.general : a1.card.up.general) + "”</p>" +
+      iga(a1.card.name) + " 건네는 말 — “" + (a1.rev ? a1.card.rev.general : a1.card.up.general) + "”</p>" +
       "</div>" +
 
       '<p class="pro-fineprint">심화 리딩은 뽑힌 5장의 키워드·방향·영역 점수를 조합해 계산합니다. 같은 카드라도 함께 나온 카드에 따라 해석이 달라지며, 결과는 재미와 성찰을 위한 것입니다.</p>';

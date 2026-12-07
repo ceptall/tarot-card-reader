@@ -23,7 +23,7 @@ Stripe Payment Link + n8n 검증 웹훅은 쓰지 않고, **Polar(`polar.sh`) Ch
    - (선택) Limit Activations: 기기를 제한할 때만 켜기 — **끄면 코드만으로 검증**되고, 켜면 사이트가 검증 전에 자동으로 `activate`를 한 번 호출합니다
 3. 만든 Benefit을 1에서 만든 Product에 붙입니다 (**Catalog → Products → 해당 상품 → Benefits**).
 
-> 결제가 끝나면 Polar가 **결제 메일과 고객 포털(Purchases → Benefits)에 이용권 코드를 발급**합니다. 고객은 그 코드를 사이트의 "이용권 코드 입력"에 붙여넣으면 잠금이 풀립니다.
+> 결제가 끝나면 Polar가 **결제 메일과 고객 포털(Overview의 Benefits)에 이용권 코드를 발급**합니다. 고객은 그 코드를 사이트의 "이용권 코드 입력"에 붙여넣으면 잠금이 풀립니다.
 
 ## 3. Checkout Link 만들기
 

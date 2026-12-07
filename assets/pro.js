@@ -1452,7 +1452,7 @@
         ? '<p class="pro-fineprint" style="margin-top:2px"><a href="' + esc(CONFIG.portalUrl) + '" target="_blank" rel="noopener" style="color:#f0d9a8">Polar 고객 포털에서 내 이용권 코드 찾기</a></p>'
         : "") +
       '<p class="pro-fineprint">· 코드 확인은 Polar의 고객용 공개 License Key API로 처리하며, 인증 토큰은 페이지에 들어가지 않아요. 확인된 기록은 이 브라우저에만 저장돼요.<br>' +
-      "· 코드가 보이지 않으면 결제 완료 메일에 온 링크나 Polar 고객 포털의 Purchases → Benefits 에서 확인할 수 있어요.</p>" +
+      "· 코드가 보이지 않으면 결제 완료 메일에 온 링크나 Polar 고객 포털에서도 같은 코드를 볼 수 있어요.</p>" +
       "</div>";
   }
 

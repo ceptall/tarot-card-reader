@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -26,8 +26,8 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="style.css?v=26" />
-  <link rel="stylesheet" href="assets/pro.css?v=26" />
+  <link rel="stylesheet" href="style.css?v=27" />
+  <link rel="stylesheet" href="assets/pro.css?v=27" />
   <!-- ceptall embed: report content height to the parent page so the iframe fits (no inner scroll) -->
   <script>
   (function () {
@@ -71,91 +71,94 @@
 <body>
   <main class="app">
     <header class="brand">
-      <span class="brand-mark"><span class="dot">🔮</span>타로 &amp; 사주</span>
-      <span class="brand-sub">mystic lab</span>
+      <span class="brand-mark"><span class="dot">🔮</span><span data-i18n="ui.brand">타로 &amp; 사주</span></span>
+      <span class="brand-right">
+        <span class="brand-sub" data-i18n="ui.brandSub">mystic lab</span>
+        <span id="lang-switch"></span>
+      </span>
     </header>
 
     <nav class="tabs" role="tablist">
-      <button class="tab on" data-tab="tarot" type="button" role="tab">🃏 3카드 타로</button>
-      <button class="tab" data-tab="saju" type="button" role="tab">🔮 만세력 사주</button>
+      <button class="tab on" data-tab="tarot" type="button" role="tab" data-i18n="ui.tabTarot">🃏 3카드 타로</button>
+      <button class="tab" data-tab="saju" type="button" role="tab" data-i18n="ui.tabSaju">🔮 만세력 사주</button>
     </nav>
 
     <!-- ============== TAROT ============== -->
     <section id="tab-tarot" class="screen">
-      <span class="pill">오늘의 3카드 리딩</span>
-      <h1>세 장의 카드가<br /><em>오늘</em>을 말해요</h1>
-      <p class="lead">마음을 비우고 카드를 넘겨보세요. 마음 · 흐름 · 결과의 세 장으로 오늘의 연애운·금전운·직장운을 읽어드려요.</p>
+      <span class="pill" data-i18n="ui.tPill">오늘의 3카드 리딩</span>
+      <h1 data-i18n-html="ui.tH1">세 장의 카드가<br /><em>오늘</em>을 말해요</h1>
+      <p class="lead" data-i18n="ui.tLead">마음을 비우고 카드를 넘겨보세요. 마음 · 흐름 · 결과의 세 장으로 오늘의 연애운·금전운·직장운을 읽어드려요.</p>
 
       <div class="spread">
         <div class="spread-row" id="spread-row"></div>
       </div>
 
-      <button class="btn btn-primary" id="draw-btn" type="button">카드 뽑기</button>
-      <p class="note">카드는 22장 메이저 아르카나에서 무작위로 뽑아요. 역방향 카드도 나올 수 있어요.</p>
+      <button class="btn btn-primary" id="draw-btn" type="button" data-i18n="ui.tBtn">카드 뽑기</button>
+      <p class="note" data-i18n="ui.tNote">카드는 22장 메이저 아르카나에서 무작위로 뽑아요. 역방향 카드도 나올 수 있어요.</p>
 
       <div id="tarot-result"></div>
       <footer class="foot">
-        타로 &amp; 만세력 사주<br />
-        결과는 재미와 성찰을 위한 것이며, 중요한 결정의 근거는 아니에요.
+        <span data-i18n="ui.tFoot1">타로 &amp; 만세력 사주</span><br />
+        <span data-i18n="ui.tFoot2">결과는 재미와 성찰을 위한 것이며, 중요한 결정의 근거는 아니에요.</span>
       </footer>
     </section>
 
     <!-- ============== SAJU ============== -->
     <section id="tab-saju" class="screen hidden">
-      <span class="pill">만세력 · 오늘의 운세</span>
-      <h1>내 사주팔자와<br /><em>오늘의 기운</em></h1>
-      <p class="lead">생년월일시를 입력하면 사주팔자(년·월·일·시), 오행 비율, 일간 성격과 오늘의 운세를 계산해드려요.</p>
+      <span class="pill" data-i18n="ui.sPill">만세력 · 오늘의 운세</span>
+      <h1 data-i18n-html="ui.sH1">내 사주팔자와<br /><em>오늘의 기운</em></h1>
+      <p class="lead" data-i18n="ui.sLead">생년월일시를 입력하면 사주팔자(년·월·일·시), 오행 비율, 일간 성격과 오늘의 운세를 계산해드려요.</p>
 
       <div class="form-card" style="margin-top:18px">
         <div class="field">
-          <label>달력</label>
+          <label data-i18n="ui.cal">달력</label>
           <div class="seg" id="cal-seg">
-            <button type="button" class="on" data-cal="solar">양력</button>
-            <button type="button" data-cal="lunar">음력</button>
+            <button type="button" class="on" data-cal="solar" data-i18n="ui.solar">양력</button>
+            <button type="button" data-cal="lunar" data-i18n="ui.lunar">음력</button>
           </div>
         </div>
 
         <div class="field">
-          <label>생년월일</label>
+          <label data-i18n="ui.birth">생년월일</label>
           <div class="selects">
-            <select id="sel-year" aria-label="년"></select>
-            <select id="sel-month" aria-label="월"></select>
-            <select id="sel-day" aria-label="일"></select>
+            <select id="sel-year" data-i18n-aria="ui.ariaYear" aria-label="년"></select>
+            <select id="sel-month" data-i18n-aria="ui.ariaMonth" aria-label="월"></select>
+            <select id="sel-day" data-i18n-aria="ui.ariaDay" aria-label="일"></select>
           </div>
           <label class="hint" id="leap-wrap" style="display:none;margin-top:8px">
-            <input type="checkbox" id="chk-leap" /> 윤달(윤년의 반복된 달)이에요
+            <input type="checkbox" id="chk-leap" /> <span data-i18n="ui.leap">윤달(윤년의 반복된 달)이에요</span>
           </label>
         </div>
 
         <div class="field">
-          <label>성별</label>
+          <label data-i18n="ui.gender">성별</label>
           <div class="seg" id="gender-seg">
-            <button type="button" class="on" data-gender="m">남성</button>
-            <button type="button" data-gender="f">여성</button>
+            <button type="button" class="on" data-gender="m" data-i18n="ui.male">남성</button>
+            <button type="button" data-gender="f" data-i18n="ui.female">여성</button>
           </div>
-          <p class="hint">대운(10년 흐름)이 흐르는 방향을 정하는 데 쓰여요.</p>
+          <p class="hint" data-i18n="ui.genderHint">대운(10년 흐름)이 흐르는 방향을 정하는 데 쓰여요.</p>
         </div>
 
         <div class="field">
-          <label>태어난 시간</label>
-          <select id="sel-hour" aria-label="시간"></select>
-          <p class="hint">시간을 모르면 ‘모름’을 골라주세요. 시주를 제외하고 계산해요.</p>
+          <label data-i18n="ui.time">태어난 시간</label>
+          <select id="sel-hour" data-i18n-aria="ui.ariaHour" aria-label="시간"></select>
+          <p class="hint" data-i18n="ui.timeHint">시간을 모르면 ‘모름’을 골라주세요. 시주를 제외하고 계산해요.</p>
         </div>
 
         <div class="field" style="margin-bottom:4px">
-          <label>이름 (선택)</label>
-          <input type="text" id="inp-name" placeholder="예: 김럭키" maxlength="10" />
+          <label data-i18n="ui.name">이름 (선택)</label>
+          <input type="text" id="inp-name" data-i18n-ph="ui.namePh" placeholder="예: 김럭키" maxlength="20" />
         </div>
       </div>
 
       <div style="margin-top:14px">
-        <button class="btn btn-primary" id="saju-btn" type="button">사주 보기</button>
+        <button class="btn btn-primary" id="saju-btn" type="button" data-i18n="ui.sBtn">사주 보기</button>
       </div>
 
       <div id="saju-result"></div>
       <footer class="foot">
-        사주 계산은 lunar-javascript(만세력 라이브러리)로 양력·음력 변환과 사주팔자를 계산합니다.<br />
-        결과는 재미로 보는 운세예요.
+        <span data-i18n="ui.sFoot1">사주 계산은 lunar-javascript(만세력 라이브러리)로 양력·음력 변환과 사주팔자를 계산합니다.</span><br />
+        <span data-i18n="ui.sFoot2">결과는 재미로 보는 운세예요.</span>
       </footer>
     </section>
     <!-- ===== ceptall (Concept all) cross-link footer ===== -->
@@ -229,16 +232,16 @@
       <span class="cept-logo" aria-hidden="true">C</span>
       <span class="cept-brand-txt"><b>ceptall</b><i>Concept all · ceptall.co.kr</i></span>
     </a>
-    <p class="cept-line">오늘의 스타일부터 한 끼 메뉴, 운세와 심리 테스트까지. ceptall.co.kr에서 이어서 즐겨보세요.</p>
+    <p class="cept-line" data-i18n="ui.ceptLine">오늘의 스타일부터 한 끼 메뉴, 운세와 심리 테스트까지. ceptall.co.kr에서 이어서 즐겨보세요.</p>
     <div class="cept-cta">
-      <a class="cept-btn is-primary" href="https://ceptall.co.kr/" target="_top" rel="noopener">ceptall 홈 바로가기</a>
-      <a class="cept-btn" href="https://ceptall.co.kr/coupangbest/" target="_top" rel="noopener">오늘의 쿠팡 특가·베스트</a>
+      <a class="cept-btn is-primary" href="https://ceptall.co.kr/" target="_top" rel="noopener" data-i18n="ui.ceptHome">ceptall 홈 바로가기</a>
+      <a class="cept-btn" href="https://ceptall.co.kr/coupangbest/" target="_top" rel="noopener" data-i18n="ui.ceptCoupang">오늘의 쿠팡 특가·베스트</a>
     </div>
-    <nav class="cept-chips" aria-label="다른 테스트·운세·게임">
-        <a href="https://ceptall.co.kr/what-to-eat/" target="_top" rel="noopener">🍚 오늘 뭐 먹지</a>
-        <a href="https://ceptall.co.kr/ideal-type/" target="_top" rel="noopener">💘 이상형 도감</a>
-        <a href="https://ceptall.co.kr/mbti/" target="_top" rel="noopener">🧠 MBTI 테스트</a>
-        <a href="https://ceptall.co.kr/time-sense/" target="_top" rel="noopener">⏱ 시간 감각 게임</a>
+    <nav class="cept-chips" data-i18n-aria="ui.ariaCeptChips" aria-label="다른 테스트·운세·게임">
+        <a href="https://ceptall.co.kr/what-to-eat/" target="_top" rel="noopener" data-i18n="ui.ceptChips.0">🍚 오늘 뭐 먹지</a>
+        <a href="https://ceptall.co.kr/ideal-type/" target="_top" rel="noopener" data-i18n="ui.ceptChips.1">💘 이상형 도감</a>
+        <a href="https://ceptall.co.kr/mbti/" target="_top" rel="noopener" data-i18n="ui.ceptChips.2">🧠 MBTI 테스트</a>
+        <a href="https://ceptall.co.kr/time-sense/" target="_top" rel="noopener" data-i18n="ui.ceptChips.3">⏱ 시간 감각 게임</a>
     </nav>
   </section>
   </main>
@@ -246,10 +249,16 @@
   <div class="toast" id="toast"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.7.8/lunar.js"></script>
-  <script src="assets/art.js?v=26"></script>
-  <script src="assets/data.js?v=26"></script>
-  <script src="assets/app.js?v=26"></script>
-  <script src="assets/pro-config.js?v=26"></script>
-  <script src="assets/pro.js?v=26"></script>
+  <script src="assets/art.js?v=27"></script>
+  <script src="assets/data.js?v=27"></script>
+  <script src="assets/lang/ko.js?v=27"></script>
+  <script src="assets/lang/en.js?v=27"></script>
+  <script src="assets/lang/ja.js?v=27"></script>
+  <script src="assets/lang/es.js?v=27"></script>
+  <script src="assets/lang/zh.js?v=27"></script>
+  <script src="assets/i18n.js?v=27"></script>
+  <script src="assets/app.js?v=27"></script>
+  <script src="assets/pro-config.js?v=27"></script>
+  <script src="assets/pro.js?v=27"></script>
 </body>
 </html>

@@ -796,7 +796,7 @@ window.CEP_PACKS.es = {
   },
   "balance": {
    "title": "Equilibrio de los elementos",
-   "p": "El elemento más fuerte es {strong} ({sp}%) y el más débil es {weak} ({wp}%). {gi} Rellenar el {weakFull} que falta junto con el elemento de apoyo ayuda, y los remedios de abajo están elegidos en torno al elemento clave {yongFull}.",
+   "p": "El elemento más fuerte es {strong} ({sp}%) y el más débil es {weak} ({wp}%). {gi} Compensar {weakFull} junto con el elemento de apoyo ayuda, y los remedios de abajo están elegidos en torno al elemento clave {yongFull}.",
    "giDayGan": "El mismo {gi} del tronco del día está en exceso, así que la energía solo circula hacia dentro. Vigila el patrón de cuidarte mientras la necesidad real queda sin atender.",
    "giStrong": "El {gi} desfavorable está muy asentado, así que en los años en que entra tienden a repetirse los mismos errores.",
    "giOk": "El elemento fuerte no es excesivo, así que los hábitos diarios pueden devolver bien el equilibrio."
@@ -980,7 +980,7 @@ window.CEP_PACKS.es = {
   "dayunCard": "{y1}–{y2} · ciclo {gz} · {lv} {score}",
   "yearHead": "{y} · {gz} · {tg} · {lv} {score}",
   "yearTag": "{lv} {score}",
-  "posZhi": "rama {pos} {zhi}",
+  "posZhi": "{pos} · {zhi}",
   "chongListSep": ", ",
   "ageRange": "{a}–{b} años"
  },

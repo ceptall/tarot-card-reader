@@ -1087,15 +1087,32 @@
     return "역방향이 " + n + "장으로 대부분 뒤집혀 있어요. 카드들이 오늘은 새로 시작하는 것보다 정리하고 내려놓는 쪽을 가리키고 있어요. 결정은 내일로 미뤄도 충분합니다.";
   }
 
-  function combiText(a, b, ka, kb) {
-    if (a.rev && b.rev)
-      return ka + "와 " + kb + "가 모두 역방향이에요. 겉으로 보이는 문제와 마음속 망설임이 같은 뿌리에서 나오고 있어요. 밖에서 원인을 찾기보다, 내가 미루고 있는 한 가지를 먼저 처리하면 두 카드가 함께 풀려요.";
-    if (!a.rev && !b.rev)
-      return ka + "도 " + kb + "도 정방향이에요. 방향은 맞는데 마음이 앞서 있어 걸림돌을 지나칠 수 있어요. 속도를 조금만 줄이고, 확인해야 할 것을 하나 정해두세요.";
-    return ka + "는 " + (a.rev ? "역방향" : "정방향") + ", " + kb + "는 " + (b.rev ? "역방향" : "정방향") + "이에요. " +
-      (a.rev
-        ? "마음이 먼저 지쳐 있는데 " + kb + "는 아직 움직일 여지가 있다고 말해요. 에너지를 회복한 뒤에 손을 대면 결과가 달라져요."
-        : "마음은 가득한데 " + kb + " 쪽에 힘이 실리지 않았어요. 원하는 것을 말로 정확히 옮기는 것부터 시작하세요.");
+  function combiText(a, b, roleA, roleB, mode) {
+    const both = !a.rev && !b.rev;
+    const bothRev = a.rev && b.rev;
+    const head = eun(roleA) + " " + a.card.name + ", " + eun(roleB) + " " + b.card.name + " — " +
+      (both ? "둘 다 정방향이에요." : bothRev ? "둘 다 역방향이에요." : "하나는 정방향, 하나는 역방향이에요.");
+    let body;
+    if (mode === "advice") {
+      if (both)
+        body = "결론과 조언이 같은 방향을 가리켜요. 지금 가는 길이 맞다는 신호이니 크게 틀지 말고, 작은 실행 하나만 더하세요.";
+      else if (bothRev)
+        body = "결론도 조언도 뒤집혀 있어요. 결과를 억지로 만들기보다 판을 한 번 정리하고 다시 잡는 쪽이 빠릅니다.";
+      else
+        body = a.rev
+          ? "결론이 막혀 있는데 조언 카드는 문이 열려 있어요. 결과를 붙잡으려 하지 말고 조언이 가리키는 작은 행동을 먼저 해보세요."
+          : "결론은 열려 있는데 조언 쪽에 힘이 실리지 않았어요. 좋은 흐름을 그냥 두지 말고 구체적인 한 걸음으로 옮겨야 결과가 남습니다.";
+    } else {
+      if (both)
+        body = "마음과 걸림돌이 같은 방향을 보고 있어요. 그래서 멈추지 않고 밀고 나가기 쉬운데, 그만큼 걸림돌을 못 보고 지나칠 수 있어요. 오늘은 확인할 것 하나만 정해두세요.";
+      else if (bothRev)
+        body = "마음속 망설임과 실제 장애물이 같은 뿌리에서 나오고 있어요. 밖에서 원인을 찾기보다 내가 미루고 있는 한 가지를 먼저 처리하면 두 카드가 함께 풀려요.";
+      else
+        body = a.rev
+          ? "마음은 먼저 지쳐 있는데 걸림돌 쪽은 아직 움직일 여지가 있어요. 에너지를 회복한 뒤에 손을 대면 결과가 달라져요."
+          : "마음은 가득한데 걸림돌이 발목을 잡고 있어요. 의욕만으로 밀어붙이지 말고, 막는 것을 하나 없애는 데 먼저 시간을 쓰세요.";
+    }
+    return head + " " + body;
   }
 
   function miniCardHTML(c, pos, hidden) {
@@ -1121,8 +1138,8 @@
     const where = LUCKY.directions[Math.floor(seed / 7) % LUCKY.directions.length];
 
     const steps = [
-      { t: "지금 바로 — " + a1.card.name + "이 주는 한 걸음", b: t1.general + " 오늘 안에 이 하나만 해보세요: " + (a1.card.kw[0] || "정리") + "에 해당하는 일 하나를 10분 안에 끝내기." },
-      { t: "이번 주 — 걸림돌 치우기", b: t0.general + " 장애물은 " + a0.card.name + "이니, 이 카드가 가리키는 것을 없애는 데 이번 주 시간을 먼저 배정하세요. 해결이 아니라 축소만 해도 충분해요." },
+      { t: "지금 바로 — " + a1.card.name + "이 주는 한 걸음", b: t1.general + " 오늘 안에 이 하나만: '" + (a1.card.kw[0] || "정리") + "'에 해당하는 일을 골라 10분 타이머로 시작해 보세요." },
+      { t: "이번 주 — 걸림돌 치우기", b: t0.general + " 장애물 카드가 " + a0.card.name + "이니, 이 카드가 가리키는 것을 없애는 데 이번 주 시간을 먼저 배정하세요. 해결이 아니라 축소만 해도 충분해요." },
       { t: "관계 — " + mind.card.name + "에서 시작", b: t1.love + " 확인하지 않고 넘겨짚는 대화를 오늘 하나 줄이는 것만으로도 달라져요." },
       { t: "돈·일 — " + last.card.name + "의 결과", b: t0.money + " " + t0.work + " 큰 지출과 큰 제안은 " + when + "에 다시 보세요." },
       { t: "피할 것 — " + wName + "에서 서두르기", b: wName + " 지수가 " + scores0[worst] + "점이에요. 이 영역은 오늘 새로 시작하지 말고, 이미 하고 있는 것만 이어가세요." }
@@ -1135,11 +1152,7 @@
 
     return '' +
       '<div class="pro-card">' +
-      "<h4><span class=\"ico\">🃏</span>5장 종합 스프레드</h4>" +
-      '<div class="pro-spread5">' +
-      cards.map((c, i) => miniCardHTML(c, POS5[i], false)).join("") +
-      extra.map((c, i) => miniCardHTML(c, POS5[i + 3], false)).join("") +
-      "</div>" +
+      "<h4><span class=\"ico\">🃏</span>5장으로 다시 읽기</h4>" +
       "<p>3장이 오늘의 흐름을 말했다면, 두 장이 더해져 <b>무엇이 막고 있는지</b>와 <b>어디로 움직이면 되는지</b>가 드러났어요. " +
       "추가된 두 장은 기존 카드와 겹치지 않게 새로 뽑았습니다.</p>" +
       "</div>" +
@@ -1183,10 +1196,10 @@
 
       '<div class="pro-card">' +
       "<h4><span class=\"ico\">🔗</span>카드 조합 리딩</h4>" +
-      "<p>" + combiText(mind, a0, "마음의 카드 " + mind.card.name, "장애물 카드 " + a0.card.name) + "</p>" +
-      "<p>" + combiText(last, a1, "결과 카드 " + last.card.name, "조언 카드 " + a1.card.name) + "</p>" +
+      "<p>" + combiText(mind, a0, "마음의 카드", "장애물 카드", "obstacle") + "</p>" +
+      "<p>" + combiText(last, a1, "결과 카드", "조언 카드", "advice") + "</p>" +
       (flow.card
-        ? "<p>가운데 흐름의 카드 " + flow.card.name + "이 두 조합을 잇는 다리예요. " + (flow.rev ? flow.card.rev.general : flow.card.up.general) + "</p>"
+        ? "<p>가운데 흐름의 카드(" + flow.card.name + ")가 두 조합을 잇는 다리예요. " + (flow.rev ? flow.card.rev.general : flow.card.up.general) + "</p>"
         : "") +
       "</div>" +
 

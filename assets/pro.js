@@ -1131,7 +1131,7 @@
       "<h4 style=\"margin:14px 0 8px;font-size:13px;font-weight:800\">🕰 대운의 큰 흐름</h4>" +
       dayunRailHTML(A) +
       (cur ? "<p style=\"margin-top:10px;font-size:12.5px\">" + dayunParagraph(A, cur).p1 + "</p>" : "") +
-      "</div><span class=\"pro-blur-tag\">🔒 심화 리포트 본문은 결제 후 열려요</span></div>";
+      "</div><span class=\"pro-blur-tag\">🔒 심화 리포트 본문은 이용권 코드 확인 후 열려요</span></div>";
   }
 
   function lockHTML(kind) {
@@ -1395,7 +1395,7 @@
       "<h4 style=\"margin:10px 0 8px;font-size:13px;font-weight:800\">🔎 종합 해석</h4>" +
       "<p style=\"font-size:12.5px;line-height:1.75\">" + (extra[0].rev ? extra[0].card.rev.general : extra[0].card.up.general) + " " +
       (extra[1].rev ? extra[1].card.rev.general : extra[1].card.up.general) + "</p>" +
-      "</div><span class=\"pro-blur-tag\">🔒 추가 2장과 행동 조언은 결제 후 열려요</span></div>";
+      "</div><span class=\"pro-blur-tag\">🔒 추가 2장과 행동 조언은 이용권 코드 확인 후 열려요</span></div>";
   }
 
   function tarotProHTML(cards, extra, scores) {

@@ -1322,12 +1322,12 @@
     });
   }
 
-  function bindPro(root) {
+  function bindPro(root, kind) {
     Array.prototype.forEach.call(root.querySelectorAll("[data-pro-act]"), function (btn) {
       btn.addEventListener("click", function (e) {
         e.preventDefault();
         const act = btn.getAttribute("data-pro-act");
-        if (act === "open") openSheet("pay");
+        if (act === "open") openSheet(kind === "tarot" ? "tarot" : "saju");
         else if (act === "key") openSheet("key");
         else if (act === "preview-on") {
           state.preview = true;
@@ -1363,7 +1363,7 @@
       host.appendChild(box);
     }
     box.innerHTML = sajuProHTML(s);
-    bindPro(box);
+    bindPro(box, "saju");
     animateMeters(box);
     sync();
   }
@@ -1381,7 +1381,7 @@
       host.appendChild(box);
     }
     box.innerHTML = tarotProHTML(cards, extra, scores);
-    bindPro(box);
+    bindPro(box, "tarot");
     animateMeters(box);
     sync();
   }

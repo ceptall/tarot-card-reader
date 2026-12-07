@@ -45,10 +45,38 @@
     비견: "비겁", 겁재: "비겁", 식신: "식상", 상관: "식상",
     편재: "재성", 정재: "재성", 편관: "관성", 정관: "관성", 편인: "인성", 정인: "인성"
   };
+  // 한글 받침 여부로 조사를 고른다 (예: 정재 → 로, 정관 → 으로)
+  function hasBatchim(word) {
+    const w = String(word || "").trim();
+    if (!w) return false;
+    const c = w.charCodeAt(w.length - 1);
+    if (c < 0xac00 || c > 0xd7a3) return false;
+    return (c - 0xac00) % 28 !== 0;
+  }
+  function ro(word) { return word + (hasBatchim(word) ? "으로" : "로"); }
+  function eun(word) { return word + (hasBatchim(word) ? "은" : "는"); }
+
   const ORGAN = {
     wood: "간·담낭, 눈과 근육", fire: "심장·혈관, 시력과 수면",
     earth: "위·비장, 소화와 피부 장벽", metal: "폐·대장, 피부와 호흡기",
     water: "신장·방광, 허리와 관절"
+  };
+
+  // 오행이 과할 때 먼저 나타나는 신호
+  const EXCESS = {
+    wood: "눈과 근육의 긴장, 짜증과 조급함",
+    fire: "얼굴 열감과 불면, 두근거림",
+    earth: "더부룩한 소화와 체중 증가, 무거운 몸",
+    metal: "건조함과 피부 트러블, 마른기침",
+    water: "냉증과 부종, 잦은 소변과 허리 시림"
+  };
+
+  const TG_DO = {
+    재성: ["수입·지출 장부를 새로 만들기", "계약·견적을 다시 협상해보기"],
+    관성: ["자격·평가·승진 준비를 구체화하기", "역할을 문서로 정리해 보고하기"],
+    식상: ["새 콘텐츠·기획을 하나 시작하기", "말로만 하던 제안을 실제로 꺼내기"],
+    인성: ["배움에 시간과 돈을 배정하기", "도움을 청할 사람을 한 명 정하기"],
+    비겁: ["동료와 함께할 프로젝트를 잡기", "내 몫과 경계를 분명히 말하기"]
   };
 
   const SIBG = {
@@ -442,7 +470,11 @@
           tg: tenGod(dayGan, gz.charAt(0)),
           ztg: zhiTenGod(dayGan, gz.charAt(1))
         };
-        item.score = luckScore(ganEl, zhiEl, A);
+        item.chong = [];
+        zhis.forEach((c) => {
+          if (CHONG[c.zhi] === gz.charAt(1)) item.chong.push(c.pos + "지 " + c.zhi);
+        });
+        item.score = clamp(luckScore(ganEl, zhiEl, A) - item.chong.length * 5, 28, 96);
         item.lv = lvOf(item.score);
         A.yun.list.push(item);
       }
@@ -473,7 +505,7 @@
         if (CHONG[c.zhi] === gz.charAt(1)) yr.chong.push(c.pos + "지 " + c.zhi);
         if (HAP[c.zhi] === gz.charAt(1)) yr.hap.push(c.pos + "지 " + c.zhi);
       });
-      yr.score = luckScore(ganEl, zhiEl, A);
+      yr.score = clamp(luckScore(ganEl, zhiEl, A) - yr.chong.length * 6 + yr.hap.length * 2, 28, 96);
       yr.lv = lvOf(yr.score);
       A.years.push(yr);
     });
@@ -494,15 +526,15 @@
     return 0;
   }
   function luckScore(ganEl, zhiEl, A) {
-    let sc = 58;
-    sc += relDelta(ganEl, A) * 1.6;
-    sc += relDelta(zhiEl, A) * 1.3;
-    if (ganEl === A.yongEl) sc += 12; else if (ganEl === A.huiEl) sc += 6;
-    if (zhiEl === A.yongEl) sc += 8; else if (zhiEl === A.huiEl) sc += 4;
-    if (ganEl === A.giEl) sc -= 7;
-    if (zhiEl === A.giEl) sc -= 5;
-    if ((A.pct[ganEl] || 0) >= 40) sc -= 3;
-    return clamp(round(sc), 30, 96);
+    let sc = 55;
+    sc += relDelta(ganEl, A) * 1.7;
+    sc += relDelta(zhiEl, A) * 1.4;
+    if (ganEl === A.yongEl) sc += 13; else if (ganEl === A.huiEl) sc += 6;
+    if (zhiEl === A.yongEl) sc += 9; else if (zhiEl === A.huiEl) sc += 4;
+    if (ganEl === A.giEl) sc -= 9;
+    if (zhiEl === A.giEl) sc -= 6;
+    if ((A.pct[ganEl] || 0) >= 40) sc -= 4;
+    return clamp(round(sc), 28, 96);
   }
   function lvOf(score) {
     if (score >= 78) return { k: "good", label: "좋음" };
@@ -540,8 +572,9 @@
     const zsb = SIBG[zgrp];
     const p1 = d.startYear + "~" + d.endYear + "년(" + d.startAge + "~" + d.endAge + "세)은 " + sb.theme + "의 시기예요. " +
       stageOf(d.startAge) + " " + sb.open;
-    const p2 = "천간 " + d.gan + "은 " + d.tg + "(" + grp + "), 지지 " + d.zhi + "는 " + d.ztg + "(" + zgrp + ")으로 읽혀요. " +
-      (zgrp !== grp ? zsb.care + " " : "") + sb.care;
+    const p2 = "천간은 " + d.tg + "(" + grp + "), 지지는 " + d.ztg + "(" + zgrp + ")으로 읽혀요. " +
+      (zgrp !== grp ? zsb.care + " " : "") + sb.care +
+      (d.chong && d.chong.length ? " 이 대운에는 " + d.chong.join(", ") + "의 충이 겹쳐, 그 자리의 일이 한 번 흔들릴 수 있어요." : "");
     const p3 = yongsinLine(A, [d.ganEl, d.zhiEl]) +
       (d.score >= 78 ? " 전체적으로 힘을 실어주는 대운이라, 미뤄둔 큰 결정을 이 안에서 처리하면 좋아요."
         : d.score >= 62 ? " 무리하지 않으면 안정적으로 흘러가는 대운이에요."
@@ -554,8 +587,8 @@
     const sb = SIBG[grp];
     const zgrp = TG_GROUP[yr.ztg] || grp;
     const zsb = SIBG[zgrp];
-    const p1 = yr.y + "년은 " + yr.gz + "년이에요. 천간 " + yr.gan + "이 일간(" + A.dayGan + ") 기준 " +
-      yr.tg + ", 지지 " + yr.zhi + "이 " + yr.ztg + "으로 들어옵니다. " + sb.theme + "이 한 해의 중심이 돼요.";
+    const p1 = yr.y + "년은 " + yr.gz + "년이에요. 일간 " + A.dayGan + " 기준으로 천간은 " + ro(yr.tg) + ", 지지는 " + ro(yr.ztg) +
+      " 들어옵니다. " + sb.theme + "이 한 해의 중심이 돼요.";
     const p2 = sb.open + (zgrp !== grp ? " " + zsb.care : "") + " " + sb.care;
     let rel = "";
     if (yr.chong.length) rel += " 원국과는 " + yr.chong.join(", ") + "의 충이 생겨요. 그 자리의 일(관계·직장·건강)이 흔들릴 수 있으니 큰 변경은 충이 지나간 뒤로 미루는 편이 안전해요.";
@@ -565,13 +598,8 @@
       (yr.score >= 78 ? " 올해는 밀어붙인 만큼 결과가 남는 해예요."
         : yr.score >= 62 ? " 무난하게 흐르는 해라, 새 일보다 벌여둔 일을 정리하는 게 이득이에요."
         : " 지키는 쪽에 무게를 두세요. 큰 지출과 큰 결심은 한 번 더 검토하는 게 좋아요.");
-    const doList = {
-      재성: ["수입·지출 장부를 새로 만들기", "계약·견적을 다시 협상해보기"],
-      관성: ["자격·평가·승진 준비를 구체화하기", "역할을 문서로 정리해 보고하기"],
-      식상: ["새 콘텐츠·기획을 하나 시작하기", "말로만 하던 제안을 실제로 꺼내기"],
-      인성: ["배움에 시간과 돈을 배정하기", "도움을 청할 사람을 한 명 정하기"],
-      비겁: ["동료와 함께할 프로젝트를 잡기", "내 몫과 경계를 분명히 말하기"]
-    }[grp];
+    const doList = (TG_DO[grp] || TG_DO.비겁).slice();
+    if (zgrp !== grp) (TG_DO[zgrp] || []).forEach((x) => { if (doList.indexOf(x) < 0 && doList.length < 3) doList.push(x); });
     const avoidList = {
       재성: "감정적인 소비와 보증",
       관성: "혼자 다 떠안는 야근",
@@ -654,11 +682,13 @@
       "내 방식대로 일할 때 강점이 살아나는 사주";
     const workP1 =
       "직업과 책임을 뜻하는 " + ELFULL[gwan] + " 기운이 " + gp + "%예요. " +
-      (st === "weak"
-        ? "나를 세우는 힘이 약한 편이라 관성(책임·평가)이 부담으로 다가오기 쉽지만, 그만큼 조직과 시스템 안에서 안정을 얻는 구조이기도 해요."
-        : st === "strong"
-          ? "내 힘이 강한 편이라 관성을 스스로 통제하려는 성향이 있어요. 상사의 지시보다 내 판단이 앞서기 쉽습니다."
-          : "관성과 일간의 균형이 좋아, 맡은 역할을 안정적으로 수행하는 힘이 있어요.");
+      (gp < 10
+        ? "관성이 거의 없어 정해진 틀에 묶이기보다 내 방식으로 일하는 구조예요. 조직의 평가보다 결과물 자체로 인정받는 쪽이 잘 맞습니다."
+        : st === "weak"
+          ? "나를 세우는 힘이 약한 편이라 관성(책임·평가)이 부담으로 다가오기 쉽지만, 그만큼 조직과 시스템 안에서 안정을 얻는 구조이기도 해요."
+          : st === "strong"
+            ? "내 힘이 강한 편이라 관성을 스스로 통제하려는 성향이 있어요. 상사의 지시보다 내 판단이 앞서기 쉽습니다."
+            : "관성과 일간의 균형이 좋아, 맡은 역할을 안정적으로 수행하는 힘이 있어요.");
     const workP2 =
       (workScore >= 70
         ? "승진·평가·계약 같은 공식 절차에서 유리한 흐름이에요. 이름과 경력을 남기는 일(자격, 포트폴리오, 공식 프로젝트)에 투자하면 결과가 따라옵니다."
@@ -720,7 +750,7 @@
         ? ELFULL[A.weakest] + " 기운이 거의 없어 그 자리의 기능이 쉽게 지칩니다. "
         : "") +
       (maxP >= 40
-        ? ELFULL[A.strongest] + " 기운이 과해 열이 오르거나 예민해지기 쉬워요. "
+        ? ELFULL[A.strongest] + " 기운이 과해 " + EXCESS[A.strongest] + " 쪽 신호가 먼저 나타나기 쉬워요. "
         : "") +
       "건강운은 타고난 것보다 리듬에서 갈려요. " + REMEDY[A.weakest].health +
       " 특히 " + ORGAN[A.strongest] + " 쪽 피로 신호를 놓치지 마세요.";
@@ -780,7 +810,7 @@
     if (!A.yun.list.length) return '<p class="pro-sub">' + esc(A.yun.note) + "</p>";
     return '<div class="pro-rail">' + A.yun.list.map((d, i) =>
       '<div class="pro-railcard' + (i === A.yun.nowIndex ? " is-now" : "") + '">' +
-      '<div class="ry">' + d.startYear + "~" + String(d.endYear).slice(2) + "</div>" +
+      '<div class="ry">' + d.startYear + "–" + d.endYear + "</div>" +
       '<div class="rgz">' + d.gz + "</div>" +
       '<div class="rage">' + d.startAge + "~" + d.endAge + "세</div>" +
       '<span class="rlv lv-' + d.lv.k + '">' + d.lv.label + " " + d.score + "</span>" +
@@ -853,7 +883,7 @@
       "<h4><span class=\"ico\">🀄</span>" + (name ? esc(name) + " 님의 " : "") + "사주 원국과 용신</h4>" +
       chartHTML(A) +
       chartTagsHTML(A) +
-      "<p style=\"margin-top:11px\">일간 " + A.dayGan + "(" + ELFULL[A.dayEl] + ")은 이 사주의 중심이에요. " +
+      "<p style=\"margin-top:11px\">일간은 " + A.dayGan + "(" + ELFULL[A.dayEl] + "), 이 사주의 중심이에요. " +
       "나를 도와주는 기운이 " + A.support + "%로 " + (A.strength === "strong" ? "넉넉한 편(신강)" : A.strength === "weak" ? "부족한 편(신약)" : "균형에 가까운 편(중화)") +
       "이라, " + (A.strength === "strong"
         ? "가진 힘을 밖으로 쓰는 쪽(일·재물·표현)에서 성과가 나고, 힘을 더 보태는 것보다 덜어내는 선택이 유리해요."
@@ -868,10 +898,12 @@
       elBarsHTML(A) +
       "<p style=\"margin-top:12px\">" + ELFULL[A.strongest] + "(" + (A.pct[A.strongest] || 0) + "%)가 가장 강하고 " + ELFULL[A.weakest] +
       "(" + (A.pct[A.weakest] || 0) + "%)가 가장 약해요. " +
-      (A.pct[A.giEl] >= 35
-        ? "기신인 " + ELFULL[A.giEl] + " 기운이 과하게 자리 잡고 있어, 이 기운이 들어오는 해에는 같은 실수가 반복되기 쉬워요."
-        : "강한 기운이 과하지는 않아, 생활 습관으로 충분히 균형을 잡을 수 있어요.") +
-      " 부족한 " + ELFULL[A.weakest] + " 기운은 아래 개운법으로 채워 주세요.</p>" +
+      (A.giEl === A.dayEl
+        ? "일간과 같은 " + ELFULL[A.giEl] + " 기운이 과하게 몰려 있어 에너지가 안으로만 도는 구조예요. 나를 챙기느라 정작 필요한 곳에 손을 못 대는 패턴을 조심하세요."
+        : A.pct[A.giEl] >= 35
+          ? "기신인 " + ELFULL[A.giEl] + " 기운이 세게 자리 잡고 있어, 이 기운이 들어오는 해에는 같은 실수가 반복되기 쉬워요."
+          : "강한 기운이 과하지는 않아, 생활 습관으로 충분히 균형을 잡을 수 있어요.") +
+      " 부족한 " + ELFULL[A.weakest] + " 기운은 희신과 함께 보태면 좋고, 아래 개운법은 용신 " + ELFULL[A.yongEl] + " 기준으로 골랐어요.</p>" +
       "</div>" +
 
       '<div class="pro-sec"><div class="pro-sec-title">10년 대운</div>' +
@@ -908,7 +940,7 @@
 
       '<div class="pro-sec"><div class="pro-sec-title">맞춤 개운법 · ' + ELFULL[A.yongEl] + " 보충</div>" +
       '<div class="pro-card">' +
-      "<h4><span class=\"ico\">🍀</span>용신 " + ELFULL[A.yongEl] + "을 채우는 법</h4>" +
+      "<h4><span class=\"ico\">🍀</span>용신 " + ELFULL[A.yongEl] + " 보충법</h4>" +
       "<p>이 사주는 " + ELFULL[A.yongEl] + " 기운이 들어올 때 가장 편안해져요. 아래 항목은 오늘부터 바로 할 수 있는 것들로만 골랐어요.</p>" +
       remedyHTML +
       '<ul class="pro-steps" style="margin-top:4px">' +

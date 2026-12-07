@@ -1141,7 +1141,7 @@
     const steps = [
       { t: "지금 바로 — " + iga(a1.card.name) + " 주는 한 걸음", b: t1.general + " 오늘 안에 이 하나만: '" + (a1.card.kw[0] || "정리") + "'에 해당하는 일을 골라 10분 타이머로 시작해 보세요." },
       { t: "이번 주 — 걸림돌 치우기", b: t0.general + " 장애물 카드가 " + a0.card.name + "이니, 이 카드가 가리키는 것을 없애는 데 이번 주 시간을 먼저 배정하세요. 해결이 아니라 축소만 해도 충분해요." },
-      { t: "관계 — " + mind.card.name + "에서 시작", b: t1.love + " 확인하지 않고 넘겨짚는 대화를 오늘 하나 줄이는 것만으로도 달라져요." },
+      { t: "관계 — " + mind.card.name + "에서 시작", b: (mind.rev ? mind.card.rev.love : mind.card.up.love) + " 확인하지 않고 넘겨짚는 대화를 오늘 하나 줄이는 것만으로도 달라져요." },
       { t: "돈·일 — " + last.card.name + "의 결과", b: t0.money + " " + t0.work + " 큰 지출과 큰 제안은 " + when + "에 다시 보세요." },
       { t: "피할 것 — " + wName + "에서 서두르기", b: wName + " 지수가 " + scores0[worst] + "점이에요. 이 영역은 오늘 새로 시작하지 말고, 이미 하고 있는 것만 이어가세요." }
     ];
@@ -1152,12 +1152,6 @@
     ];
 
     return '' +
-      '<div class="pro-card">' +
-      "<h4><span class=\"ico\">🃏</span>5장으로 다시 읽기</h4>" +
-      "<p>3장이 오늘의 흐름을 말했다면, 두 장이 더해져 <b>무엇이 막고 있는지</b>와 <b>어디로 움직이면 되는지</b>가 드러났어요. " +
-      "추가된 두 장은 기존 카드와 겹치지 않게 새로 뽑았습니다.</p>" +
-      "</div>" +
-
       '<div class="pro-card">' +
       "<h4><span class=\"ico\">🔎</span>종합 해석</h4>" +
       "<p><b>" + a0.card.name + (a0.rev ? " 역방향" : "") + " — 핵심 장애물.</b> " + t0.general + " " +
@@ -1242,6 +1236,8 @@
           cards.map((c, i) => miniCardHTML(c, POS5[i], false)).join("") +
           extra.map((c, i) => miniCardHTML(c, POS5[i + 3], false)).join("") +
           "</div>" +
+          '<p class="pro-sub" style="margin:2px 2px 12px">3장이 오늘의 흐름을 말했다면, 두 장이 더해져 <b style="color:#f0d9a8">무엇이 막고 있는지</b>와 ' +
+          '<b style="color:#f0d9a8">어디로 움직이면 되는지</b>가 드러났어요. 추가된 두 장은 기존 카드와 겹치지 않게 새로 뽑았습니다.</p>' +
           '<div class="pro-wrap">' + deepTarotHTML(cards, extra, A) + "</div>");
   }
 

@@ -2,23 +2,26 @@
    타로 & 사주 — 유료 심화 리포트 (PRO)
    · 사주 심화: 10년 대운 · 세운(2년) · 분야별 상세 · 용신 개운법
    · 타로 심화: 추가 2장(장애물·조언) · 5장 종합 · 행동 조언
-   · Stripe Payment Link 결제 + n8n 검증 (1건 결제로 둘 다 열림)
+   · Polar Checkout Link 결제 + License Key API 검증 (1건 결제로 둘 다 열림)
    ========================================================= */
 (function (window, document) {
   "use strict";
 
   const CONFIG = Object.assign(
     {
-      paymentLinkUrl: "",
-      verifyEndpoint: "",
+      checkoutUrl: "",
+      organizationId: "",
+      benefitId: "",
+      portalUrl: "",
       priceText: "$2.99",
       priceNote: "1회 결제 · 타로 심화 + 사주 심화 모두 열림",
       productName: "타로 & 사주 심화 리포트",
       storageKey: "ceptall_pro_purchase_v1",
       previewParam: "preview",
-      previewValue: "pro"
+      previewValue: "pro",
+      apiBase: "https://api.polar.sh"
     },
-    window.STRIPE_CONFIG || {}
+    window.POLAR_CONFIG || {}
   );
 
   /* ---------- 기본 상수 ---------- */
@@ -234,13 +237,13 @@
     el._pt = setTimeout(() => el.classList.remove("on"), 2400);
   }
 
-  /* ---------- 결제 기록 (Stripe + n8n 검증) ---------- */
+  /* ---------- 결제 기록 (Polar License Key) ---------- */
   function loadPurchase() {
     try {
       const raw = localStorage.getItem(CONFIG.storageKey);
       if (!raw) return null;
       const d = JSON.parse(raw);
-      if (!d || !(d.code || d.sessionId)) return null;
+      if (!d || !(d.licenseKey || d.code)) return null;
       return d;
     } catch (e) {
       return null;
@@ -255,7 +258,7 @@
     try { localStorage.removeItem(CONFIG.storageKey); } catch (e) {}
   }
   function isUnlocked() {
-    return !!(state.preview || (state.purch && (state.purch.code || state.purch.sessionId)));
+    return !!(state.preview || (state.purch && (state.purch.licenseKey || state.purch.code)));
   }
   function maskCode(c) {
     if (!c) return "";
@@ -264,80 +267,144 @@
     return s.slice(0, 6) + "…" + s.slice(-4);
   }
 
-  async function postJson(url, body) {
+  /* ---------- Polar 이용권 코드 검증 ----------
+     고객용 공개 엔드포인트만 사용한다 (인증 토큰 없음, 브라우저에서 호출 가능).
+       POST {apiBase}/v1/customer-portal/license-keys/validate  200 = 유효 / 404 = 무효
+       POST {apiBase}/v1/customer-portal/license-keys/activate  (기기 활성화 한도가 켜진 상품일 때)
+     요청 본문: { key, organization_id, benefit_id? }
+  ------------------------------------------------ */
+  function polarReady() {
+    return !!(CONFIG.organizationId && String(CONFIG.organizationId).trim());
+  }
+  function polarUrl(path) {
+    const base = String(CONFIG.apiBase || "https://api.polar.sh").replace(/\/+$/, "");
+    return base + "/v1/customer-portal/license-keys/" + path;
+  }
+  function polarBody(key) {
+    const body = { key: key, organization_id: String(CONFIG.organizationId).trim() };
+    if (CONFIG.benefitId) body.benefit_id = String(CONFIG.benefitId).trim();
+    return body;
+  }
+  function deviceLabel() {
+    const ua = (typeof navigator !== "undefined" && navigator.userAgent) || "";
+    return "ceptall web · " + (/iPhone|iPad|Android/i.test(ua) ? "mobile" : "desktop");
+  }
+
+  async function polarCall(path, body) {
     const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
-    const timer = ctl ? setTimeout(() => ctl.abort(), 12000) : null;
+    const timer = ctl ? setTimeout(function () { ctl.abort(); }, 12000) : null;
     try {
-      const res = await fetch(url, {
+      const res = await fetch(polarUrl(path), {
         method: "POST",
         headers: { Accept: "application/json", "Content-Type": "application/json" },
         body: JSON.stringify(body),
         signal: ctl ? ctl.signal : undefined,
-        cache: "no-store"
+        cache: "no-store",
+        credentials: "omit"
       });
-      const data = await res.json().catch(() => null);
-      return { ok: res.ok, status: res.status, data: data };
+      const data = await res.json().catch(function () { return null; });
+      return { ok: res.ok, status: res.status, data: data || {} };
     } finally {
       if (timer) clearTimeout(timer);
     }
   }
 
-  function isPaidResponse(d) {
-    if (!d || typeof d !== "object") return false;
-    if (d.paid === true || d.ok === true || d.valid === true) return true;
-    if (d.paid === false) return false;
-    if (d.status === "paid" || d.payment_status === "paid") return true;
-    if (d.session && (d.session.payment_status === "paid" || d.session.status === "complete")) return true;
-    if (d.checkout && d.checkout.payment_status === "paid") return true;
-    return false;
-  }
-  function isUnpaidResponse(d) {
-    if (!d || typeof d !== "object") return false;
-    if (d.paid === false) return true;
-    if (d.status === "unpaid" || d.status === "open") return true;
-    if (d.payment_status === "unpaid") return true;
-    if (d.session && d.session.payment_status && d.session.payment_status !== "paid") return true;
-    return false;
+  function acceptedRecord(key, activationId, data) {
+    const d = data || {};
+    return {
+      licenseKey: key,
+      code: key,
+      activationId: activationId || (d.activation && d.activation.id) || "",
+      customerId: d.customer_id || "",
+      status: d.status || "granted",
+      expiresAt: d.expires_at || null,
+      product: CONFIG.productName,
+      at: new Date().toISOString()
+    };
   }
 
-  // session_id 또는 결제 확인 코드를 n8n 웹훅으로 보내 결제 완료 여부를 확인한다.
-  async function verifyCode(rawCode, opts) {
-    const code = String(rawCode || "").trim();
-    const silent = opts && opts.silent;
-    if (!code) return { ok: false, msg: "결제 확인 코드를 입력해 주세요." };
-    if (!CONFIG.verifyEndpoint)
+  // 이용권 코드(License Key)를 Polar로 확인한다. validate → (404면) activate
+  async function verifyLicense(rawKey) {
+    const typed = String(rawKey || "").trim();
+    if (!typed) return { ok: false, msg: "이용권 코드를 입력해 주세요." };
+    if (!polarReady())
       return {
         ok: false,
-        msg: "결제 검증 서버가 아직 연결되지 않았어요. 결제 링크와 n8n 웹훅이 연결되면 자동으로 확인됩니다. 지금은 ‘심화 미리보기 체험’으로 화면을 확인할 수 있어요."
+        msg: "Polar 스토어 연동 준비 중이에요. Organization ID와 Checkout Link가 연결되면 이용권 코드를 바로 확인할 수 있어요. 지금은 ‘심화 미리보기 체험’으로 심화 화면을 확인할 수 있어요."
       };
-    const looksSession = /^cs_(test_|live_)?/i.test(code);
-    let r;
-    try {
-      r = await postJson(CONFIG.verifyEndpoint, {
-        session_id: code,
-        code: code,
-        source: looksSession ? "stripe_session" : "manual_code"
-      });
-    } catch (e) {
-      return { ok: false, msg: "검증 서버에 연결하지 못했어요. 네트워크를 확인한 뒤 다시 시도해 주세요." };
+
+    // 코드는 대문자로 발급되므로, 소문자로 붙여넣은 경우 한 번 더 시도한다.
+    const tries = [typed];
+    const upper = typed.toUpperCase();
+    if (upper !== typed) tries.push(upper);
+
+    let notFound = false;
+    let netError = false;
+    let serverError = false;
+
+    for (let i = 0; i < tries.length; i++) {
+      let r;
+      try {
+        r = await polarCall("validate", polarBody(tries[i]));
+      } catch (e) {
+        netError = true;
+        break;
+      }
+      if (r.ok)
+        return {
+          ok: true,
+          rec: acceptedRecord(tries[i], "", r.data),
+          data: r.data,
+          msg: "이용권 코드가 확인됐어요. 심화 리포트를 열었습니다."
+        };
+      if (r.status === 404) { notFound = true; continue; }
+      if (r.status === 400)
+        return { ok: false, msg: "이용권 코드의 사용 한도를 넘었어요. Polar 고객 포털에서 남은 사용량을 확인해 주세요." };
+      if (r.status === 422) {
+        // 대개 organization_id(UUID) 설정 오류다.
+        const bad = JSON.stringify((r.data && r.data.detail) || "");
+        if (bad.indexOf("organization_id") >= 0)
+          return { ok: false, msg: "Polar 설정(Organization ID)이 올바르지 않아요. 운영자가 assets/pro-config.js의 organizationId를 확인해야 합니다." };
+        return { ok: false, msg: "이용권 코드 형식이 맞지 않아요. 결제 메일의 코드를 그대로 복사해 붙여넣어 주세요." };
+      }
+      if (r.status >= 500) { serverError = true; break; }
+      notFound = true;
     }
-    const d = r.data || {};
-    if (isPaidResponse(d)) {
-      const rec = {
-        code: code,
-        sessionId: (d.session_id || (looksSession ? code : "")) || "",
-        product: d.product || CONFIG.productName,
-        amount: d.amount_total || d.amount || null,
-        at: new Date().toISOString()
-      };
-      if (!silent) savePurchase(rec);
-      return { ok: true, msg: "결제가 확인됐어요. 심화 리포트를 열었습니다.", data: d };
+
+    // 404는 '없는 코드'이거나 '기기 활성화가 먼저 필요함'일 수 있다.
+    // 활성화 한도가 켜진 상품이면 activate가 200으로 응답하고, 아니면 403이 온다.
+    if (notFound && !netError && !serverError) {
+      for (let i = 0; i < tries.length; i++) {
+        let a;
+        try {
+          a = await polarCall("activate", Object.assign(polarBody(tries[i]), { label: deviceLabel() }));
+        } catch (e) {
+          netError = true;
+          break;
+        }
+        if (a.ok) {
+          const actId = (a.data && a.data.id) || "";
+          const lk = (a.data && a.data.license_key) || a.data || {};
+          return {
+            ok: true,
+            rec: acceptedRecord(tries[i], actId, lk),
+            data: a.data,
+            msg: "이용권 코드가 확인됐어요. 심화 리포트를 열었습니다."
+          };
+        }
+        if (a.status >= 500) { serverError = true; break; }
+        // 403(활성화 미지원·한도 초과) · 404(없는 코드) → 다음 후보로 넘어간다
+      }
     }
-    if (isUnpaidResponse(d))
-      return { ok: false, msg: "아직 결제가 확인되지 않았어요. 결제를 마친 뒤 잠시 후 다시 시도해 주세요." };
-    if (!r.ok && r.status >= 500)
-      return { ok: false, msg: "검증 서버가 응답하지 않아요. 잠시 후 다시 시도해 주세요." };
-    return { ok: false, msg: "코드를 확인하지 못했어요. 결제 완료 화면의 세션 ID(cs_…)나 확인 코드를 그대로 입력해 주세요." };
+
+    if (netError)
+      return { ok: false, msg: "Polar에 연결하지 못했어요. 네트워크를 확인한 뒤 다시 시도해 주세요." };
+    if (serverError)
+      return { ok: false, msg: "Polar가 응답하지 않아요. 잠시 후 다시 시도해 주세요." };
+    return {
+      ok: false,
+      msg: "이용권 코드를 확인하지 못했어요. 결제 완료 메일이나 Polar 고객 포털에 있는 코드를 그대로 붙여넣어 주세요."
+    };
   }
 
   /* =========================================================
@@ -995,13 +1062,13 @@
       '<div class="pro-price-row"><span class="pro-price">' + esc(CONFIG.priceText) + "<small>" + esc(CONFIG.priceNote) + "</small></span></div>" +
       '<button class="pro-cta" type="button" data-pro-act="open">심화 리포트 전체 열기 · ' + esc(CONFIG.priceText) + "</button>" +
       '<div class="pro-cta-line">' +
-      '<button class="pro-cta is-ghost" type="button" data-pro-act="key">결제 확인 코드 입력</button>' +
+      '<button class="pro-cta is-ghost" type="button" data-pro-act="key">이용권 코드 입력</button>' +
       "</div>" +
       '<div class="pro-mini-links">' +
       '<button class="pro-linkbtn" type="button" data-pro-act="preview-on">심화 미리보기 체험</button>' +
-      (CONFIG.paymentLinkUrl ? '<a class="pro-linkbtn" href="' + esc(CONFIG.paymentLinkUrl) + '" target="_blank" rel="noopener">결제 페이지 미리 보기</a>' : "") +
+      (CONFIG.checkoutUrl ? '<a class="pro-linkbtn" href="' + esc(CONFIG.checkoutUrl) + '" target="_blank" rel="noopener">Polar 결제 페이지 미리 보기</a>' : "") +
       "</div>" +
-      '<p class="pro-lockfoot">결제 1건으로 타로 심화와 사주 심화가 모두 열려요. 결제 후 이 화면으로 돌아오면 자동으로 확인되고, 확인 코드를 입력해도 이 브라우저에 저장돼 다음에도 유지됩니다.</p>' +
+      '<p class="pro-lockfoot">결제 1건으로 타로 심화와 사주 심화가 모두 열려요. Polar 결제 후 발급되는 이용권 코드(License Key)를 입력하면 이 브라우저에 저장돼 다음에도 유지됩니다.</p>' +
       "</div>";
   }
 
@@ -1010,8 +1077,8 @@
       return '<div class="pro-openbar is-preview"><span class="dot-live"></span><span>심화 미리보기 모드예요 — 실제 결제 없이 열린 화면</span>' +
         '<button class="ob-btn" type="button" data-pro-act="preview-off">끄기</button></div>';
     }
-    return '<div class="pro-openbar"><span class="dot-live"></span><span>심화 리포트 열림 · 결제 확인 ' + maskCode((state.purch && (state.purch.sessionId || state.purch.code)) || "") + "</span>" +
-      '<button class="ob-btn" type="button" data-pro-act="key">확인 코드 변경</button></div>';
+    return '<div class="pro-openbar"><span class="dot-live"></span><span>심화 리포트 열림 · 이용권 코드 ' + maskCode((state.purch && (state.purch.licenseKey || state.purch.code)) || "") + "</span>" +
+      '<button class="ob-btn" type="button" data-pro-act="key">이용권 코드 변경</button></div>';
   }
 
   function sajuProHTML(s) {
@@ -1332,21 +1399,21 @@
   function buildSheet(kind, notice) {
     const isPay = kind === "pay";
     const kindName = state.sheetKind === "saju" ? "사주 심화 리포트" : "타로 심화 리딩";
-    const noLink = !CONFIG.paymentLinkUrl;
+    const noLink = !CONFIG.checkoutUrl;
     return '<div class="pm-bg" data-pro-close="1"></div>' +
       '<div class="pm-sheet" role="dialog" aria-modal="true" aria-label="심화 리포트 열기">' +
       '<div class="pm-grab"></div>' +
-      '<div class="pm-head"><h3>' + (isPay ? "심화 리포트 열기" : "결제 확인 코드") + "</h3>" +
+      '<div class="pm-head"><h3>' + (isPay ? "심화 리포트 열기" : "이용권 코드 입력") + "</h3>" +
       '<button class="pm-x" type="button" data-pro-close="1" aria-label="닫기">✕</button></div>' +
       '<p class="pm-desc">' +
       (isPay
-        ? kindName + "를 포함해, 결제 1건으로 타로 심화와 사주 심화가 모두 열려요. 결제를 마치면 Stripe가 이 화면으로 다시 보내고, 돌아온 세션으로 결제를 확인해 잠금을 풉니다."
-        : "Stripe 결제가 끝나면 이 화면으로 자동으로 돌아옵니다. 자동 확인이 되지 않았다면 결제 완료 화면의 세션 ID(cs_…)나 결제 확인 코드를 입력해 주세요. 한 번 확인되면 이 브라우저에 저장돼 계속 열려요.") +
+        ? kindName + "를 포함해, 결제 1건으로 타로 심화와 사주 심화가 모두 열려요. Polar 결제창에서 결제를 마치면 이용권 코드(License Key)가 메일과 Polar 고객 포털에 발급되고, 그 코드를 아래에 입력하면 이 브라우저에 저장돼 다음에도 열려요."
+        : "Polar 결제를 마치면 이용권 코드(License Key)가 결제 메일과 Polar 고객 포털에 발급돼요. 받은 코드를 그대로 붙여넣으면 확인 후 잠금이 풀리고, 한 번 확인된 코드는 이 브라우저에 저장돼 계속 열려요.") +
       "</p>" +
 
       (isPay
         ? '<div class="pro-box"><div class="bx-t"><b>' + esc(CONFIG.productName) + '</b><span>' + esc(CONFIG.priceText) + "</span></div>" +
-          '<p>' + esc(CONFIG.priceNote) + "<br>결제는 Stripe 보안 결제창에서 이뤄지고, 카드 정보는 이 사이트에 저장되지 않아요.</p></div>"
+          '<p>' + esc(CONFIG.priceNote) + "<br>결제는 Polar(Polar Software, Inc.) 보안 결제창에서 이뤄지고, 카드 정보는 이 사이트에 저장되지 않아요.</p></div>"
         : "") +
 
       (notice ? '<div class="pro-notice ' + (notice.tone === "err" ? "is-err" : notice.tone === "ok" ? "is-ok" : "") + '" data-live="1">' +
@@ -1354,20 +1421,23 @@
 
       (isPay
         ? '<button class="pro-cta" type="button" data-pro-pay="1">' +
-          (noLink ? "결제 링크 연동 준비 중" : "Stripe 결제창 열기 · " + esc(CONFIG.priceText)) + "</button>" +
+          (noLink ? "Polar 스토어 연동 준비 중" : "Polar 결제창 열기 · " + esc(CONFIG.priceText)) + "</button>" +
           (noLink
-            ? '<div class="pro-notice" style="margin-top:10px"><span>🛠</span><span>Stripe 결제 링크 연동 준비 중이라 결제창이 아직 열리지 않아요. 이미 결제하셨다면 아래에 결제 확인 코드를 입력해 주세요. 운영자는 <b>?preview=pro</b>로 심화 화면을 검수할 수 있습니다.</span></div>'
+            ? '<div class="pro-notice" style="margin-top:10px"><span>🛠</span><span>Polar 스토어 연동 준비 중이라 결제창이 아직 열리지 않아요. 이미 결제하셨다면 아래에 이용권 코드(License Key)를 입력해 주세요. 운영자는 <b>?preview=pro</b>로 심화 화면을 검수할 수 있습니다.</span></div>'
             : "") +
           '<hr class="pro-hr" />'
         : "") +
 
       '<div class="pro-form">' +
-      "<label for=\"pro-key\">결제 확인 코드 (세션 ID)</label>" +
-      '<input id="pro-key" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="cs_live_… 또는 결제 확인 코드" />' +
-      '<button class="pro-cta" type="button" data-pro-activate="1">결제 확인하고 열기</button>' +
+      '<label for="pro-key">이용권 코드 (License Key)</label>' +
+      '<input id="pro-key" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: TAROT-1C285B2D-6CE6-4BC7-B8BE-ADB6A7E304DA" />' +
+      '<button class="pro-cta" type="button" data-pro-activate="1">이용권 코드 확인하고 열기</button>' +
       "</div>" +
-      '<p class="pro-fineprint">· 결제 확인은 Stripe 세션을 n8n 검증 서버로 확인해 처리합니다. 확인된 기록은 이 브라우저에만 저장돼요.<br>' +
-      "· 결제 후 자동으로 돌아오지 않았다면, 결제 완료 화면의 주소에 있는 <b>session_id</b> 값을 복사해 붙여 넣으세요.</p>" +
+      (CONFIG.portalUrl
+        ? '<p class="pro-fineprint" style="margin-top:2px"><a href="' + esc(CONFIG.portalUrl) + '" target="_blank" rel="noopener" style="color:#f0d9a8">Polar 고객 포털에서 내 이용권 코드 찾기</a></p>'
+        : "") +
+      '<p class="pro-fineprint">· 코드 확인은 Polar의 고객용 공개 License Key API로 처리하며, 인증 토큰은 페이지에 들어가지 않아요. 확인된 기록은 이 브라우저에만 저장돼요.<br>' +
+      "· 코드가 보이지 않으면 결제 완료 메일에 온 링크나 Polar 고객 포털의 Purchases → Benefits 에서 확인할 수 있어요.</p>" +
       "</div>";
   }
 
@@ -1412,11 +1482,11 @@
     const pay = modalEl.querySelector("[data-pro-pay]");
     if (pay)
       pay.addEventListener("click", function () {
-        if (!CONFIG.paymentLinkUrl) {
+        if (!CONFIG.checkoutUrl) {
           const inp = modalEl.querySelector("#pro-key");
           if (inp) inp.focus();
-          liveNotice("", "Stripe 결제 링크 연동 준비 중이에요. 링크가 연결되면 이 버튼에서 바로 Stripe 결제창이 열립니다. 지금은 미리보기로 심화 화면을 확인할 수 있어요.");
-          toast("Stripe 결제 링크 연동 준비 중이에요");
+          liveNotice("", "Polar 스토어 연동 준비 중이에요. Checkout Link가 연결되면 이 버튼에서 바로 Polar 결제창이 열립니다. 지금은 미리보기로 심화 화면을 확인할 수 있어요.");
+          toast("Polar 스토어 연동 준비 중이에요");
           return;
         }
         startCheckout();
@@ -1431,20 +1501,21 @@
         state.busy = true;
         const label = act.textContent;
         act.disabled = true;
-        act.textContent = "결제 확인 중…";
+        act.textContent = "이용권 코드 확인 중…";
         let res;
         try {
-          res = await verifyCode(code);
+          res = await verifyLicense(code);
         } catch (e) {
-          res = { ok: false, msg: "결제를 확인하지 못했어요. 잠시 후 다시 시도해 주세요." };
+          res = { ok: false, msg: "이용권 코드를 확인하지 못했어요. 잠시 후 다시 시도해 주세요." };
         }
         state.busy = false;
         act.disabled = false;
         act.textContent = label;
         if (res.ok) {
+          if (res.rec) savePurchase(res.rec);
           closeSheet();
           rerender();
-          toast("결제가 확인됐어요 · 심화 리포트를 열었어요");
+          toast("이용권 코드가 확인됐어요 · 심화 리포트를 열었어요");
         } else {
           liveNotice("err", res.msg || "확인하지 못했어요.");
         }
@@ -1461,46 +1532,69 @@
       });
   }
 
-  // Stripe Payment Link 열기 (iframe 안에서는 새 탭)
+  // Polar Checkout Link 열기 (iframe 안에서는 새 탭)
   function startCheckout() {
-    const url = CONFIG.paymentLinkUrl;
+    const url = CONFIG.checkoutUrl;
     if (!url) return false;
     const inFrame = !!(window.parent && window.parent !== window);
-    try {
-      if (inFrame) {
-        const w = window.open(url, "_blank", "noopener");
-        if (!w) {
-          try { window.top.location.href = url; } catch (e) { location.href = url; }
-        }
-      } else {
-        location.href = url;
-      }
-    } catch (e) {
-      try { window.top.location.href = url; } catch (err) { location.href = url; }
+    if (!inFrame) {
+      try { location.href = url; } catch (e) { window.top.location.href = url; }
+      return true;
     }
+    // 임베드된 페이지에서는 Polar 결제창을 iframe 안에 띄울 수 없어 새 탭으로 연다.
+    try {
+      const a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      return true;
+    } catch (e) {}
+    try { window.top.location.href = url; } catch (err) { location.href = url; }
     return true;
   }
 
-  // Stripe 결제 후 ?session_id=... 로 돌아온 경우 자동 검증
-  async function checkReturnSession() {
-    let sid = "";
-    try { sid = new URLSearchParams(location.search).get("session_id") || ""; } catch (e) {}
-    if (!sid) return;
-    // 주소에서 세션 값을 지워 새로고침 시 재검증/오작동을 막는다
+  // Polar 결제 후 돌아온 주소의 파라미터 처리
+  //   ?license_key=…  → 바로 검증 (Success URL에 넣어 두면 자동으로 열린다)
+  //   ?checkout_id=…  → 결제 세션 ID일 뿐 코드가 아니므로 코드 입력을 안내
+  async function checkReturnParams() {
+    let params;
+    try { params = new URLSearchParams(location.search); } catch (e) { return; }
+    const licKey = params.get("license_key") || params.get("licenseKey") || params.get("licensekey") || "";
+    const checkoutId = params.get("checkout_id") || params.get("checkoutId") || "";
+    if (!licKey && !checkoutId) return;
+
+    // 주소에서 값을 지워 새로고침 시 재검증/오작동을 막는다
     try {
       const u = new URL(location.href);
-      u.searchParams.delete("session_id");
+      ["license_key", "licenseKey", "licensekey", "checkout_id", "checkoutId", "session_id"].forEach(function (k) {
+        u.searchParams.delete(k);
+      });
       history.replaceState({}, "", u.pathname + u.search + u.hash);
     } catch (e) {}
-    openSheet("key", { tone: "", msg: "결제 정보를 확인하고 있어요…" });
-    const res = await verifyCode(sid);
-    if (res.ok) {
-      closeSheet();
-      rerender();
-      toast("결제가 확인됐어요 · 심화 리포트를 열었어요");
-    } else {
-      liveNotice("err", res.msg);
+
+    if (licKey) {
+      openSheet("key", { tone: "", msg: "결제 후 받은 이용권 코드를 확인하고 있어요…" });
+      const res = await verifyLicense(licKey);
+      if (res.ok) {
+        if (res.rec) savePurchase(res.rec);
+        closeSheet();
+        rerender();
+        toast("이용권 코드가 확인됐어요 · 심화 리포트를 열었어요");
+      } else {
+        liveNotice("err", res.msg);
+        const inp = modalEl && modalEl.querySelector("#pro-key");
+        if (inp) inp.value = licKey;
+      }
+      return;
     }
+
+    openSheet("key", {
+      tone: "",
+      msg: "Polar 결제 후 돌아왔어요. 결제 완료 메일이나 Polar 고객 포털의 이용권 코드(License Key)를 붙여넣으면 심화 리포트가 열려요."
+    });
   }
 
   /* =========================================================
@@ -1529,8 +1623,8 @@
     if (state.preview) {
       document.documentElement.setAttribute("data-pro-preview", "1");
     }
-    // Stripe 결제 후 ?session_id=... 로 돌아온 경우 자동 검증
-    checkReturnSession();
+    // Polar 결제 후 ?license_key=... / ?checkout_id=... 로 돌아온 경우 처리
+    checkReturnParams();
   }
 
   /* 공개 API */

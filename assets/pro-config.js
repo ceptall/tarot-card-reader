@@ -1,33 +1,43 @@
 /* =========================================================
-   Stripe Payment Link 결제 설정
+   Polar (polar.sh) 결제 설정
    ---------------------------------------------------------
    운영자는 이 파일 하나만 고치면 됩니다.
 
-   1) paymentLinkUrl
-      Stripe 대시보드 > Payment links 에서 만든 결제 링크 주소.
-      예) "https://buy.stripe.com/xxxxxxxxxxxx"
-      · 결제 완료 후 이동(Success) URL 은 아래처럼 세션 ID를 붙여 이 페이지로 돌아오게 설정하세요.
-        https://ceptall.github.io/tarot-card-reader/?session_id={CHECKOUT_SESSION_ID}
-      · 비워두면 사이트는 "Stripe 결제 링크 연동 준비 중" 안내와 확인 코드 입력으로 유도합니다.
+   1) checkoutUrl
+      Polar 대시보드 > Catalog > Checkout Links 에서 만든 링크 주소.
+      예) "https://buy.polar.sh/polar_cl_xxxxxxxxxxxx"
+      · 이 링크의 Success URL 은 아래처럼 checkout_id 를 붙여 이 페이지로 돌아오게 설정하세요.
+        https://ceptall.github.io/tarot-card-reader/?checkout_id={CHECKOUT_ID}
+      · 비워두면 사이트는 "Polar 스토어 연동 준비 중" 안내와 이용권 코드 입력으로 유도합니다.
 
-   2) verifyEndpoint
-      session_id 를 받아 Stripe 결제 완료 여부를 확인해 주는 n8n 웹훅 주소.
-      예) "https://n8n.ceptall.co.kr/webhook/tarot-verify"
-      · 요청: POST JSON { "session_id": "cs_..." }
-      · 응답: { "paid": true }  (또는 { "ok": true } / { "status": "paid" })
-      · 결제 전이면 { "paid": false } 를 돌려주면 됩니다.
+   2) organizationId
+      Polar 대시보드 > Settings > Identifiers 에 있는 Organization ID (UUID).
+      예) "7c1f0f0e-1a2b-4c3d-8e9f-0123456789ab"
+      · 이용권 코드(License Key)를 Polar 고객용 공개 API로 검증할 때 함께 보냅니다.
+        POST https://api.polar.sh/v1/customer-portal/license-keys/validate
+        { "key": "TAROT-....", "organization_id": "...." }
+      · 체크아웃은 되는데 이 값이 없으면 코드 확인이 되지 않습니다.
 
-   3) priceText  화면에 표시되는 가격 문구
+   3) benefitId (선택)
+      License Key Benefit 의 ID. 라이선스 상품을 여러 개 팔 때
+      다른 상품의 코드로 이 상품이 열리지 않도록 범위를 좁혀 줍니다.
+
+   4) priceText  화면에 표시되는 가격 문구
+   5) portalUrl (선택) Polar 고객 포털 주소. 예) "https://polar.sh/ceptall/portal"
    ========================================================= */
-window.STRIPE_CONFIG = {
-  paymentLinkUrl: "",
-  verifyEndpoint: "",
+window.POLAR_CONFIG = {
+  checkoutUrl: "",
+  organizationId: "",
+  benefitId: "",
+  portalUrl: "",
   priceText: "$2.99",
   priceNote: "1회 결제 · 타로 심화 + 사주 심화 모두 열림",
   productName: "타로 & 사주 심화 리포트",
-  // 결제 확인 기록을 보관하는 브라우저 저장소 키
+  // 이용권 코드 확인 기록을 보관하는 브라우저 저장소 키
   storageKey: "ceptall_pro_purchase_v1",
   // 운영자 검수용 미리보기 파라미터 (?preview=pro)
   previewParam: "preview",
-  previewValue: "pro"
+  previewValue: "pro",
+  // Polar 고객용 공개 API 주소 (샌드박스는 https://sandbox-api.polar.sh)
+  apiBase: "https://api.polar.sh"
 };

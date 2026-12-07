@@ -1553,6 +1553,11 @@
   function init() {
     state.preview = state.preview || previewFromUrl();
     state.purch = loadPurchase();
+    // 운영자 검수용: ?lockdemo=1 이면 저장된 이용권을 무시하고 '잠금 화면'을 그대로 확인한다.
+    // (저장된 기록은 지우지 않는다 — 잠그기만 하는 파라미터)
+    try {
+      if (new URLSearchParams(location.search).get("lockdemo") === "1") state.purch = null;
+    } catch (e) {}
 
     // 기간제 검증 — 만료됐거나 Polar에서 granted가 아니면 잠금 화면으로 되돌린다
     if (state.purch) {

@@ -101,11 +101,11 @@ window.CEP_PACKS.en = {
    },
    {
     "k": "Obstacle",
-    "d": "The core block"
+    "d": "the core block"
    },
    {
     "k": "Advice",
-    "d": "Hidden advice"
+    "d": "hidden advice"
    }
   ],
   "domains": [
@@ -886,7 +886,7 @@ window.CEP_PACKS.en = {
    "step4Title": "Money and work — the outcome of {name}",
    "step4Body": "{money} {work} Look again at big spending and big proposals around {when}.",
    "step5Title": "Avoid — rushing {field}",
-   "step5Body": "{field} is at {score}. Don't start anything new there today; just continue what is already running.",
+   "step5Body": "Score for {field}: {score}. Don't start anything new there today; just continue what is already running.",
    "timingTip": "Today's timing is <b>{when}</b> and the place is <b>{where}</b>. Handle the delayed call and settlement in that window.",
    "onelineTitle": "One line for today",
    "onelineTpl": "{name} says — “{text}”",

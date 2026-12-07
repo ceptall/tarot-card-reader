@@ -1314,7 +1314,6 @@
     if (!box) {
       box = document.createElement("div");
       box.id = "tarot-pro";
-      box.style.marginTop = "18px";
       host.appendChild(box);
     }
     box.innerHTML = tarotProHTML(cards, extra, scores);

@@ -4,6 +4,10 @@
    ========================================================= */
 
 /* ---------- 공통 ---------- */
+#saju-pro,
+#tarot-pro {
+  margin-top: 26px;
+}
 .pro-wrap {
   margin-top: 18px;
 }
@@ -243,15 +247,15 @@
 /* ---------- 블러 미리보기 ---------- */
 .pro-blur {
   position: relative;
-  max-height: 230px;
+  max-height: 250px;
   margin-top: 14px;
   overflow: hidden;
   border-radius: 20px;
   border: 1px solid var(--line);
 }
 .pro-blur .pro-blur-in {
-  filter: blur(5.5px) saturate(0.85);
-  opacity: 0.55;
+  filter: blur(3.6px) saturate(0.9);
+  opacity: 0.8;
   padding: 16px;
   transform: scale(1.02);
   pointer-events: none;

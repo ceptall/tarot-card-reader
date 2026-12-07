@@ -995,7 +995,7 @@
       '<div class="pro-price-row"><span class="pro-price">' + esc(CONFIG.priceText) + "<small>" + esc(CONFIG.priceNote) + "</small></span></div>" +
       '<button class="pro-cta" type="button" data-pro-act="open">심화 리포트 전체 열기 · ' + esc(CONFIG.priceText) + "</button>" +
       '<div class="pro-cta-line">' +
-      '<button class="pro-cta" type="button" data-pro-act="key">결제 확인 코드 입력</button>' +
+      '<button class="pro-cta is-ghost" type="button" data-pro-act="key">결제 확인 코드 입력</button>' +
       "</div>" +
       '<div class="pro-mini-links">' +
       '<button class="pro-linkbtn" type="button" data-pro-act="preview-on">심화 미리보기 체험</button>' +

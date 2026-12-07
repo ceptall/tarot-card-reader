@@ -211,6 +211,16 @@
   font-size: 13px;
   border-radius: 14px;
 }
+.pro-cta.is-ghost {
+  color: #f0dcb6;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(217, 184, 120, 0.45);
+  box-shadow: none;
+  font-weight: 700;
+}
+.pro-cta.is-ghost:active {
+  background: rgba(217, 184, 120, 0.14);
+}
 .pro-mini-links {
   display: flex;
   flex-wrap: wrap;

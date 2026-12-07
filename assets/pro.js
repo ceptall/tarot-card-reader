@@ -1407,7 +1407,7 @@
       '<button class="pm-x" type="button" data-pro-close="1" aria-label="닫기">✕</button></div>' +
       '<p class="pm-desc">' +
       (isPay
-        ? kindName + "를 포함해, 결제 1건으로 타로 심화와 사주 심화가 모두 열려요. Polar 결제창에서 결제를 마치면 이용권 코드(License Key)가 메일과 Polar 고객 포털에 발급되고, 그 코드를 아래에 입력하면 이 브라우저에 저장돼 다음에도 열려요."
+        ? kindName + (hasBatchim(kindName) ? "을" : "를") + " 포함해, 결제 1건으로 타로 심화와 사주 심화가 모두 열려요. Polar 결제창에서 결제를 마치면 이용권 코드(License Key)가 메일과 Polar 고객 포털에 발급되고, 그 코드를 아래에 입력하면 이 브라우저에 저장돼 다음에도 열려요."
         : "Polar 결제를 마치면 이용권 코드(License Key)가 결제 메일과 Polar 고객 포털에 발급돼요. 받은 코드를 그대로 붙여넣으면 확인 후 잠금이 풀리고, 한 번 확인된 코드는 이 브라우저에 저장돼 계속 열려요.") +
       "</p>" +
 

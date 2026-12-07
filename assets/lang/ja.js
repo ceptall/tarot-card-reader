@@ -69,7 +69,8 @@ window.CEP_PACKS.ja = {
   "ariaHour": "時刻",
   "ariaTabList": "タロットと四柱推命",
   "ariaCept": "ceptall の他のコンテンツ",
-  "ariaCeptChips": "他のテスト・占い・ゲーム"
+  "ariaCeptChips": "他のテスト・占い・ゲーム",
+  "ariaLang": "言語"
  },
  "tarot": {
   "pos": [

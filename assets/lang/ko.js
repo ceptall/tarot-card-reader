@@ -69,7 +69,8 @@ window.CEP_PACKS.ko = {
   "ariaHour": "시간",
   "ariaTabList": "타로와 사주",
   "ariaCept": "ceptall 다른 콘텐츠",
-  "ariaCeptChips": "다른 테스트·운세·게임"
+  "ariaCeptChips": "다른 테스트·운세·게임",
+  "ariaLang": "언어"
  },
  "tarot": {
   "pos": [

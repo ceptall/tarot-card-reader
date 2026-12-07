@@ -176,6 +176,12 @@
     var sel = document.getElementById("lang-select");
     if (!sel) return;
     if (sel.value !== lang) sel.value = lang;
+    var label = t("ui.ariaLang") || "Language";
+    if (sel.getAttribute("aria-label") !== label) sel.setAttribute("aria-label", label);
+  }
+
+  function escapeAttr(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
   function syncHeight() {
@@ -197,7 +203,7 @@
     host.className = "lang-pick";
     host.innerHTML =
       '<span class="lang-globe" aria-hidden="true">🌐</span>' +
-      '<select id="lang-select" aria-label="Language">' + opts + "</select>" +
+      '<select id="lang-select" aria-label="' + escapeAttr(t("ui.ariaLang") || "Language") + '">' + opts + "</select>" +
       '<span class="lang-caret" aria-hidden="true">▾</span>';
     host.setAttribute("data-ready", "1");
     var sel = host.querySelector("select");

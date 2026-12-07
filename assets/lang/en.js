@@ -69,7 +69,8 @@ window.CEP_PACKS.en = {
   "ariaHour": "Hour",
   "ariaTabList": "Tarot and saju",
   "ariaCept": "More from ceptall",
-  "ariaCeptChips": "Other tests, fortunes and games"
+  "ariaCeptChips": "Other tests, fortunes and games",
+  "ariaLang": "Language"
  },
  "tarot": {
   "pos": [

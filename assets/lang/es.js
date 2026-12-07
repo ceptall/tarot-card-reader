@@ -69,7 +69,8 @@ window.CEP_PACKS.es = {
   "ariaHour": "Hora",
   "ariaTabList": "Tarot y saju",
   "ariaCept": "Más de ceptall",
-  "ariaCeptChips": "Otros tests, fortunas y juegos"
+  "ariaCeptChips": "Otros tests, fortunas y juegos",
+  "ariaLang": "Idioma"
  },
  "tarot": {
   "pos": [

@@ -69,7 +69,8 @@ window.CEP_PACKS.zh = {
   "ariaHour": "时间",
   "ariaTabList": "塔罗与八字",
   "ariaCept": "ceptall 其他内容",
-  "ariaCeptChips": "其他测试·运势·游戏"
+  "ariaCeptChips": "其他测试·运势·游戏",
+  "ariaLang": "语言"
  },
  "tarot": {
   "pos": [

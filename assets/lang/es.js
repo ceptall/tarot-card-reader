@@ -360,12 +360,12 @@ window.CEP_PACKS.es = {
    ]
   },
   "rel": {
-   "saeng": "energía que te sostiene",
-   "same": "la misma energía",
-   "seol": "un día en que das energía",
-   "geuk": "un día que tú guías",
-   "pae": "energía que te presiona",
-   "none": "neutral"
+   "saeng": "Energía que te sostiene",
+   "same": "La misma energía",
+   "seol": "Un día en que das energía",
+   "geuk": "Un día que tú guías",
+   "pae": "Energía que te presiona",
+   "none": "Neutral"
   },
   "today": {
    "saeng": "Hoy entra una energía que te ayuda. Es buen día para empezar lo aplazado, y habrá alguien que te ayude con gusto si lo pides.",
@@ -385,7 +385,7 @@ window.CEP_PACKS.es = {
    "leapMark": " (mes bisiesto)",
    "zodiacLine": "Año chino: {z}",
    "signLine": "{s}",
-   "pillarLine": "{pos} · {gan}{zhi} ({na})",
+   "pillarLine": "{pos} · {gan}{zhi}",
    "timeUnknown": "hora desconocida",
    "elementsTitle": "Equilibrio de los elementos",
    "elementsP": "{strong} ({strongDesc}) es fuerte y {weak} ({weakDesc}) es débil. {tail}",
@@ -487,14 +487,14 @@ window.CEP_PACKS.es = {
    "비겁": "peleas de orgullo y expandirse de más"
   },
   "stage": [
-   "una etapa en que el entorno forma la base de quién eres.",
-   "una etapa en que se arma el marco del aprendizaje y los vínculos.",
-   "una etapa para encontrar tu lugar y ampliar la mirada.",
-   "una etapa para acumular oficio y hacerte un nombre.",
-   "una etapa para recoger resultados y ampliar el tablero.",
-   "una etapa para conservar lo construido y formar a otros.",
-   "una etapa para aprender a soltar y a disfrutar.",
-   "una etapa en que la comodidad y la salud son la mayor riqueza."
+   "Una etapa en que el entorno forma la base de quién eres.",
+   "Una etapa en que se arma el marco del aprendizaje y los vínculos.",
+   "Una etapa para encontrar tu lugar y ampliar la mirada.",
+   "Una etapa para acumular oficio y hacerte un nombre.",
+   "Una etapa para recoger resultados y ampliar el tablero.",
+   "Una etapa para conservar lo construido y formar a otros.",
+   "Una etapa para aprender a soltar y a disfrutar.",
+   "Una etapa en que la comodidad y la salud son la mayor riqueza."
   ],
   "lv": {
    "good": "Bueno",
@@ -539,7 +539,7 @@ window.CEP_PACKS.es = {
    "nextHead": "Ciclo siguiente · {y1}–{y2} ({gz})"
   },
   "year": {
-   "p1": "{y} es un año {gz}. Frente al tronco del día {gan}, el tronco celestial es {tg} y la rama terrestre es {ztg}. {theme} es el centro del año.",
+   "p1": "{y} es un año {gz}. Frente al tronco del día {gan}, el tronco celestial es {tg} y la rama terrestre es {ztg}, y {theme} es el centro del año.",
    "p2": "{open}{zcare} {care}",
    "chong": " {list} de tu carta choca con él. El trabajo en esas áreas (relaciones, empleo, salud) puede tambalearse, así que deja los cambios grandes para después del choque.",
    "hap": " {list} forma una armonía, así que las cosas se abren a través de la gente. Acepta presentaciones y contactos.",
@@ -575,7 +575,7 @@ window.CEP_PACKS.es = {
      "weak": "El yo está del lado débil, así que el dinero se te escapa de las manos. Construir un sistema para retenerlo importa más que ganar más.",
      "balanced": "El tronco del día y el elemento de riqueza se parecen, así que la gestión decide hasta dónde llega."
     },
-    "p2": "{outcome} El elemento de riqueza aquí es {el}, así que {remedy}",
+    "p2": "{outcome} El elemento de riqueza aquí es {el}. {remedy}",
     "outcome": {
      "high": "Cuando la riqueza está apoyada no cedes en una negociación y puedes sostener un precio cercano al tuyo. Vale la pena crear una ruta más que convierta tu talento en dinero.",
      "mid": "Varios ingresos pequeños son mucho más estables que perseguir una suma grande. Mantener el efectivo circulando es cómo esta carta conserva su riqueza.",
@@ -600,7 +600,7 @@ window.CEP_PACKS.es = {
      "strong": "Tu propia fuerza es fuerte, así que tiendes a controlar tú el elemento de carrera. Tu juicio va antes que las instrucciones de arriba.",
      "balanced": "El elemento de carrera y el tronco del día están bien equilibrados, así que sostienes tu papel con estabilidad."
     },
-    "p2": "{outcome} Para el trabajo, el elemento en el que apoyarte es {el}, así que {remedy}",
+    "p2": "{outcome} Para el trabajo, el elemento en el que apoyarte es {el}. {remedy}",
     "outcome": {
      "high": "Los procesos formales —ascenso, evaluación, contratos— te favorecen. Invierte en lo que deja nombre y registro (títulos, portafolio, proyectos oficiales) y los resultados llegan.",
      "mid": "Tu oficio basta, pero pierdes terreno al explicarlo. Resumir lo que hiciste con números y resultados cambia cómo te evalúan.",
@@ -685,7 +685,7 @@ window.CEP_PACKS.es = {
      "Elegir algo nuevo que aprender y mantenerlo tres meses",
      "Poner una planta o una rama al lado izquierdo del escritorio"
     ],
-    "avoid": "manejar cosas afiladas de noche o apurar decisiones",
+    "avoid": "Manejar cosas afiladas de noche o apurar decisiones",
     "money": "Hacer crecer el dinero como un árbol te va bien. Fija una transferencia automática el mismo día de cada mes y ponla primero en activos que guardarás años.",
     "work": "Ampliar tu rol y moverte hacia aprender algo nuevo abre oportunidades. Planificación, formación y contenido te sientan bien.",
     "love": "Las relaciones que crecen despacio son más cómodas. Más que pedir seguridad, pasa más tiempo juntos.",
@@ -706,7 +706,7 @@ window.CEP_PACKS.es = {
      "Ver y hablar con alguien que te gusta, aunque sea breve",
      "Encender una lámpara más en una esquina oscura"
     ],
-    "avoid": "pasar la noche frente a pantallas o soltar palabras alterado",
+    "avoid": "Pasar la noche frente a pantallas o soltar palabras alterado",
     "money": "Gastas en cuanto entra. Divide la cuenta para que el dinero de gastar y el de guardar estén separados físicamente.",
     "work": "Tienes fuerza delante de la gente, presentando y vendiendo. Deja reposar un día las palabras emocionales antes de enviarlas.",
     "love": "Expresas rápido y caliente, y también te enfrías rápido. Mantener la temperatura un poco cada día dura más.",
@@ -727,7 +727,7 @@ window.CEP_PACKS.es = {
      "Vaciar un cajón desordenado",
      "Caminar 20 minutos con zapatos que te dejen sentir el suelo"
     ],
-    "avoid": "saltarte comidas o rumiar una preocupación a solas",
+    "avoid": "Saltarte comidas o rumiar una preocupación a solas",
     "money": "Guardar activos como inmuebles o ahorros te va bien. Pero decides tarde cuando llega la oportunidad, así que fija por escrito tus reglas de compra y venta.",
     "work": "Tu fuerza es terminar lo que aceptas. Mejora lo que ya haces en lugar de empezar cosas nuevas y crecen los resultados.",
     "love": "Expresas el cariño cuidando. Pregunta una vez si quiere cuidado o tiempo juntos.",
@@ -748,7 +748,7 @@ window.CEP_PACKS.es = {
      "Deshacerte hoy de tres cosas que no usas",
      "Respirar exhalando largo durante cinco minutos"
     ],
-    "avoid": "cortar a la gente con palabras, concluir cosas de noche",
+    "avoid": "Cortar a la gente con palabras, concluir cosas de noche",
     "money": "Decides rápido y también fijas las pérdidas rápido. Fijar stop-loss y objetivos en números te deja beneficio.",
     "work": "Brillas fijando estándares y ordenando. Con la gente, suaviza una capa la entrega y cambian los resultados.",
     "love": "Eres breve, y eso se malinterpreta fácil. Hablar a menudo y con cariño, aunque sea poco, protege la relación.",
@@ -769,7 +769,7 @@ window.CEP_PACKS.es = {
      "Bebe agua a menudo y visita una vez al día un lugar con sonido de agua",
      "Crea la regla de dormir un día las decisiones"
     ],
-    "avoid": "acumular pensamientos y decidir por impulso de noche",
+    "avoid": "Acumular pensamientos y decidir por impulso de noche",
     "money": "El dinero que entra desde varios sitios te va bien. Pero si no tapas las fugas el total baja. Revisa primero suscripciones y pagos pequeños.",
     "work": "Eres fuerte reuniendo información y leyendo el flujo. Empiezas tarde, así que pon la fecha límite primero en el calendario.",
     "love": "Tu sentimiento es profundo pero tu expresión llega tarde. Ponerlo en palabras reduce el malentendido.",

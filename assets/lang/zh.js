@@ -527,7 +527,7 @@ window.CEP_PACKS.zh = {
    "none": "关键之气{el}这次没有直接进来。用{color}系与{dir}方位补上不足之气。"
   },
   "dayun": {
-   "p1": "{y1}~{y2}年（{a1}~{a2}岁）是{theme}的时期。{stage} {open}",
+   "p1": "{y1}~{y2}年（{a1}~{a2}岁）是{theme}的时期。{stage}{open}",
    "p2": "天干读作{tg}（{grp}），地支读作{ztg}（{zgrp}）。{zcare} {care}{chong}",
    "chong": " 这步大运里{list}的冲叠加，那个位置的事可能动摇一次。",
    "start": "从出生前后{age}岁左右起第一步大运开始，之后每十年气的位置就换一次。",

@@ -360,12 +360,12 @@ window.CEP_PACKS.en = {
    ]
   },
   "rel": {
-   "saeng": "energy that supports you",
-   "same": "the same energy",
-   "seol": "a day you give energy out",
-   "geuk": "a day you lead",
-   "pae": "energy pressing on you",
-   "none": "neutral"
+   "saeng": "Energy that supports you",
+   "same": "The same energy",
+   "seol": "A day you give energy out",
+   "geuk": "A day you lead",
+   "pae": "Energy pressing on you",
+   "none": "Neutral"
   },
   "today": {
    "saeng": "Supportive energy comes in today. It's a good day to start what you postponed, and someone will gladly help if you ask.",
@@ -385,7 +385,7 @@ window.CEP_PACKS.en = {
    "leapMark": " (leap month)",
    "zodiacLine": "Year of the {z}",
    "signLine": "{s}",
-   "pillarLine": "{pos} {gan}{zhi} ({na})",
+   "pillarLine": "{pos} {gan}{zhi}",
    "timeUnknown": "time unknown",
    "elementsTitle": "Element balance",
    "elementsP": "{strong} ({strongDesc}) is strong and {weak} ({weakDesc}) is weak. {tail}",
@@ -487,14 +487,14 @@ window.CEP_PACKS.en = {
    "비겁": "pride fights and overexpansion"
   },
   "stage": [
-   "a time when your surroundings shape the base of who you are.",
-   "a time when the frame of learning and relationships forms.",
-   "a time to find your place and widen your view.",
-   "a time to build skill and make a name.",
-   "a time to harvest results and grow the board.",
-   "a time to keep what you built and raise people.",
-   "a time to learn how to let go and how to enjoy.",
-   "a time when comfort and health are the greatest wealth."
+   "A time when your surroundings shape the base of who you are.",
+   "A time when the frame of learning and relationships forms.",
+   "A time to find your place and widen your view.",
+   "A time to build skill and make a name.",
+   "A time to harvest results and grow the board.",
+   "A time to keep what you built and raise people.",
+   "A time to learn how to let go and how to enjoy.",
+   "A time when comfort and health are the greatest wealth."
   ],
   "lv": {
    "good": "Good",
@@ -539,7 +539,7 @@ window.CEP_PACKS.en = {
    "nextHead": "Next cycle · {y1}–{y2} ({gz})"
   },
   "year": {
-   "p1": "{y} is a {gz} year. Against the day master {gan}, the heavenly stem is {tg} and the earthly branch is {ztg}. {theme} is the center of the year.",
+   "p1": "{y} is a {gz} year. Against the day master {gan}, the heavenly stem is {tg} and the earthly branch is {ztg}, and {theme} is the center of the year.",
    "p2": "{open}{zcare} {care}",
    "chong": " {list} in your chart clash with it. Work in those areas (relationships, job, health) may shake, so put big changes after the clash passes.",
    "hap": " {list} form a harmony with it, so things open through people. Accept introductions and connections.",
@@ -575,7 +575,7 @@ window.CEP_PACKS.en = {
      "weak": "The self is on the weak side, so money slips through your hands. Building a system to keep it matters more than earning more.",
      "balanced": "The day master and the wealth element are similar, so how you manage it decides how far it goes."
     },
-    "p2": "{outcome} The wealth element here is {el}, so {remedy}",
+    "p2": "{outcome} The wealth element here is {el}. {remedy}",
     "outcome": {
      "high": "When wealth is supported you don't fold in a negotiation and can hold a price close to your own. It is worth building one more route that turns your talent into money.",
      "mid": "Small income from several places is far steadier than chasing one big sum. Keeping cash flowing is how this chart keeps its wealth.",
@@ -600,7 +600,7 @@ window.CEP_PACKS.en = {
      "strong": "Your own force is strong, so you tend to control the career element yourself. Your judgment comes before instructions from above.",
      "balanced": "Career element and day master are well balanced, so you carry your role steadily."
     },
-    "p2": "{outcome} For work, the element to lean on is {el}, so {remedy}",
+    "p2": "{outcome} For work, the element to lean on is {el}. {remedy}",
     "outcome": {
      "high": "Formal processes — promotion, review, contracts — favor you. Invest in what leaves a name and a record (qualifications, portfolio, official projects) and results follow.",
      "mid": "Your skill is enough, but you lose ground when explaining it. Summarizing what you did as numbers and outcomes changes how you are evaluated.",
@@ -685,7 +685,7 @@ window.CEP_PACKS.en = {
      "Choose one new thing to learn and keep it up for three months",
      "Put a plant or a branch on the left side of your desk"
     ],
-    "avoid": "handling sharp things late at night or rushing decisions",
+    "avoid": "Handling sharp things late at night or rushing decisions",
     "money": "Growing money like a tree suits you. Set a standing transfer on the same day each month and put it first into assets you will hold for years.",
     "work": "Widen your role and move toward learning something new — opportunities open. Planning, teaching and content suit you.",
     "love": "Relationships that grow slowly feel easier. Rather than demanding reassurance, spend more time together.",
@@ -706,7 +706,7 @@ window.CEP_PACKS.en = {
      "See and talk to someone you like, even briefly",
      "Brighten one more lamp in a dark corner"
     ],
-    "avoid": "staying on screens all night or pouring out words while worked up",
+    "avoid": "Staying on screens all night or pouring out words while worked up",
     "money": "You spend as soon as money comes in. Split your account so spending money and money to keep are physically separate.",
     "work": "You have strength in front of people, in presenting and selling. Let emotional words sit a day before sending.",
     "love": "You express fast and hot, and cool fast too. Keeping the temperature up a little each day lasts longer.",
@@ -727,7 +727,7 @@ window.CEP_PACKS.en = {
      "Empty one unorganized drawer",
      "Walk 20 minutes in shoes you can feel the ground through"
     ],
-    "avoid": "skipping meals or chewing on a worry alone for long",
+    "avoid": "Skipping meals or chewing on a worry alone for long",
     "money": "Holding assets such as property or savings suits you. But you decide late when a chance comes, so set your buy and sell rules in numbers in advance.",
     "work": "Your strength is finishing what you take on. Improve what you already do rather than starting new things, and results grow.",
     "love": "You express love by caring. Ask once whether they want care or time together.",
@@ -748,7 +748,7 @@ window.CEP_PACKS.en = {
      "Get rid of three unused things today",
      "Breathe out long for five minutes"
     ],
-    "avoid": "cutting people with words, concluding things late at night",
+    "avoid": "Cutting people with words, concluding things late at night",
     "money": "You decide fast, and you also lock in losses fast. Setting stop-loss and take-profit levels in numbers leaves you profit.",
     "work": "You shine at setting standards and sorting things out. With people, soften the delivery by one layer and results change.",
     "love": "You are brief, which is easily misread. Speaking often and warmly, even briefly, protects the relationship.",
@@ -769,7 +769,7 @@ window.CEP_PACKS.en = {
      "Drink water often and visit somewhere with water sounds once a day",
      "Make a rule to sleep on decisions for a day"
     ],
-    "avoid": "hoarding thoughts and making impulsive decisions late at night",
+    "avoid": "Hoarding thoughts and making impulsive decisions late at night",
     "money": "Money flowing in from several places suits you. But if you don't block the leaks the total shrinks. Check subscriptions and small payments first.",
     "work": "You are strong at gathering information and reading the flow. You start late, so put the deadline in the calendar first.",
     "love": "Your feeling is deep but your expression is late. Practicing putting it into words reduces misunderstanding.",

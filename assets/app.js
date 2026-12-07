@@ -58,6 +58,7 @@
     $("#tab-tarot").classList.toggle("hidden", name !== "tarot");
     $("#tab-saju").classList.toggle("hidden", name !== "saju");
     window.scrollTo(0, 0);
+    if (window.ceptallSyncHeight) setTimeout(function () { try { window.ceptallSyncHeight(); } catch (e) {} }, 40);
   }
 
   /* ================= TAROT ================= */
@@ -77,7 +78,7 @@
     ).join("");
   }
 
-  function drawCards() {
+  function drawCards(silent) {
     if (tarot.busy) return;
     tarot.busy = true;
     $("#draw-btn").disabled = true;
@@ -116,7 +117,7 @@
       $("#draw-btn").disabled = false;
       $("#draw-btn").textContent = "다시 뽑기";
       const r = $("#tarot-result");
-      if (r) r.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (r && !silent) r.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 260 + 3 * 420 + 500);
   }
 
@@ -225,6 +226,9 @@
       share({ title: "오늘의 타로", text: shareText, url: location.origin + location.pathname })
     );
     $("#copy-tarot").addEventListener("click", () => copy(shareText + "\n" + location.origin + location.pathname));
+
+    // 유료 심화 리딩 (추가 2장 + 종합 행동 조언)
+    if (window.Pro) window.Pro.attachTarot(list, scores);
   }
 
   function summaryLine(s) {
@@ -322,6 +326,8 @@
     const knowTime = hourRaw !== "unknown";
     const hour = knowTime ? +hourRaw : 0;
     const leap = cal === "lunar" && $("#chk-leap").checked;
+    const gEl = $("#gender-seg .on");
+    const gender = gEl && gEl.dataset.gender === "f" ? 0 : 1;
 
     let lunar;
     if (cal === "solar") {
@@ -391,11 +397,11 @@
     return {
       lunar, solar, ec, pillars, pct, cnt, total, info, dayGan,
       todayGanZhi, rel, score, todayText, luckyColor, luckyNum, luckyDir, luckyTime,
-      love, money, work, knowTime, cal, leap, y, m, d,
+      love, money, work, knowTime, cal, leap, y, m, d, gender,
     };
   }
 
-  function renderSaju() {
+  function renderSaju(silent) {
     let s;
     try {
       s = calcSaju();
@@ -405,6 +411,7 @@
       return;
     }
     const name = ($("#inp-name").value || "").trim();
+    s.name = name;
     const p = s.pillars;
     const pillarHtml = p
       .map(
@@ -508,7 +515,10 @@
     );
     $("#copy-saju").addEventListener("click", () => copy(txt));
 
-    $("#saju-result").scrollIntoView({ behavior: "smooth", block: "start" });
+    // 유료 심화 리포트 (대운·세운·분야별 상세·개운법)
+    if (window.Pro) window.Pro.attachSaju(s);
+
+    if (!silent) $("#saju-result").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   /* ================= BOOT ================= */
@@ -525,11 +535,27 @@
       })
     );
 
+    $$("#gender-seg button").forEach((b) =>
+      b.addEventListener("click", () => {
+        $$("#gender-seg button").forEach((x) => x.classList.remove("on"));
+        b.classList.add("on");
+        if (window.ceptallSyncHeight) window.ceptallSyncHeight();
+      })
+    );
+
     buildSelects();
     $("#saju-btn").addEventListener("click", renderSaju);
 
-    // 탭 딥링크 (?tab=saju)
-    const tab = new URLSearchParams(location.search).get("tab");
+    const qs = new URLSearchParams(location.search);
+    const tab = qs.get("tab");
+
+    // 운영자 검수용: ?preview=pro 이면 데모 결과까지 바로 그려 잠금 해제 화면을 확인할 수 있게 한다
+    // (?preview=pro&demo=0 으로 끌 수 있다. 데모 값은 예시(김럭키 / 1996-05-15)만 사용)
+    if (qs.get("preview") === "pro" && qs.get("demo") !== "0") {
+      renderSaju(true);
+      drawCards(true);
+    }
+
     if (tab === "saju") switchTab("saju");
   }
 

@@ -26,7 +26,8 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="assets/pro.css?v=8" />
   <!-- ceptall embed: report content height to the parent page so the iframe fits (no inner scroll) -->
   <script>
   (function () {
@@ -124,6 +125,15 @@
           <label class="hint" id="leap-wrap" style="display:none;margin-top:8px">
             <input type="checkbox" id="chk-leap" /> 윤달(윤년의 반복된 달)이에요
           </label>
+        </div>
+
+        <div class="field">
+          <label>성별</label>
+          <div class="seg" id="gender-seg">
+            <button type="button" class="on" data-gender="m">남성</button>
+            <button type="button" data-gender="f">여성</button>
+          </div>
+          <p class="hint">대운(10년 흐름)이 흐르는 방향을 정하는 데 쓰여요.</p>
         </div>
 
         <div class="field">
@@ -236,8 +246,10 @@
   <div class="toast" id="toast"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.7.8/lunar.js"></script>
-  <script src="assets/art.js?v=7"></script>
-  <script src="assets/data.js?v=7"></script>
-  <script src="assets/app.js?v=7"></script>
+  <script src="assets/art.js?v=8"></script>
+  <script src="assets/data.js?v=8"></script>
+  <script src="assets/app.js?v=8"></script>
+  <script src="assets/pro-config.js?v=8"></script>
+  <script src="assets/pro.js?v=8"></script>
 </body>
 </html>

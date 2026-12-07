@@ -330,6 +330,18 @@ window.CEP_PACKS.ko = {
      "c": "#7f8a4a"
     }
    ],
+   "numbers": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    17,
+    21,
+    27,
+    33
+   ],
    "directions": [
     "동쪽",
     "서쪽",
@@ -516,7 +528,7 @@ window.CEP_PACKS.ko = {
   },
   "dayun": {
    "p1": "{y1}~{y2}년({a1}~{a2}세)은 {theme}의 시기예요. {stage} {open}",
-   "p2": "천간은 {tg}({grp}), 지지는 {ztg}({zgrp})으로 읽혀요. {zcare}{care}{chong}",
+   "p2": "천간은 {tg}({grp}), 지지는 {ztg}({zgrp})으로 읽혀요. {zcare} {care}{chong}",
    "chong": " 이 대운에는 {list}의 충이 겹쳐, 그 자리의 일이 한 번 흔들릴 수 있어요.",
    "start": "태어난 때로부터 {age}세 무렵 첫 대운이 시작되고, 이후 10년마다 기운의 자리가 바뀌어요.",
    "now": " 지금은 {gz} 대운({y1}~{y2}) 안에 있어요.",
@@ -804,7 +816,7 @@ window.CEP_PACKS.ko = {
    "title": "맞춤 개운법 · {el} 보충",
    "head": "용신 {el} 보충법",
    "intro": "이 사주는 {el} 기운이 들어올 때 가장 편안해져요. 아래 항목은 오늘부터 바로 할 수 있는 것들로만 골랐어요.",
-   "avoidTip": "🚫 {avoid:eun} 기운을 더 흩트려요. 특히 {gi} 기운이 강한 날(세운 참고)에는 한 번 더 미루세요.",
+   "avoidTip": "{avoid:eun} 기운을 더 흩트려요. 특히 {gi} 기운이 강한 날(세운 참고)에는 한 번 더 미루세요.",
    "labels": {
     "color": "행운의 색",
     "dir": "행운의 방위",

@@ -8,967 +8,1421 @@ window.CEP_PACKS.en = {
   "locale": "en-US"
  },
  "ui": {
-  "title": "타로 & 만세력 사주 | 오늘의 운세",
-  "desc": "3장의 타로 카드로 연애운·금전운·직장운을 읽고, 만세력으로 사주팔자와 오행, 오늘의 운세·행운 컬러까지 확인하세요.",
-  "ogTitle": "타로 & 만세력 사주 | 오늘의 운세",
-  "ogDesc": "3카드 타로로 오늘의 연애운·금전운·직장운을, 만세력으로 내 사주팔자와 오늘의 기운을.",
-  "ogSite": "타로 & 만세력 사주",
-  "twTitle": "타로 & 만세력 사주 | 오늘의 운세",
-  "twDesc": "3카드 타로로 오늘의 운세를, 만세력으로 내 사주팔자를.",
-  "brand": "타로 & 사주",
+  "title": "Tarot & Saju — Today's Fortune",
+  "desc": "Read love, money and work with a three-card tarot spread, and see your Four Pillars chart, element balance, day-master character and today's lucky color.",
+  "ogTitle": "Tarot & Four Pillars | Today's Fortune",
+  "ogDesc": "A three-card tarot reading for today, and your own saju chart for today's energy.",
+  "ogSite": "Tarot & Four Pillars",
+  "twTitle": "Tarot & Four Pillars | Today's Fortune",
+  "twDesc": "Three cards for today, your Four Pillars chart for who you are.",
+  "brand": "Tarot & Saju",
   "brandSub": "mystic lab",
-  "tabTarot": "🃏 3카드 타로",
-  "tabSaju": "🔮 만세력 사주",
-  "tPill": "오늘의 3카드 리딩",
-  "tH1": "세 장의 카드가<br /><em>오늘</em>을 말해요",
-  "tLead": "마음을 비우고 카드를 넘겨보세요. 마음 · 흐름 · 결과의 세 장으로 오늘의 연애운·금전운·직장운을 읽어드려요.",
-  "tBtn": "카드 뽑기",
-  "tBtnAgain": "다시 뽑기",
-  "tNote": "카드는 22장 메이저 아르카나에서 무작위로 뽑아요. 역방향 카드도 나올 수 있어요.",
-  "tFoot1": "타로 & 만세력 사주",
-  "tFoot2": "결과는 재미와 성찰을 위한 것이며, 중요한 결정의 근거는 아니에요.",
-  "sPill": "만세력 · 오늘의 운세",
-  "sH1": "내 사주팔자와<br /><em>오늘의 기운</em>",
-  "sLead": "생년월일시를 입력하면 사주팔자(년·월·일·시), 오행 비율, 일간 성격과 오늘의 운세를 계산해드려요.",
-  "cal": "달력",
-  "solar": "양력",
-  "lunar": "음력",
-  "birth": "생년월일",
-  "leap": "윤달(윤년의 반복된 달)이에요",
-  "gender": "성별",
-  "male": "남성",
-  "female": "여성",
-  "genderHint": "대운(10년 흐름)이 흐르는 방향을 정하는 데 쓰여요.",
-  "time": "태어난 시간",
-  "timeUnknown": "모름",
-  "timeHint": "시간을 모르면 ‘모름’을 골라주세요. 시주를 제외하고 계산해요.",
-  "name": "이름 (선택)",
-  "namePh": "예: 김럭키",
-  "sBtn": "사주 보기",
-  "sFoot1": "사주 계산은 lunar-javascript(만세력 라이브러리)로 양력·음력 변환과 사주팔자를 계산합니다.",
-  "sFoot2": "결과는 재미로 보는 운세예요.",
-  "ceptLine": "오늘의 스타일부터 한 끼 메뉴, 운세와 심리 테스트까지. ceptall.co.kr에서 이어서 즐겨보세요.",
-  "ceptHome": "ceptall 홈 바로가기",
-  "ceptCoupang": "오늘의 쿠팡 특가·베스트",
+  "tabTarot": "🃏 3-Card Tarot",
+  "tabSaju": "🔮 Saju Chart",
+  "tPill": "Today's three-card reading",
+  "tH1": "Three cards speak of <em>today</em>",
+  "tLead": "Clear your mind and turn the cards. Mind, flow and outcome — three cards read today's love, money and work.",
+  "tBtn": "Draw the cards",
+  "tBtnAgain": "Draw again",
+  "tNote": "Three cards are drawn at random from the 22 Major Arcana. Reversed cards can appear.",
+  "tFoot1": "Tarot & Four Pillars",
+  "tFoot2": "For fun and reflection — not a basis for important decisions.",
+  "sPill": "Four Pillars · today's fortune",
+  "sH1": "Your Four Pillars and <em>today's energy</em>",
+  "sLead": "Enter your birth date and time to get your four pillars (year, month, day, hour), element balance, day-master character and today's fortune.",
+  "cal": "Calendar",
+  "solar": "Solar",
+  "lunar": "Lunar",
+  "birth": "Date of birth",
+  "leap": "It's a leap month (a repeated month in a leap year)",
+  "gender": "Gender",
+  "male": "Male",
+  "female": "Female",
+  "genderHint": "Used to set the direction of your 10-year luck cycles.",
+  "time": "Time of birth",
+  "timeUnknown": "Unknown",
+  "timeHint": "If you don't know the time, choose ‘Unknown’. The hour pillar is left out.",
+  "name": "Name (optional)",
+  "namePh": "e.g. Lucky Kim",
+  "sBtn": "Read my chart",
+  "sFoot1": "The chart is calculated with lunar-javascript (a Korean calendar library): solar–lunar conversion and the four pillars.",
+  "sFoot2": "Results are for fun.",
+  "ceptLine": "From today's style to a meal idea, fortunes and personality tests — keep going at ceptall.co.kr.",
+  "ceptHome": "ceptall home",
+  "ceptCoupang": "Today's Coupang deals",
   "ceptChips": [
-   "🍚 오늘 뭐 먹지",
-   "💘 이상형 도감",
-   "🧠 MBTI 테스트",
-   "⏱ 시간 감각 게임"
+   "🍚 What to eat",
+   "💘 Ideal type dex",
+   "🧠 MBTI test",
+   "⏱ Time-sense game"
   ],
-  "toastCopyOk": "링크를 복사했어요",
-  "toastCopyFail": "복사가 안 돼요",
-  "toastDateErr": "날짜를 확인해 주세요 (음력 윤달 여부 포함)",
-  "yearOpt": "{y}년",
-  "monthOpt": "{m}월",
-  "dayOpt": "{d}일",
-  "hourOpt": "{h}:00 ~ {h}:59",
-  "ariaYear": "년",
-  "ariaMonth": "월",
-  "ariaDay": "일",
-  "ariaHour": "시간",
-  "ariaTabList": "타로와 사주",
-  "ariaCept": "ceptall 다른 콘텐츠",
-  "ariaCeptChips": "다른 테스트·운세·게임"
+  "toastCopyOk": "Link copied",
+  "toastCopyFail": "Couldn't copy",
+  "toastDateErr": "Please check the date (including the leap month)",
+  "yearOpt": "{y}",
+  "monthOpt": "{m}",
+  "dayOpt": "{d}",
+  "hourOpt": "{h}:00 – {h}:59",
+  "ariaYear": "Year",
+  "ariaMonth": "Month",
+  "ariaDay": "Day",
+  "ariaHour": "Hour",
+  "ariaTabList": "Tarot and saju",
+  "ariaCept": "More from ceptall",
+  "ariaCeptChips": "Other tests, fortunes and games"
  },
  "tarot": {
   "pos": [
    {
-    "k": "마음",
-    "d": "지금 내 안의 마음"
+    "k": "Mind",
+    "d": "What's inside me now"
    },
    {
-    "k": "흐름",
-    "d": "눈앞의 흐름"
+    "k": "Flow",
+    "d": "What's in front of me"
    },
    {
-    "k": "결과",
-    "d": "앞으로의 결과"
+    "k": "Outcome",
+    "d": "Where it's heading"
    }
   ],
   "pos5": [
    {
-    "k": "마음",
-    "d": "지금 내 안의 마음"
+    "k": "Mind",
+    "d": "What's inside me now"
    },
    {
-    "k": "흐름",
-    "d": "눈앞의 흐름"
+    "k": "Flow",
+    "d": "What's in front of me"
    },
    {
-    "k": "결과",
-    "d": "앞으로의 결과"
+    "k": "Outcome",
+    "d": "Where it's heading"
    },
    {
-    "k": "장애물",
-    "d": "핵심 장애물"
+    "k": "Obstacle",
+    "d": "The core block"
    },
    {
-    "k": "조언",
-    "d": "숨은 조언"
+    "k": "Advice",
+    "d": "Hidden advice"
    }
   ],
   "domains": [
    {
     "k": "love",
-    "n": "연애운",
+    "n": "Love",
     "ico": "💗"
    },
    {
     "k": "money",
-    "n": "금전운",
+    "n": "Money",
     "ico": "🪙"
    },
    {
     "k": "work",
-    "n": "직장·학업운",
+    "n": "Work · study",
     "ico": "📚"
    },
    {
     "k": "general",
-    "n": "종합운",
+    "n": "Overall",
     "ico": "✨"
    }
   ],
   "levels": [
-   "아주 좋음",
-   "좋음",
-   "무난",
-   "주의",
-   "조심"
+   "Excellent",
+   "Good",
+   "Fair",
+   "Careful",
+   "Caution"
   ],
   "orient": {
-   "up": "정방향",
-   "rev": "역방향"
+   "up": "upright",
+   "rev": "reversed"
   },
-  "revShort": "역",
+  "revShort": "R",
   "heading": {
-   "reading": "오늘의 리딩",
-   "balance": "운세 밸런스",
-   "cards": "세 장의 카드",
-   "oneline": "오늘의 한 줄"
+   "reading": "Today's reading",
+   "balance": "Fortune balance",
+   "cards": "The three cards",
+   "oneline": "One line for today"
   },
-  "share": "결과 공유하기",
-  "copy": "링크 복사",
-  "shareTitle": "오늘의 타로",
-  "shareSajuTitle": "오늘의 운세",
-  "shareSajuBtn": "오늘 운세 공유",
+  "share": "Share result",
+  "copy": "Copy link",
+  "shareTitle": "Today's tarot",
+  "shareSajuTitle": "Today's fortune",
+  "shareSajuBtn": "Share today's fortune",
   "summary": {
-   "high": "{best} 쪽 기운이 특히 좋아요. 오늘은 미뤄둔 일을 하나 꺼내보면 좋겠습니다. {worst} 쪽은 조금 천천히 가도 괜찮아요.",
-   "mid": "전체적으로 무난한 흐름이에요. {best}에서 작은 성과가 있고, {worst} 쪽은 확인을 한 번 더 하면 안전합니다.",
-   "low": "오늘은 속도를 줄이는 게 좋아요. {worst} 쪽에서 특히 서두르지 마세요. {best}의 작은 기회만 놓치지 않으면 충분합니다."
+   "high": "{best} is especially strong today. Pick up one thing you have been putting off. It's fine to go a little slower with {worst}.",
+   "mid": "A fairly even day. You'll see a small win in {best}, and {worst} is safe if you check once more.",
+   "low": "Slow down today. Don't rush {worst} in particular. Not missing the small chance in {best} is enough."
+  },
+  "shortNames": {
+   "love": "love",
+   "money": "money",
+   "work": "work"
   },
   "shareLine": "{pos}: {name}{rev}",
-  "shareTpl": "오늘의 타로 ({date})\n{cards}\n연애 {love} · 금전 {money} · 직장 {work}\n{general}",
-  "tarotDeepTitle": "타로 심화 리딩",
-  "shortNames": {
-   "love": "연애",
-   "money": "금전",
-   "work": "직장·학업"
-  }
+  "shareTpl": "Today's tarot ({date})\n{cards}\nLove {love} · Money {money} · Work {work}\n{general}",
+  "tarotDeepTitle": "Tarot deep reading"
  },
  "saju": {
   "pos": {
-   "년": "년",
-   "월": "월",
-   "일": "일",
-   "시": "시"
+   "년": "Year",
+   "월": "Month",
+   "일": "Day",
+   "시": "Hour"
   },
-  "posUnit": "주",
+  "posUnit": " pillar",
   "dayGan": {
    "甲": {
-    "n": "갑목(甲木)",
-    "t": "곧게 뻗는 큰 나무",
-    "d": "한번 방향을 정하면 곧게 나아가요. 리더십이 있고 의리가 있어서 사람들이 따릅니다. 다만 휘어지기 싫어하는 마음이 고집으로 보일 수 있어요."
+    "n": "Jia Wood (甲木)",
+    "t": "A tall tree growing straight",
+    "d": "Once you pick a direction you go straight. You lead, you are loyal, and people follow you. Wanting never to bend can look like stubbornness."
    },
    "乙": {
-    "n": "을목(乙木)",
-    "t": "유연한 넝쿨",
-    "d": "부드럽게 휘어지며 살아남는 힘이 있어요. 사람과 사람을 잇는 재주가 뛰어나고, 상황에 맞추는 감각이 좋습니다. 속으로는 단단한 사람이에요."
+    "n": "Yi Wood (乙木)",
+    "t": "A flexible vine",
+    "d": "You survive by bending softly. You are good at connecting people and read the room well. Inside, you are firm."
    },
    "丙": {
-    "n": "병화(丙火)",
-    "t": "한낮의 태양",
-    "d": "밝고 에너지가 넘쳐요. 숨기지 않고 드러내는 성격이라 주변을 환하게 만듭니다. 감정 기복이 있지만 회복도 빠른 편이에요."
+    "n": "Bing Fire (丙火)",
+    "t": "The midday sun",
+    "d": "Bright and full of energy. You show what you feel, so you light up the room. Your mood swings, but you recover fast."
    },
    "丁": {
-    "n": "정화(丁火)",
-    "t": "촛불",
-    "d": "은은하지만 오래 타는 불. 한 사람에게 깊게 마음을 주고, 분위기를 읽는 감각이 뛰어납니다. 혼자 있을 때 충전이 필요해요."
+    "n": "Ding Fire (丁火)",
+    "t": "A candle flame",
+    "d": "A quiet fire that burns long. You give your heart deeply to one person and read the atmosphere well. You need time alone to recharge."
    },
    "戊": {
-    "n": "무토(戊土)",
-    "t": "큰 산",
-    "d": "묵직하고 듬직해요. 쉽게 흔들리지 않고 맡은 일을 끝까지 해냅니다. 변화보다 안정을 좋아해요."
+    "n": "Wu Earth (戊土)",
+    "t": "A great mountain",
+    "d": "Solid and dependable. You don't shake easily and you finish what you take on. You prefer stability to change."
    },
    "己": {
-    "n": "기토(己土)",
-    "t": "기름진 밭",
-    "d": "사람을 키우고 돌보는 데 재능이 있어요. 유연하고 실속이 있으며, 챙겨주는 마음이 깊습니다. 속마음을 잘 안 보여줘요."
+    "n": "Ji Earth (己土)",
+    "t": "Rich soil",
+    "d": "You are gifted at growing and looking after people. Flexible and practical, with a deeply caring heart. You keep your feelings private."
    },
    "庚": {
-    "n": "경금(庚金)",
-    "t": "큰 칼",
-    "d": "결단이 빠르고 추진력이 강해요. 옳지 않은 것을 참지 못하며, 결론을 깔끔하게 내는 편입니다. 말이 직선적이어서 오해를 사기도 해요."
+    "n": "Geng Metal (庚金)",
+    "t": "A great blade",
+    "d": "Quick to decide, strong in drive. You can't stand what is wrong and you conclude cleanly. Your words are direct, which can be misread."
    },
    "辛": {
-    "n": "신금(辛金)",
-    "t": "보석",
-    "d": "섬세하고 감각이 뛰어나요. 미적인 기준이 높고, 자기만의 취향이 뚜렷합니다. 겉은 부드러워도 자존심이 강해요."
+    "n": "Xin Metal (辛金)",
+    "t": "A jewel",
+    "d": "Delicate and discerning. You have high aesthetic standards and clear taste of your own. Soft outside, proud inside."
    },
    "壬": {
-    "n": "임수(壬水)",
-    "t": "큰 강",
-    "d": "생각이 넓고 포용력이 있어요. 어디로든 흘러갈 수 있는 적응력이 있고, 새로운 지식을 빠르게 흡수합니다."
+    "n": "Ren Water (壬水)",
+    "t": "A great river",
+    "d": "Broad-minded and accepting. You adapt anywhere and absorb new knowledge fast."
    },
    "癸": {
-    "n": "계수(癸水)",
-    "t": "이슬비",
-    "d": "조용하고 섬세하며 직관이 뛰어나요. 작은 것을 오래 기억하고, 사람의 마음을 잘 헤아립니다."
+    "n": "Gui Water (癸水)",
+    "t": "Fine rain",
+    "d": "Quiet, delicate and intuitive. You remember small things for a long time and read people's hearts well."
    }
   },
   "el": {
    "wood": {
-    "n": "목",
+    "n": "Wood",
     "hanja": "木",
-    "full": "목(木)",
-    "desc": "성장·기획"
+    "full": "Wood (木)",
+    "desc": "growth · planning"
    },
    "fire": {
-    "n": "화",
+    "n": "Fire",
     "hanja": "火",
-    "full": "화(火)",
-    "desc": "열정·표현"
+    "full": "Fire (火)",
+    "desc": "passion · expression"
    },
    "earth": {
-    "n": "토",
+    "n": "Earth",
     "hanja": "土",
-    "full": "토(土)",
-    "desc": "중심·안정"
+    "full": "Earth (土)",
+    "desc": "center · stability"
    },
    "metal": {
-    "n": "금",
+    "n": "Metal",
     "hanja": "金",
-    "full": "금(金)",
-    "desc": "결단·정리"
+    "full": "Metal (金)",
+    "desc": "decision · order"
    },
    "water": {
-    "n": "수",
+    "n": "Water",
     "hanja": "水",
-    "full": "수(水)",
-    "desc": "지혜·유연"
+    "full": "Water (水)",
+    "desc": "wisdom · flexibility"
    }
   },
   "zodiac": {
-   "鼠": "쥐",
-   "牛": "소",
-   "虎": "호랑이",
-   "兔": "토끼",
-   "龍": "용",
-   "龙": "용",
-   "蛇": "뱀",
-   "馬": "말",
-   "马": "말",
-   "羊": "양",
-   "猴": "원숭이",
-   "雞": "닭",
-   "鸡": "닭",
-   "狗": "개",
-   "豬": "돼지",
-   "猪": "돼지"
+   "鼠": "Rat",
+   "牛": "Ox",
+   "虎": "Tiger",
+   "兔": "Rabbit",
+   "龍": "Dragon",
+   "龙": "Dragon",
+   "蛇": "Snake",
+   "馬": "Horse",
+   "马": "Horse",
+   "羊": "Goat",
+   "猴": "Monkey",
+   "雞": "Rooster",
+   "鸡": "Rooster",
+   "狗": "Dog",
+   "豬": "Pig",
+   "猪": "Pig"
   },
   "signs": {
-   "白羊": "양자리",
-   "金牛": "황소자리",
-   "双子": "쌍둥이자리",
-   "巨蟹": "게자리",
-   "狮子": "사자자리",
-   "处女": "처녀자리",
-   "天秤": "천칭자리",
-   "天蝎": "전갈자리",
-   "射手": "사수자리",
-   "摩羯": "염소자리",
-   "水瓶": "물병자리",
-   "双鱼": "물고기자리"
+   "白羊": "Aries",
+   "金牛": "Taurus",
+   "双子": "Gemini",
+   "巨蟹": "Cancer",
+   "狮子": "Leo",
+   "处女": "Virgo",
+   "天秤": "Libra",
+   "天蝎": "Scorpio",
+   "射手": "Sagittarius",
+   "摩羯": "Capricorn",
+   "水瓶": "Aquarius",
+   "双鱼": "Pisces"
   },
   "lucky": {
    "colors": [
     {
-     "n": "딥 네이비",
+     "n": "Deep navy",
      "c": "#26314f"
     },
     {
-     "n": "버건디",
+     "n": "Burgundy",
      "c": "#7c2f3e"
     },
     {
-     "n": "포레스트 그린",
+     "n": "Forest green",
      "c": "#2f5d4a"
     },
     {
-     "n": "샴페인 골드",
+     "n": "Champagne gold",
      "c": "#d9b878"
     },
     {
-     "n": "라벤더",
+     "n": "Lavender",
      "c": "#a98ad6"
     },
     {
-     "n": "코랄",
+     "n": "Coral",
      "c": "#e8765f"
     },
     {
-     "n": "아이보리",
+     "n": "Ivory",
      "c": "#f3ead8"
     },
     {
-     "n": "스카이 블루",
+     "n": "Sky blue",
      "c": "#6f9ed4"
     },
     {
-     "n": "올리브",
+     "n": "Olive",
      "c": "#7f8a4a"
     }
    ],
+   "numbers": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    17,
+    21,
+    27,
+    33
+   ],
    "directions": [
-    "동쪽",
-    "서쪽",
-    "남쪽",
-    "북쪽",
-    "동남쪽",
-    "서북쪽"
+    "East",
+    "West",
+    "South",
+    "North",
+    "Southeast",
+    "Northwest"
    ],
    "times": [
-    "아침 7~9시",
-    "오전 9~11시",
-    "점심 12~1시",
-    "오후 2~4시",
-    "저녁 6~8시",
-    "밤 9~11시"
+    "7–9 am",
+    "9–11 am",
+    "12–1 pm",
+    "2–4 pm",
+    "6–8 pm",
+    "9–11 pm"
    ]
   },
   "rel": {
-   "saeng": "나를 살리는 기운",
-   "same": "같은 기운",
-   "seol": "기운을 나눠주는 날",
-   "geuk": "내가 이끄는 날",
-   "pae": "눌리는 기운",
-   "none": "무난"
+   "saeng": "energy that supports you",
+   "same": "the same energy",
+   "seol": "a day you give energy out",
+   "geuk": "a day you lead",
+   "pae": "energy pressing on you",
+   "none": "neutral"
   },
   "today": {
-   "saeng": "오늘은 나를 도와주는 기운이 들어와요. 미뤄둔 일을 시작하기 좋고, 도움을 청하면 흔쾌히 응해줄 사람이 있어요.",
-   "same": "오늘은 내 기운이 그대로 이어지는 날. 무리하지 않으면 안정적으로 흘러가요. 같은 자리에서 한 걸음만 더.",
-   "seol": "기운을 밖으로 나눠주는 날이라 바쁘고 소모가 있어요. 중요한 결정은 오전에, 저녁엔 일찍 쉬세요.",
-   "geuk": "내가 흐름을 이끄는 날이에요. 추진하면 풀리지만, 말이 세지지 않도록 조심하세요.",
-   "pae": "눌리는 기운이 있어요. 큰 결정보다 정리와 점검이 좋아요. 말 한마디를 아끼면 손해가 줄어요."
+   "saeng": "Supportive energy comes in today. It's a good day to start what you postponed, and someone will gladly help if you ask.",
+   "same": "Your own energy carries through today. Stay moderate and things move steadily. Just one more step from where you stand.",
+   "seol": "You give energy outward today, so you'll be busy and drained. Make important decisions in the morning and rest early tonight.",
+   "geuk": "You lead the flow today. Pushing works, but watch that your words don't turn sharp.",
+   "pae": "Something presses on you today. Sorting and checking suit you better than big decisions. Holding back one remark reduces the loss."
   },
   "res": {
-   "chartTitle": "사주팔자",
-   "chartHeadName": "{name} 님의 사주 {count}",
-   "chartHeadPlain": "사주 {count}",
-   "count8": "여덟 글자",
-   "count6": "여섯 글자",
-   "solarLine": "{y}년 {m}월 {d}일 (양력)",
-   "lunarLine": "음력 {m}월 {d}일{leap}",
-   "leapMark": " (윤달)",
-   "zodiacLine": "띠 {z}",
-   "signLine": "별자리 {s}",
-   "pillarLine": "{pos}주 {gan}{zhi}({na})",
-   "timeUnknown": "시간 모름",
-   "elementsTitle": "오행 비율",
-   "elementsP": "{strong}({strongDesc}) 기운이 강하고, {weak}({weakDesc}) 기운이 약해요. {tail}",
-   "elementsTailZero": "{weak} 기운을 의식적으로 채워주면 균형이 잡혀요.",
-   "elementsTailSome": "부족한 기운은 생활 습관으로 보완할 수 있어요.",
-   "selfTitle": "일간 · 나의 본질",
-   "todayTitle": "오늘의 운세 · {m}월 {d}일",
-   "todayIljin": "오늘 일진 {gz} ({el})",
-   "todayScore": "오늘의 기운 {score}점",
-   "love": "연애",
-   "money": "금전",
-   "work": "일·학업",
-   "luckyTitle": "오늘의 행운 포인트",
-   "luckyColor": "행운의 컬러",
-   "luckyNum": "행운의 숫자",
-   "luckyDir": "행운의 방향",
-   "luckyTime": "좋은 시간",
-   "shareNameTpl": "{name} 님의 ",
-   "shareTpl": "{name}오늘의 운세 ({date})\n일간 {gan} · 오늘 일진 {gz}\n오늘의 기운 {score}점 — {text}\n행운: {color} / {num} / {dir}"
+   "chartTitle": "Four Pillars",
+   "chartHeadName": "{name}'s chart · {count}",
+   "chartHeadPlain": "Your chart · {count}",
+   "count8": "eight characters",
+   "count6": "six characters",
+   "solarLine": "Solar {y}/{m}/{d}",
+   "lunarLine": "Lunar {m}/{d}{leap}",
+   "leapMark": " (leap month)",
+   "zodiacLine": "Year of the {z}",
+   "signLine": "{s}",
+   "pillarLine": "{pos} {gan}{zhi} ({na})",
+   "timeUnknown": "time unknown",
+   "elementsTitle": "Element balance",
+   "elementsP": "{strong} ({strongDesc}) is strong and {weak} ({weakDesc}) is weak. {tail}",
+   "elementsTailZero": "Filling {weak} deliberately brings balance.",
+   "elementsTailSome": "You can make up for the missing element with daily habits.",
+   "selfTitle": "Day master · who you are",
+   "todayTitle": "Today · {m}/{d}",
+   "todayIljin": "Today's pillar {gz} ({el})",
+   "todayScore": "Energy {score}",
+   "love": "Love",
+   "money": "Money",
+   "work": "Work · study",
+   "luckyTitle": "Today's lucky points",
+   "luckyColor": "Lucky color",
+   "luckyNum": "Lucky number",
+   "luckyDir": "Lucky direction",
+   "luckyTime": "Good hours",
+   "shareNameTpl": "{name}'s ",
+   "shareTpl": "{name}Today's fortune ({date})\nDay master {gan} · today's pillar {gz}\nEnergy {score} — {text}\nLucky: {color} / {num} / {dir}"
   }
  },
  "pro": {
-  "titleSaju": "사주 심화 리포트",
-  "titleTarot": "타로 심화 리딩",
+  "titleSaju": "Saju deep report",
+  "titleTarot": "Tarot deep reading",
   "badge": "PRO",
   "tgNames": {
-   "비견": "비견",
-   "겁재": "겁재",
-   "식신": "식신",
-   "상관": "상관",
-   "편재": "편재",
-   "정재": "정재",
-   "편관": "편관",
-   "정관": "정관",
-   "편인": "편인",
-   "정인": "정인"
+   "비견": "Peer",
+   "겁재": "Rival",
+   "식신": "Output",
+   "상관": "Expression",
+   "편재": "Windfall",
+   "정재": "Salary",
+   "편관": "Pressure",
+   "정관": "Career",
+   "편인": "Insight",
+   "정인": "Support"
   },
   "groups": {
-   "비겁": "비겁",
-   "식상": "식상",
-   "재성": "재성",
-   "관성": "관성",
-   "인성": "인성"
+   "비겁": "Self",
+   "식상": "Output",
+   "재성": "Wealth",
+   "관성": "Career",
+   "인성": "Resource"
   },
   "sibg": {
    "비겁": {
-    "theme": "내 힘으로 밀고 나가는 기운",
-    "open": "동료·친구와 손잡는 일이 성과로 이어지고, 내 이름을 걸고 시작한 일이 힘을 받아요.",
-    "care": "경쟁과 자존심 싸움이 생기기 쉬워요. 몫과 역할을 처음에 정해두면 다툼이 줄어요."
+    "theme": "the energy that pushes with your own strength",
+    "open": "Working hand in hand with friends and colleagues turns into results, and what you start under your own name gains force.",
+    "care": "Competition and pride flare easily. Agree on shares and roles up front and there is less friction."
    },
    "식상": {
-    "theme": "표현하고 만들어내는 기운",
-    "open": "기획·콘텐츠·영업처럼 내 생각을 밖으로 꺼내는 일이 잘 풀려요. 새 시도가 환영받는 때예요.",
-    "care": "말이 앞서거나 일을 벌이기만 하고 마무리가 약해지기 쉬워요. 하나를 끝내고 다음으로 넘어가세요."
+    "theme": "the energy that expresses and creates",
+    "open": "Planning, content, sales — anything that puts your ideas outside goes well. New attempts are welcome now.",
+    "care": "Words run ahead, or you start many things and finish few. Finish one before starting the next."
    },
    "재성": {
-    "theme": "현실의 결실을 거두는 기운",
-    "open": "돈이 도는 자리에 서게 돼요. 수입원을 넓히거나 계약·거래를 정리하기에 좋은 때예요.",
-    "care": "욕심이 앞서면 지출도 같이 커져요. 들어온 것의 절반은 건드리지 않는 규칙이 필요해요."
+    "theme": "the energy that gathers real results",
+    "open": "You end up where money moves. A good time to widen your income or settle contracts and deals.",
+    "care": "Greed grows spending with it. You need a rule that half of what comes in is not touched."
    },
    "관성": {
-    "theme": "책임과 자리를 얻는 기운",
-    "open": "평가받는 자리와 조직에서의 역할이 커져요. 승진·시험·공식 절차에 유리한 때예요.",
-    "care": "부담과 압박이 늘어나요. 혼자 다 짊어지지 말고 위로 보고하는 습관을 들이세요."
+    "theme": "the energy that brings responsibility and position",
+    "open": "Your evaluated position and your role in an organization grow. Favorable for promotion, exams and formal process.",
+    "care": "Pressure and load increase. Don't carry it all; make reporting upward a habit."
    },
    "인성": {
-    "theme": "배우고 채우는 기운",
-    "open": "공부·자격·문서·사람의 도움이 힘이 되는 때예요. 실력의 바탕을 다지기 좋아요.",
-    "care": "생각이 늘어 실행이 늦어지기 쉬워요. 결정할 기한을 먼저 정해두세요."
+    "theme": "the energy that learns and fills up",
+    "open": "Study, qualifications, documents and people's help become strength. A good time to build the base of your skill.",
+    "care": "Thinking grows and action slows. Set the deadline for the decision first."
    }
   },
   "tgDo": {
    "재성": [
-    "수입·지출 장부를 새로 만들기",
-    "계약·견적을 다시 협상해보기"
+    "Build a fresh income-and-expense ledger",
+    "Renegotiate a contract or a quote"
    ],
    "관성": [
-    "자격·평가·승진 준비를 구체화하기",
-    "역할을 문서로 정리해 보고하기"
+    "Make qualification, review or promotion prep concrete",
+    "Write your role down and report it"
    ],
    "식상": [
-    "새 콘텐츠·기획을 하나 시작하기",
-    "말로만 하던 제안을 실제로 꺼내기"
+    "Start one new piece of content or a plan",
+    "Bring out the proposal you only talked about"
    ],
    "인성": [
-    "배움에 시간과 돈을 배정하기",
-    "도움을 청할 사람을 한 명 정하기"
+    "Set aside time and money for learning",
+    "Name one person to ask for help"
    ],
    "비겁": [
-    "동료와 함께할 프로젝트를 잡기",
-    "내 몫과 경계를 분명히 말하기"
+    "Take on a project with colleagues",
+    "State your share and boundaries clearly"
    ]
   },
   "tgAvoid": {
-   "재성": "감정적인 소비와 보증",
-   "관성": "혼자 다 떠안는 야근",
-   "식상": "확인 없는 말과 약속",
-   "인성": "결정 미루기와 과한 준비",
-   "비겁": "자존심 싸움과 무리한 확장"
+   "재성": "emotional spending and co-signing",
+   "관성": "overtime you carry alone",
+   "식상": "promises made without checking",
+   "인성": "postponing decisions and over-preparing",
+   "비겁": "pride fights and overexpansion"
   },
   "stage": [
-   "환경이 성격의 바탕을 만드는 시기예요.",
-   "배움과 관계의 틀이 잡히는 시기예요.",
-   "자리를 잡고 시야를 넓히는 시기예요.",
-   "실력을 쌓아 이름을 만드는 시기예요.",
-   "결과를 거두고 판을 키우는 시기예요.",
-   "쌓은 것을 지키며 사람을 키우는 시기예요.",
-   "내려놓는 법과 즐기는 법을 배우는 시기예요.",
-   "편안함과 건강이 가장 큰 재산이 되는 시기예요."
+   "a time when your surroundings shape the base of who you are.",
+   "a time when the frame of learning and relationships forms.",
+   "a time to find your place and widen your view.",
+   "a time to build skill and make a name.",
+   "a time to harvest results and grow the board.",
+   "a time to keep what you built and raise people.",
+   "a time to learn how to let go and how to enjoy.",
+   "a time when comfort and health are the greatest wealth."
   ],
   "lv": {
-   "good": "좋음",
-   "mid": "무난",
-   "warn": "주의",
-   "low": "조심"
+   "good": "Good",
+   "mid": "Fair",
+   "warn": "Careful",
+   "low": "Caution"
   },
-  "nowLabel": "지금",
+  "nowLabel": "now",
   "tags": {
-   "dayGan": "일간 {gan}({el})",
+   "dayGan": "Day master {gan} ({el})",
    "strength": "{label} {pct}%",
    "strengthLabel": {
-    "strong": "신강",
-    "weak": "신약",
-    "balanced": "중화"
+    "strong": "Strong",
+    "weak": "Weak",
+    "balanced": "Balanced"
    },
-   "yong": "용신 {el}",
-   "hui": "희신 {el}",
-   "chong": "{a}지·{b}지 충",
-   "hap": "{a}지·{b}지 합",
-   "dayun": "대운 {dir}{start}",
-   "dayunStart": " · {age}세 시작",
-   "fwd": "순행",
-   "back": "역행"
+   "yong": "Key element {el}",
+   "hui": "Supporting element {el}",
+   "chong": "{a}–{b} clash",
+   "hap": "{a}–{b} harmony",
+   "dayun": "Cycles {dir}{start}",
+   "dayunStart": " from age {age}",
+   "fwd": "forward",
+   "back": "backward"
   },
   "yong": {
-   "hit": "이 흐름에는 이 사주의 열쇠인 {el} 기운이 들어와, 막혀 있던 부분이 풀리는 흐름이 만들어져요.",
-   "hui": "희신인 {el} 기운이 함께해 힘을 보태주는 흐름이에요.",
-   "gi": "기신인 {el} 기운이 세지는 때라, 같은 자리에서 반복되는 실수를 조심해야 해요.",
-   "none": "열쇠가 되는 {el} 기운은 이 흐름에 직접 들어오지 않아요. {color} 계열과 {dir} 방향으로 부족한 기운을 채워주세요."
+   "hit": "The key element of this chart, {el}, enters this cycle, so what was blocked starts to open.",
+   "hui": "The supporting element, {el}, joins and adds strength to this cycle.",
+   "gi": "The unfavorable element, {el}, grows here, so watch for the same mistake repeating in the same place.",
+   "none": "The key element, {el}, doesn't come in directly this time. Fill it with {color} tones and the {dir} direction."
   },
   "dayun": {
-   "p1": "{y1}~{y2}년({a1}~{a2}세)은 {theme}의 시기예요. {stage} {open}",
-   "p2": "천간은 {tg}({grp}), 지지는 {ztg}({zgrp})으로 읽혀요. {zcare}{care}{chong}",
-   "chong": " 이 대운에는 {list}의 충이 겹쳐, 그 자리의 일이 한 번 흔들릴 수 있어요.",
-   "start": "태어난 때로부터 {age}세 무렵 첫 대운이 시작되고, 이후 10년마다 기운의 자리가 바뀌어요.",
-   "now": " 지금은 {gz} 대운({y1}~{y2}) 안에 있어요.",
-   "scoreNote": " 표시된 점수는 이 사주의 용신·기신과의 관계로 계산한 흐름 지수예요.",
-   "toggleOpen": "대운 8개 전체 해설 보기 ▾",
-   "toggleClose": "대운 8개 전체 해설 접기 ▴",
-   "nowHead": "지금 대운 · {y1}~{y2} ({gz})",
-   "nextHead": "다음 대운 · {y1}~{y2} ({gz})"
+   "p1": "{y1}–{y2} (ages {a1}–{a2}) is a period of {theme}. {stage} {open}",
+   "p2": "The heavenly stem reads as {tg} ({grp}) and the earthly branch as {ztg} ({zgrp}). {zcare} {care}{chong}",
+   "chong": " In this cycle {list} clash, so that area of life may shake once.",
+   "start": "Your first luck cycle begins around age {age}, and the energy shifts every ten years after that.",
+   "now": " You are in the {gz} cycle ({y1}–{y2}) now.",
+   "scoreNote": " The scores are a flow index calculated from this chart's key and unfavorable elements.",
+   "toggleOpen": "Show all eight cycles ▾",
+   "toggleClose": "Hide the full cycle reading ▴",
+   "nowHead": "Current cycle · {y1}–{y2} ({gz})",
+   "nextHead": "Next cycle · {y1}–{y2} ({gz})"
   },
   "year": {
-   "p1": "{y}년은 {gz}년이에요. 일간 {gan} 기준으로 천간은 {tg:ro}, 지지는 {ztg:ro} 들어옵니다. {theme}이 한 해의 중심이 돼요.",
+   "p1": "{y} is a {gz} year. Against the day master {gan}, the heavenly stem is {tg} and the earthly branch is {ztg}. {theme} is the center of the year.",
    "p2": "{open}{zcare} {care}",
-   "chong": " 원국의 {list}와 충이 생겨요. 그 자리의 일(관계·직장·건강)이 흔들릴 수 있으니 큰 변경은 충이 지나간 뒤로 미루는 편이 안전해요.",
-   "hap": " {list}와는 합이 들어와 사람을 통해 일이 풀려요. 소개와 인연을 적극적으로 받아들이세요.",
-   "noRel": " 원국과 특별한 충돌 없이 들어오는 해라, 흐름을 크게 흔들지 않고 쌓는 쪽이 유리해요.",
-   "doLabel": "이 해에 하면 좋은 것",
-   "avoidLabel": "이 해에 피할 것",
-   "avoidFoot": "{avoid:eun} 특히 조심하세요. 큰 결정은 하루 묵혀서 다시 보세요."
+   "chong": " {list} in your chart clash with it. Work in those areas (relationships, job, health) may shake, so put big changes after the clash passes.",
+   "hap": " {list} form a harmony with it, so things open through people. Accept introductions and connections.",
+   "noRel": " It comes in without a special clash, so building steadily is better than shaking the flow.",
+   "doLabel": "Worth doing this year",
+   "avoidLabel": "Avoid this year",
+   "avoidFoot": "Be especially careful of {avoid}. Sleep on big decisions."
   },
   "outcome": {
-   "dayunGood": " 전체적으로 힘을 실어주는 대운이라, 미뤄둔 큰 결정을 이 안에서 처리하면 좋아요.",
-   "dayunMid": " 무리하지 않으면 안정적으로 흘러가는 대운이에요.",
-   "dayunLow": " 속도를 낮추고 지키는 쪽에 무게를 두면 손실을 줄일 수 있어요.",
-   "yearGood": " 이 해에는 밀어붙인 만큼 결과가 남아요.",
-   "yearMid": " 무난하게 흐르는 해라, 새 일보다 벌여둔 일을 정리하는 게 이득이에요.",
-   "yearLow": " 지키는 쪽에 무게를 두세요. 큰 지출과 큰 결심은 한 번 더 검토하는 게 좋아요."
+   "dayunGood": " This cycle lends you strength overall, so handle the big decision you postponed inside it.",
+   "dayunMid": " A steady cycle if you don't overreach.",
+   "dayunLow": " Slow down and lean toward protecting; you can cut the loss.",
+   "yearGood": " Effort put in this year stays as results.",
+   "yearMid": " An easy year — better to close what's open than to start new things.",
+   "yearLow": " Lean toward protecting. Review big spending and big decisions once more."
   },
   "fields": {
    "money": {
-    "title": "재물운",
+    "title": "Wealth",
     "head": {
-     "high": "벌어들이는 힘과 지키는 힘이 함께 있는 사주",
-     "mid": "버는 힘은 있지만 관리가 성패를 가르는 사주",
-     "low": "재물이 새지 않게 구조를 만드는 것이 먼저인 사주"
+     "high": "A chart with both the power to earn and the power to keep",
+     "mid": "You can earn, but management decides the outcome",
+     "low": "First build a structure so money doesn't leak"
     },
-    "p1": "재물을 뜻하는 {el} 기운이 {pct}%로 {level}이에요. {body}",
+    "p1": "The wealth element, {el}, is {pct}% — {level}. {body}",
     "level": {
-     "high": "사주 안에서 힘을 가진 편",
-     "mid": "무난한 편",
-     "low": "약한 편"
+     "high": "on the strong side in this chart",
+     "mid": "about average",
+     "low": "on the weak side"
     },
     "body": {
-     "strong": "일간(나)의 힘이 단단해서 번 것을 붙잡아 두는 힘이 있습니다. 기회가 왔을 때 밀어붙일 수 있는 체력이 있는 구조예요.",
-     "weak": "나를 세우는 힘은 약한 편이라, 돈이 들어와도 손에서 새기 쉬운 구조예요. 그래서 버는 힘보다 남기는 시스템이 더 중요합니다.",
-     "balanced": "일간의 힘과 재물의 무게가 비슷해서, 관리 방식에 따라 결과가 크게 갈리는 구조예요."
+     "strong": "The day master is solid, so you can hold on to what you earn. You have the stamina to push when a chance comes.",
+     "weak": "The self is on the weak side, so money slips through your hands. Building a system to keep it matters more than earning more.",
+     "balanced": "The day master and the wealth element are similar, so how you manage it decides how far it goes."
     },
-    "p2": "{outcome} 재물운의 기준은 {el} 기운이니, {remedy}",
+    "p2": "{outcome} The wealth element here is {el}, so {remedy}",
     "outcome": {
-     "high": "재성이 힘을 받으면 협상에서 쉽게 밀리지 않고, 내가 정한 값에 가깝게 거래를 끌고 갈 수 있어요. 지금 가진 재능을 돈으로 바꾸는 경로를 하나 더 만들어볼 만합니다.",
-     "mid": "큰돈을 한 번에 노리기보다 작은 수입을 여러 곳에서 만드는 편이 훨씬 안정적이에요. 현금 흐름이 끊기지 않는 것이 이 사주의 재물 복을 지키는 방법입니다.",
-     "low": "들어오는 돈의 크기보다 나가는 돈의 구멍을 먼저 막아야 해요. 결제·구독·생활비를 한 달만 기록해보면 새는 곳이 눈에 보입니다."
+     "high": "When wealth is supported you don't fold in a negotiation and can hold a price close to your own. It is worth building one more route that turns your talent into money.",
+     "mid": "Small income from several places is far steadier than chasing one big sum. Keeping cash flowing is how this chart keeps its wealth.",
+     "low": "Before the size of income, plug the holes money goes out through. Track payments, subscriptions and living costs for one month and the leaks show."
     },
     "act": {
-     "high": "이번 달 안에 수입원 후보 3개를 적고, 하나만 골라 준비를 시작해 보세요.",
-     "low": "이번 주에 고정 지출을 전부 적어보고, 쓰지 않는 것 하나를 끊어 보세요."
+     "high": "This month, list three possible income sources and start preparing one of them.",
+     "low": "This week, write down every fixed cost and cancel one you don't use."
     }
    },
    "work": {
-    "title": "직업·사업운",
+    "title": "Career & business",
     "head": {
-     "high": "조직과 평가의 자리에서 힘을 받는 사주",
-     "mid": "실력으로 인정받되 표현이 관건인 사주",
-     "low": "내 방식대로 일할 때 강점이 살아나는 사주"
+     "high": "A chart that gains strength in organizations and evaluation",
+     "mid": "Recognized by skill, but expression is the key",
+     "low": "Your strengths come alive when you work your own way"
     },
-    "p1": "직업과 책임을 뜻하는 {el} 기운이 {pct}%예요. {body}",
+    "p1": "The career element, {el}, is {pct}%. {body}",
     "body": {
-     "none": "관성이 거의 없어 정해진 틀에 묶이기보다 내 방식으로 일하는 구조예요. 조직의 평가보다 결과물 자체로 인정받는 쪽이 잘 맞습니다.",
-     "weak": "나를 세우는 힘이 약한 편이라 관성(책임·평가)이 부담으로 다가오기 쉽지만, 그만큼 조직과 시스템 안에서 안정을 얻는 구조이기도 해요.",
-     "strong": "내 힘이 강한 편이라 관성을 스스로 통제하려는 성향이 있어요. 상사의 지시보다 내 판단이 앞서기 쉽습니다.",
-     "balanced": "관성과 일간의 균형이 좋아, 맡은 역할을 안정적으로 수행하는 힘이 있어요."
+     "none": "With almost no career element you work your own way rather than inside a fixed frame. Being recognized for the output itself suits you better than organizational review.",
+     "weak": "The self is on the weak side, so responsibility and evaluation feel heavy — but that also means you gain stability inside an organization and its systems.",
+     "strong": "Your own force is strong, so you tend to control the career element yourself. Your judgment comes before instructions from above.",
+     "balanced": "Career element and day master are well balanced, so you carry your role steadily."
     },
-    "p2": "{outcome} 일에서 보태면 좋은 {el} 기준으로는, {remedy}",
+    "p2": "{outcome} For work, the element to lean on is {el}, so {remedy}",
     "outcome": {
-     "high": "승진·평가·계약 같은 공식 절차에서 유리한 흐름이에요. 이름과 경력을 남기는 일(자격, 포트폴리오, 공식 프로젝트)에 투자하면 결과가 따라옵니다.",
-     "mid": "실력은 충분한데 말로 정리하는 데서 손해를 보기 쉬워요. 한 일을 숫자와 결과로 요약해 두는 습관이 평가를 바꿉니다.",
-     "low": "정해진 틀보다 내가 만든 방식에서 성과가 나는 사주예요. 다만 혼자 판단하기 전에 한 번 공유하는 절차를 넣어두세요."
+     "high": "Formal processes — promotion, review, contracts — favor you. Invest in what leaves a name and a record (qualifications, portfolio, official projects) and results follow.",
+     "mid": "Your skill is enough, but you lose ground when explaining it. Summarizing what you did as numbers and outcomes changes how you are evaluated.",
+     "low": "You produce results in your own method rather than in a given frame. Just add a step where you share it once before deciding alone."
     },
     "act": {
-     "high": "다음 평가나 제안 앞에서 내 성과를 한 장으로 정리해 두세요.",
-     "low": "하고 있는 일 중 하나를 골라 결과물 형태로 남겨 보세요."
+     "high": "Before the next review or proposal, put your results on one page.",
+     "low": "Pick one thing you are doing and leave it as a finished piece of work."
     }
    },
    "love": {
-    "title": "연애·대인운",
+    "title": "Love & people",
     "head": {
-     "high": "인연이 들어오는 통로가 넓은 사주",
-     "mid": "표현을 조금만 더하면 관계가 깊어지는 사주",
-     "low": "관계의 거리 조절이 중요한 사주"
+     "high": "A wide channel for connections",
+     "mid": "A little more expression deepens the bond",
+     "low": "Managing distance matters"
     },
-    "p1": "배우자성(남자는 재성, 여자는 관성)은 이 사주에서 {spouse}, {el} 기운이고 사주 안 비중은 {pct}%예요. {level}",
+    "p1": "The spouse element (wealth for men, career for women) is {spouse} here, the {el} element, {pct}% of the chart. {level}",
     "level": {
-     "high": "인연의 기운이 넉넉하게 있어서 사람을 통해 배우고 채워지는 일이 많아요.",
-     "mid": "인연의 기운이 적당히 있어, 스스로 다가가면 관계가 열리고, 그 안에서 배우는 게 많은 구조예요.",
-     "low": "인연의 기운이 적은 편이라 먼저 다가가는 쪽이 아니면 관계가 시작되기 어려운 구조예요."
+     "high": "The bond element is generous, so you learn and are filled through people.",
+     "mid": "The bond element is moderate, so when you reach out first the relationship opens and you learn a lot inside it.",
+     "low": "The bond element is thin, so unless you move first a relationship struggles to begin."
     },
     "p2": "{chong}{hap}{outcome}",
-    "chong": "원국에 {list}이 있어 관계에서 부딪히는 지점이 분명해요. 갈등이 생기면 상대를 바꾸려 하기보다 내가 반복하는 말버릇을 먼저 살펴보세요. ",
-    "hap": "{list}의 합이 있어 사람을 통해 인연이 이어지는 힘이 있어요. 소개와 모임을 피하지 않는 게 좋아요. ",
-    "hapNone": "합이 많지 않아 스스로 관계를 만들어가는 편이에요. ",
+    "chong": "Your chart has {list}, so the point of friction in relationships is clear. When conflict comes, look first at the phrase you keep repeating rather than trying to change the other person. ",
+    "hap": "{list} form a harmony, so connections continue through people. Don't avoid introductions and gatherings. ",
+    "hapNone": "There aren't many harmonies, so you build relationships yourself. ",
     "outcome": {
-     "high": "지금은 표현을 아끼지 않을수록 좋은 때예요. 마음이 있다면 말과 행동으로 한 번 더 보여주세요.",
-     "mid": "상대는 이미 신호를 보내고 있을 수 있어요. 확인하지 않고 혼자 해석하지 마세요.",
-     "low": "관계의 속도를 낮추고, 상대가 원하는 거리를 한 번 물어보세요. 그 한 마디가 오해를 줄여요."
+     "high": "This is a time to hold nothing back. If you feel something, show it once more in words and action.",
+     "mid": "They may already be sending a signal. Don't interpret it alone without checking.",
+     "low": "Slow the pace and ask once what distance they want. That one question reduces misunderstanding."
     },
     "act": {
-     "high": "이번 주에 보고 싶었던 사람에게 먼저 연락해 보세요.",
-     "low": "내 마음을 한 문장으로 정리해 전달하는 연습을 해보세요."
+     "high": "This week, contact the person you have been wanting to see.",
+     "low": "Practice putting your feeling into one sentence and delivering it."
     }
    },
    "health": {
-    "title": "건강운",
+    "title": "Health",
     "head": {
-     "high": "기운의 균형이 비교적 잘 잡힌 사주",
-     "mid": "한 곳이 과하면 다른 곳이 비는 사주",
-     "low": "생활 리듬으로 기운을 채워야 하는 사주"
+     "high": "A chart with a fairly good balance of energy",
+     "mid": "Where one side is excessive another is empty",
+     "low": "Energy has to be filled through daily rhythm"
     },
-    "p1": "가장 강한 기운은 {strong}({sp}%), 가장 약한 기운은 {weak}({wp}%)예요. 강한 쪽은 {strongOrgan}에 부담이 쌓이고, 약한 쪽은 {weakOrgan}이 먼저 신호를 보내기 쉬워요.",
-    "p2": "{minZero}{maxOver}건강운은 타고난 것보다 리듬에서 갈려요. {remedy} 특히 {strongOrgan} 쪽 피로 신호를 놓치지 마세요.",
-    "minZero": "{weakFull} 기운이 거의 없어 그 자리의 기능이 쉽게 지칩니다. ",
-    "maxOver": "{strongFull} 기운이 과해 {excess} 쪽 신호가 먼저 나타나기 쉬워요. ",
+    "p1": "The strongest element is {strong} ({sp}%), the weakest is {weak} ({wp}%). The strong side puts load on {strongOrgan}, and the weak side signals first through {weakOrgan}.",
+    "p2": "{minZero}{maxOver}Health depends more on rhythm than on what you were born with. {remedy} In particular, don't miss the fatigue signals from {strongOrgan}.",
+    "minZero": "With almost no {weakFull}, the function it governs tires easily. ",
+    "maxOver": "With {strongFull} in excess, signals tend to appear first as {excess}. ",
     "act": {
-     "low": "‘{habit}’ — 이 습관 하나를 2주만 반복해 보세요.",
-     "high": "수면 시간을 일정하게 유지하는 것만으로도 기운이 안정됩니다."
+     "low": "‘{habit}’ — repeat this one habit for two weeks.",
+     "high": "Keeping your sleep time regular is enough to steady your energy."
     }
    }
   },
   "organ": {
-   "wood": "간·담낭, 눈과 근육",
-   "fire": "심장·혈관, 시력과 수면",
-   "earth": "위·비장, 소화와 피부 장벽",
-   "metal": "폐·대장, 피부와 호흡기",
-   "water": "신장·방광, 허리와 관절"
+   "wood": "liver and gallbladder, eyes and muscles",
+   "fire": "heart and blood vessels, eyesight and sleep",
+   "earth": "stomach and spleen, digestion and skin barrier",
+   "metal": "lungs and large intestine, skin and breathing",
+   "water": "kidneys and bladder, lower back and joints"
   },
   "excess": {
-   "wood": "눈과 근육의 긴장, 짜증과 조급함",
-   "fire": "얼굴 열감과 불면, 두근거림",
-   "earth": "더부룩한 소화와 체중 증가, 무거운 몸",
-   "metal": "건조함과 피부 트러블, 마른기침",
-   "water": "냉증과 부종, 잦은 소변과 허리 시림"
+   "wood": "tight eyes and muscles, irritability and impatience",
+   "fire": "heat in the face, insomnia, palpitations",
+   "earth": "heavy digestion and weight gain, a heavy body",
+   "metal": "dryness, skin trouble, a dry cough",
+   "water": "cold hands and swelling, frequent urination, a cold lower back"
   },
   "remedy": {
    "wood": {
-    "color": "포레스트 그린",
+    "color": "Forest green",
     "hex": "#2f5d4a",
-    "dir": "동쪽",
+    "dir": "East",
     "nums": "3 · 8",
-    "time": "아침 5~9시",
-    "season": "봄",
-    "food": "새싹채소 · 녹차 · 신맛",
-    "place": "공원 · 숲 · 서점 · 도서관",
-    "item": "화분 · 나무 소품 · 초록 계열 옷",
+    "time": "5–9 am",
+    "season": "Spring",
+    "food": "sprouts · green tea · sour",
+    "place": "park · forest · bookstore · library",
+    "item": "plants · wooden objects · green clothes",
     "act": [
-     "기상 직후 15분 걷기로 하루를 열기 (목 기운은 아침에 자라요)",
-     "새로 배우는 것 하나를 3개월짜리로 정해 꾸준히 이어가기",
-     "책상 왼쪽에 화분이나 나뭇가지 소품 두기"
+     "Open the day with a 15-minute walk after waking (wood grows in the morning)",
+     "Choose one new thing to learn and keep it up for three months",
+     "Put a plant or a branch on the left side of your desk"
     ],
-    "avoid": "밤늦게 예리한 것을 다루거나 결정을 서두르는 일",
-    "money": "나무를 키우듯 돈을 키우는 방식이 맞아요. 매달 같은 날 자동이체로 적립하고, 오래 키울 자산에 먼저 넣으세요.",
-    "work": "직무를 넓히고 새로 배우는 쪽으로 움직이면 기회가 열려요. 기획·교육·콘텐츠처럼 키우는 일이 잘 맞아요.",
-    "love": "관계도 천천히 자라는 쪽이 편해요. 급하게 마음을 확인받으려 하기보다 함께하는 시간을 늘리는 게 효과적이에요.",
-    "health": "간과 근육이 피로를 먼저 알려요. 스트레칭과 눈 휴식, 음주 간격을 챙기세요."
+    "avoid": "handling sharp things late at night or rushing decisions",
+    "money": "Growing money like a tree suits you. Set a standing transfer on the same day each month and put it first into assets you will hold for years.",
+    "work": "Widen your role and move toward learning something new — opportunities open. Planning, teaching and content suit you.",
+    "love": "Relationships that grow slowly feel easier. Rather than demanding reassurance, spend more time together.",
+    "health": "The liver and muscles report fatigue first. Stretch, rest your eyes, and space out drinks."
    },
    "fire": {
-    "color": "코랄 레드",
+    "color": "Coral red",
     "hex": "#e8765f",
-    "dir": "남쪽",
+    "dir": "South",
     "nums": "2 · 7",
-    "time": "낮 11~13시",
-    "season": "여름",
-    "food": "따뜻한 차 · 붉은 과일 · 쓴맛",
-    "place": "햇빛 드는 창가 · 카페 · 운동장",
-    "item": "붉은 계열 소품 · 조명 · 향초",
+    "time": "11 am–1 pm",
+    "season": "Summer",
+    "food": "warm tea · red fruit · bitter",
+    "place": "a sunny window · cafe · sports field",
+    "item": "red objects · lighting · scented candles",
     "act": [
-     "오전에 햇빛 10분 쬐기 (화 기운은 빛을 받아야 살아나요)",
-     "좋아하는 사람과 짧게라도 얼굴 보고 이야기하기",
-     "집 안 어두운 곳에 조명 하나 더 밝히기"
+     "Get ten minutes of sunlight in the morning (fire needs light to live)",
+     "See and talk to someone you like, even briefly",
+     "Brighten one more lamp in a dark corner"
     ],
-    "avoid": "밤새 화면을 보거나 흥분 상태로 말을 쏟아내는 일",
-    "money": "들어오면 바로 쓰는 습관이 있어요. 통장을 둘로 나눠 쓸 돈과 남길 돈을 물리적으로 분리하세요.",
-    "work": "사람 앞에 서는 일, 발표와 영업에서 힘이 나요. 다만 감정이 앞선 말은 하루 묵혔다 보내세요.",
-    "love": "표현이 빠르고 뜨거운 대신 식는 것도 빨라요. 관계의 온도를 매일 조금씩 유지하는 쪽이 오래가요.",
-    "health": "심장과 수면이 먼저 지쳐요. 늦은 카페인과 야식을 줄이고 잠자는 시간을 고정하세요."
+    "avoid": "staying on screens all night or pouring out words while worked up",
+    "money": "You spend as soon as money comes in. Split your account so spending money and money to keep are physically separate.",
+    "work": "You have strength in front of people, in presenting and selling. Let emotional words sit a day before sending.",
+    "love": "You express fast and hot, and cool fast too. Keeping the temperature up a little each day lasts longer.",
+    "health": "Heart and sleep tire first. Cut late caffeine and late meals, and fix your bedtime."
    },
    "earth": {
-    "color": "황토 베이지",
+    "color": "Ochre beige",
     "hex": "#c9a25e",
-    "dir": "중앙(집·사무실의 중심)",
+    "dir": "Center (of the home or office)",
     "nums": "5 · 10",
-    "time": "오후 1~3시",
-    "season": "환절기",
-    "food": "단호박 · 곡물 · 뿌리채소 · 단맛",
-    "place": "흙과 돌이 있는 곳 · 오래된 동네 · 시장",
-    "item": "도자기 · 황토색 소품 · 두꺼운 매트",
+    "time": "1–3 pm",
+    "season": "Change of seasons",
+    "food": "pumpkin · grains · root vegetables · sweet",
+    "place": "places with earth and stone · old neighborhoods · markets",
+    "item": "ceramics · earth-toned objects · a thick mat",
     "act": [
-     "하루 한 끼는 천천히 앉아서 먹기 (토 기운은 소화에서 시작해요)",
-     "정리되지 않은 서랍 하나를 비우기",
-     "발바닥이 느껴지는 신발을 신고 20분 걷기"
+     "Eat one meal a day sitting down slowly (earth begins with digestion)",
+     "Empty one unorganized drawer",
+     "Walk 20 minutes in shoes you can feel the ground through"
     ],
-    "avoid": "끼니를 거르거나 걱정을 혼자 오래 곱씹는 일",
-    "money": "부동산·예적금처럼 묵히는 쪽이 잘 맞아요. 다만 기회 앞에서 결단이 늦어지니 매수·매도 기준을 미리 숫자로 정해두세요.",
-    "work": "맡은 일을 끝까지 해내는 힘이 강점이에요. 새 일을 벌이기보다 이미 하고 있는 일의 완성도를 올릴 때 성과가 커져요.",
-    "love": "챙기고 돌보는 방식으로 마음을 표현해요. 상대가 원하는 게 돌봄인지 함께 있는 시간인지 한 번 물어보세요.",
-    "health": "위와 소화가 먼저 신호를 보내요. 식사 시간을 일정하게 하고 늦은 야식을 끊는 것만으로도 달라져요."
+    "avoid": "skipping meals or chewing on a worry alone for long",
+    "money": "Holding assets such as property or savings suits you. But you decide late when a chance comes, so set your buy and sell rules in numbers in advance.",
+    "work": "Your strength is finishing what you take on. Improve what you already do rather than starting new things, and results grow.",
+    "love": "You express love by caring. Ask once whether they want care or time together.",
+    "health": "Stomach and digestion signal first. Keeping meal times regular and stopping late eating changes a lot."
    },
    "metal": {
-    "color": "실버 화이트",
+    "color": "Silver white",
     "hex": "#dfe3ee",
-    "dir": "서쪽",
+    "dir": "West",
     "nums": "4 · 9",
-    "time": "저녁 5~7시",
-    "season": "가을",
-    "food": "배 · 무 · 도라지 · 매운맛(적당히)",
-    "place": "정돈된 사무실 · 전시장 · 백화점",
-    "item": "금속 소품 · 시계 · 흰 셔츠",
+    "time": "5–7 pm",
+    "season": "Autumn",
+    "food": "pear · radish · bellflower root · mild spice",
+    "place": "a tidy office · gallery · department store",
+    "item": "metal objects · a watch · a white shirt",
     "act": [
-     "하루 끝에 10분 정리 루틴 만들기 (금 기운은 비울 때 맑아져요)",
-     "안 쓰는 물건 세 가지를 오늘 처분하기",
-     "숨을 길게 내쉬는 호흡 5분"
+     "Make a 10-minute clear-up routine at the end of the day (metal clears when emptied)",
+     "Get rid of three unused things today",
+     "Breathe out long for five minutes"
     ],
-    "avoid": "말로 사람을 베는 일, 밤늦게 결론을 내리는 습관",
-    "money": "결단이 빠른 대신 손실도 빨리 확정해요. 손절과 익절 기준을 숫자로 정해두면 수익이 남습니다.",
-    "work": "기준을 세우고 정리하는 일에서 빛나요. 사람을 다루는 일은 표현을 한 겹 부드럽게 하면 결과가 달라져요.",
-    "love": "표현이 간결해서 오해를 사기 쉬워요. 짧아도 자주, 다정하게 말하는 연습이 관계를 지켜줘요.",
-    "health": "폐와 피부가 약해지기 쉬워요. 실내 습도와 환기, 충분한 수면을 우선하세요."
+    "avoid": "cutting people with words, concluding things late at night",
+    "money": "You decide fast, and you also lock in losses fast. Setting stop-loss and take-profit levels in numbers leaves you profit.",
+    "work": "You shine at setting standards and sorting things out. With people, soften the delivery by one layer and results change.",
+    "love": "You are brief, which is easily misread. Speaking often and warmly, even briefly, protects the relationship.",
+    "health": "Lungs and skin weaken easily. Prioritize indoor humidity, ventilation and enough sleep."
    },
    "water": {
-    "color": "딥 네이비",
+    "color": "Deep navy",
     "hex": "#26314f",
-    "dir": "북쪽",
+    "dir": "North",
     "nums": "1 · 6",
-    "time": "밤 9~11시",
-    "season": "겨울",
-    "food": "해조류 · 검은콩 · 조개 · 짠맛(적게)",
-    "place": "물가 · 도서관 열람실 · 조용한 방",
-    "item": "유리 · 거울 · 검정 계열 소품",
+    "time": "9–11 pm",
+    "season": "Winter",
+    "food": "seaweed · black beans · shellfish · light salt",
+    "place": "waterside · library reading room · a quiet room",
+    "item": "glass · mirrors · black objects",
     "act": [
-     "잠들기 전 10분, 오늘 있었던 일을 글로 흘려보내기",
-     "물을 자주 마시고 하루 한 번은 물소리 있는 곳에 가보기",
-     "결정 전에 하루 묵히는 규칙 만들기"
+     "Ten minutes before sleep, write out the day and let it go",
+     "Drink water often and visit somewhere with water sounds once a day",
+     "Make a rule to sleep on decisions for a day"
     ],
-    "avoid": "생각만 오래 쌓아두기, 늦은 밤의 즉흥 결정",
-    "money": "여러 곳에서 흘러 들어오는 구조가 잘 맞아요. 다만 새는 곳을 막지 않으면 총량이 줄어요. 구독과 소액 결제부터 점검하세요.",
-    "work": "정보를 모으고 흐름을 읽는 일에 강해요. 다만 시작이 늦어지니 기한을 먼저 캘린더에 박아두세요.",
-    "love": "마음이 깊은 대신 표현이 늦어요. 느낌을 말로 옮기는 연습이 관계의 오해를 줄여요.",
-    "health": "신장과 허리가 먼저 지쳐요. 수분과 허리 스트레칭, 밤 시간대의 과로를 조심하세요."
+    "avoid": "hoarding thoughts and making impulsive decisions late at night",
+    "money": "Money flowing in from several places suits you. But if you don't block the leaks the total shrinks. Check subscriptions and small payments first.",
+    "work": "You are strong at gathering information and reading the flow. You start late, so put the deadline in the calendar first.",
+    "love": "Your feeling is deep but your expression is late. Practicing putting it into words reduces misunderstanding.",
+    "health": "Kidneys and lower back tire first. Watch water intake, back stretching and overwork at night."
    }
   },
   "chart": {
-   "titleName": "{name} 님의 사주 원국과 용신",
-   "titlePlain": "사주 원국과 용신",
-   "lead": "일간은 {gan}({el}), 이 사주의 중심이에요. 나를 도와주는 기운이 {support}%로 {phrase}이라, {body} 그래서 이 사주의 열쇠인 용신은 {yong}, 힘을 보태는 희신은 {hui}이에요.",
+   "titleName": "{name}'s chart and key element",
+   "titlePlain": "Your chart and key element",
+   "lead": "The day master is {gan} ({el}), the center of this chart. The energy that supports you is {support}%, {phrase}, so {body} That makes the key element {yong} and the supporting element {hui}.",
    "phrase": {
-    "strong": "넉넉한 편(신강)",
-    "weak": "부족한 편(신약)",
-    "balanced": "균형에 가까운 편(중화)"
+    "strong": "generous (a strong chart)",
+    "weak": "thin (a weak chart)",
+    "balanced": "close to balanced"
    },
    "body": {
-    "strong": "가진 힘을 밖으로 쓰는 쪽(일·재물·표현)에서 성과가 나고, 힘을 더 보태는 것보다 덜어내는 선택이 유리해요.",
-    "weak": "내 힘을 채워주는 쪽(배움·사람·휴식)을 먼저 챙겨야 일과 관계가 안정돼요.",
-    "balanced": "상황에 따라 쓰는 방향을 바꾸면 균형이 유지돼요."
+    "strong": "you produce results by spending strength outward — work, money, expression — and letting go serves you better than adding more.",
+    "weak": "you need to fill your own strength first — learning, people, rest — and then work and relationships steady.",
+    "balanced": "shifting where you spend it as the situation changes keeps the balance."
    },
-   "unknown": "시간 모름",
-   "noHour": "시주 제외"
+   "unknown": "time unknown",
+   "noHour": "hour left out"
   },
   "balance": {
-   "title": "오행 균형",
-   "p": "가장 강한 기운은 {strong}({sp}%), 가장 약한 기운은 {weak}({wp}%)예요. {gi} 부족한 {weakFull} 기운은 희신과 함께 보태면 좋고, 아래 개운법은 용신 {yongFull} 기준으로 골랐어요.",
-   "giDayGan": "일간과 같은 {gi} 기운이 과하게 몰려 있어 에너지가 안으로만 도는 구조예요. 나를 챙기느라 정작 필요한 곳에 손을 못 대는 패턴을 조심하세요.",
-   "giStrong": "기신인 {gi} 기운이 세게 자리 잡고 있어, 이 기운이 들어오는 해에는 같은 실수가 반복되기 쉬워요.",
-   "giOk": "강한 기운이 과하지는 않아, 생활 습관으로 충분히 균형을 잡을 수 있어요."
+   "title": "Element balance",
+   "p": "The strongest element is {strong} ({sp}%), the weakest is {weak} ({wp}%). {gi} Filling the missing {weakFull} together with the supporting element helps, and the remedies below are chosen around the key element {yongFull}.",
+   "giDayGan": "The same {gi} as the day master is packed in excess, so energy only circulates inward. Watch the pattern of looking after yourself while the real need goes untouched.",
+   "giStrong": "The unfavorable {gi} sits strongly here, so in years when it enters, the same mistakes tend to repeat.",
+   "giOk": "The strong element is not excessive, so daily habits can restore balance well."
   },
   "dayunSec": {
-   "title": "10년 대운",
-   "head": "대운의 큰 흐름"
+   "title": "10-year cycles",
+   "head": "The larger arc"
   },
   "yearSec": {
-   "title": "세운 · {y1} / {y2}"
+   "title": "Annual luck · {y1} / {y2}"
   },
   "fieldSec": {
-   "title": "분야별 상세 리포트",
-   "meter": "기운 지수",
-   "point": "기운"
+   "title": "Detail by area",
+   "meter": "Energy index",
+   "point": "energy"
   },
   "remedySec": {
-   "title": "맞춤 개운법 · {el} 보충",
-   "head": "용신 {el} 보충법",
-   "intro": "이 사주는 {el} 기운이 들어올 때 가장 편안해져요. 아래 항목은 오늘부터 바로 할 수 있는 것들로만 골랐어요.",
-   "avoidTip": "🚫 {avoid:eun} 기운을 더 흩트려요. 특히 {gi} 기운이 강한 날(세운 참고)에는 한 번 더 미루세요.",
+   "title": "Remedies · strengthening {el}",
+   "head": "How to strengthen {el}",
+   "intro": "This chart is most comfortable when {el} energy comes in. The items below are only things you can start today.",
+   "avoidTip": "{avoid} scatters your energy further. Especially on days when {gi} is strong (see annual luck), postpone it once more.",
    "labels": {
-    "color": "행운의 색",
-    "dir": "행운의 방위",
-    "nums": "행운의 숫자",
-    "time": "좋은 시간",
-    "season": "기운의 계절",
-    "food": "음식",
-    "place": "공간 · 소품"
+    "color": "Lucky color",
+    "dir": "Lucky direction",
+    "nums": "Lucky numbers",
+    "time": "Good hours",
+    "season": "Season of this energy",
+    "food": "Food",
+    "place": "Space · objects"
    }
   },
-  "fineprintSaju": "사주 심화 리포트는 만세력(lunar-javascript)으로 계산한 원국과 억부(抑扶) 방식의 용신 요약을 바탕으로 만들어집니다. 같은 생년월일이라도 태어난 시간과 성별에 따라 대운의 방향과 출발점이 달라질 수 있어요. 결과는 재미와 성찰을 위한 것이며, 의료·투자·법률 판단의 근거는 아닙니다.",
+  "fineprintSaju": "The deep report is built on the chart calculated with lunar-javascript and a key-element summary from the eokbu (support-and-suppress) method. The same birth date can give a different cycle direction and starting point depending on birth time and gender. Results are for fun and reflection, not a basis for medical, investment or legal decisions.",
   "tarotDeep": {
-   "sub": "3장이 오늘의 흐름을 말했다면, 두 장이 더해져 <b>무엇이 막고 있는지</b>와 <b>어디로 움직이면 되는지</b>가 드러났어요. 추가된 두 장은 기존 카드와 겹치지 않게 새로 뽑았습니다.",
-   "summaryHead": "종합 해석",
-   "obstTag": "핵심 장애물",
-   "adviceTag": "숨은 조언",
-   "obstMain": "<b>{name}{rev} — 핵심 장애물.</b> {text} 이 카드가 {posD}로 나온 건, 지금의 막힘이 바깥 상황이 아니라 {root}에서 온다는 뜻이에요.",
-   "rootRev": "아직 정리되지 않은 마음",
-   "rootUp": "내가 붙잡고 있는 방식",
-   "advMain": "<b>{name}{rev} — 숨은 조언.</b> {text} 세 장이 말한 결론({last})에 이 카드를 겹쳐 보면, {advice}",
-   "advRev": "지금은 밀어붙이기보다 한 발 물러서는 쪽이 답이에요.",
-   "advUp": "작게라도 먼저 움직이는 쪽이 답이에요.",
+   "sub": "Three cards spoke of today's flow; two more reveal <b>what is blocking it</b> and <b>where to move</b>. The extra two were drawn fresh so they don't repeat the first three.",
+   "summaryHead": "Overall reading",
+   "obstTag": "core obstacle",
+   "adviceTag": "hidden advice",
+   "obstMain": "<b>{name}{rev} — the core obstacle.</b> {text} This card appearing as {posD} means the block is not outside but {root}.",
+   "rootRev": "a feeling not yet sorted",
+   "rootUp": "the way you are holding on",
+   "advMain": "<b>{name}{rev} — hidden advice.</b> {text} Overlay this card on the conclusion the three cards gave ({last}) and {advice}",
+   "advRev": "stepping back now is the answer rather than pushing.",
+   "advUp": "moving first, even a little, is the answer.",
    "overall": {
-    "high": "전체 기운이 좋은 편이에요. 다만 좋은 흐름일수록 확인을 건너뛰기 쉬우니, 결정 전에 한 번만 되짚으세요.",
-    "mid": "무난하게 흐르는 날이에요. 큰 변화를 만들기보다 지금 하는 일을 안정시키는 데 쓰면 좋아요.",
-    "low": "오늘은 속도를 줄이는 게 이득이에요. 중요한 결정은 미루고, 정리와 점검에 시간을 쓰세요."
+    "high": "The overall energy is good. Good flows make it easy to skip a check, so look once before deciding.",
+    "mid": "A fairly even day. Spend it steadying what you are doing rather than making big changes.",
+    "low": "Slowing down pays today. Postpone important decisions and spend the time sorting and checking."
    },
-   "ratioTitle": "정·역방향 비율과 키워드",
-   "ratioPos": "정방향 {n}장",
-   "ratioRev": "역방향 {n}장",
-   "ratioTotal": "종합 {n}점",
+   "ratioTitle": "Upright and reversed, and the keywords",
+   "ratioPos": "{n} upright",
+   "ratioRev": "{n} reversed",
+   "ratioTotal": "overall {n}",
    "ratioText": [
-    "역방향이 {n}장뿐이에요. 카드가 대체로 앞을 향하고 있어서 지금 가는 방향을 크게 바꾸지 않아도 된다는 신호예요. 다만 완전히 편하지도 않으니, 한 번 더 확인할 것만 확인하고 움직이세요.",
-    "정 3 · 역 2, 반은 순조롭고 반은 걸리는 상태예요. 잘 풀리는 쪽에 힘을 싣고, 걸리는 쪽은 오늘 결정하지 않는 게 좋아요. 특히 역방향 카드가 가리키는 영역은 한 박자 늦추세요.",
-    "역이 3장이에요. 지금은 밀어붙이는 힘보다 멈춰서 확인할 것이 더 많은 때예요. 오늘의 목표를 줄이고, 이미 벌인 일을 마무리하는 쪽에 시간을 쓰세요.",
-    "역방향이 {n}장으로 대부분 뒤집혀 있어요. 카드들이 오늘은 새로 시작하는 것보다 정리하고 내려놓는 쪽을 가리키고 있어요. 결정은 내일로 미뤄도 충분합니다."
+    "Only {n} reversed. The cards mostly face forward, which says you don't need to change direction much. It isn't fully comfortable either, so check the one thing that needs checking and move.",
+    "Three upright, two reversed — half flowing, half catching. Put your weight on the side that flows, and don't decide today on the side that catches. Especially, hold back one beat in the area the reversed cards point at.",
+    "Three are reversed. There is more to stop and check now than to push. Cut today's goals down and spend the time finishing what is already open.",
+    "With {n} reversed, most are turned over. The cards point to clearing and letting go rather than starting something new. Postponing decisions to tomorrow is enough."
    ],
-   "kwRepeat": "이번 리딩의 키워드는 <b>{top}</b>예요. 특히 <b>{rep}</b>이 두 장 이상에서 겹쳤어요. 같은 단어가 반복될수록 그 주제가 지금 내 상황의 중심이라는 뜻이에요.",
-   "kwScatter": "이번 리딩의 키워드는 <b>{top}</b>예요. 키워드가 겹치지 않고 흩어져 있어요. 한 가지에 집중하기보다 여러 일을 병행하는 날이에요.",
-   "balanceTitle": "5장 반영 운세 밸런스",
-   "balanceNote": "추가된 두 장까지 반영해 다시 계산했어요. 3장만 봤을 때보다 지금 막고 있는 것까지 반영된 숫자예요.",
-   "combiTitle": "카드 조합 리딩",
-   "combiHead": "{roleA:eun} {a}, {roleB:eun} {b} — {orient}",
-   "combiOrientBoth": "둘 다 정방향이에요.",
-   "combiOrientBothRev": "둘 다 역방향이에요.",
-   "combiOrientMixed": "하나는 정방향, 하나는 역방향이에요.",
-   "combiAdviceBoth": "결론과 조언이 같은 방향을 가리켜요. 지금 가는 길이 맞다는 신호이니 크게 틀지 말고, 작은 실행 하나만 더하세요.",
-   "combiAdviceBothRev": "결론도 조언도 뒤집혀 있어요. 결과를 억지로 만들기보다 판을 한 번 정리하고 다시 잡는 쪽이 빠릅니다.",
-   "combiAdviceARev": "결론이 막혀 있는데 조언 카드는 문이 열려 있어요. 결과를 붙잡으려 하지 말고 조언이 가리키는 작은 행동을 먼저 해보세요.",
-   "combiAdviceAUp": "결론은 열려 있는데 조언 쪽에 힘이 실리지 않았어요. 좋은 흐름을 그냥 두지 말고 구체적인 한 걸음으로 옮겨야 결과가 남습니다.",
-   "combiObstBoth": "마음과 걸림돌이 같은 방향을 보고 있어요. 그래서 멈추지 않고 밀고 나가기 쉬운데, 그만큼 걸림돌을 못 보고 지나칠 수 있어요. 오늘은 확인할 것 하나만 정해두세요.",
-   "combiObstBothRev": "마음속 망설임과 실제 장애물이 같은 뿌리에서 나오고 있어요. 밖에서 원인을 찾기보다 내가 미루고 있는 한 가지를 먼저 처리하면 두 카드가 함께 풀려요.",
-   "combiObstARev": "마음은 먼저 지쳐 있는데 걸림돌 쪽은 아직 움직일 여지가 있어요. 에너지를 회복한 뒤에 손을 대면 결과가 달라져요.",
-   "combiObstAUp": "마음은 가득한데 걸림돌이 발목을 잡고 있어요. 의욕만으로 밀어붙이지 말고, 막는 것을 하나 없애는 데 먼저 시간을 쓰세요.",
-   "combiBridge": "가운데 흐름의 카드({name})가 두 조합을 잇는 다리예요. {text}",
-   "roleMind": "마음의 카드",
-   "roleObst": "장애물 카드",
-   "roleResult": "결과 카드",
-   "roleAdvice": "조언 카드",
-   "stepsTitle": "종합 행동 조언",
-   "step1Title": "지금 바로 — {name:iga} 주는 한 걸음",
-   "step1Body": "{text} 오늘 안에 이 하나만: ‘{kw}’에 해당하는 일을 골라 10분 타이머로 시작해 보세요.",
-   "step2Title": "이번 주 — 걸림돌 치우기",
-   "step2Body": "{text} 장애물 카드가 {name}이니, 이 카드가 가리키는 것을 없애는 데 이번 주 시간을 먼저 배정하세요. 해결이 아니라 축소만 해도 충분해요.",
-   "step3Title": "관계 — {name}에서 시작",
-   "step3Body": "{text} 확인하지 않고 넘겨짚는 대화를 오늘 하나 줄이는 것만으로도 달라져요.",
-   "step4Title": "돈·일 — {name}의 결과",
-   "step4Body": "{money} {work} 큰 지출과 큰 제안은 {when}에 다시 보세요.",
-   "step5Title": "피할 것 — {field}에서 서두르기",
-   "step5Body": "{field} 지수가 {score}점이에요. 이 영역은 오늘 새로 시작하지 말고, 이미 하고 있는 것만 이어가세요.",
-   "timingTip": "오늘의 실행 타이밍은 <b>{when}</b>, 자리는 <b>{where}</b>이 좋아요. 미뤄둔 연락과 정산을 이 시간대에 처리해 보세요.",
-   "onelineTitle": "오늘의 한 줄",
-   "onelineTpl": "{name:iga} 건네는 말 — “{text}”",
-   "gLove": "💗 연애",
-   "gMoney": "🪙 금전",
-   "gWork": "📚 일·학업",
-   "gGeneral": "✨ 종합",
-   "fieldLove": "연애·관계",
-   "fieldMoney": "금전",
-   "fieldWork": "일·학업",
-   "fineprint": "심화 리딩은 뽑힌 5장의 키워드·방향·영역 점수를 조합해 계산합니다. 같은 카드라도 함께 나온 카드에 따라 해석이 달라지며, 결과는 재미와 성찰을 위한 것입니다."
+   "kwRepeat": "The keywords of this reading are <b>{top}</b>. In particular <b>{rep}</b> appears in more than one card. The more a word repeats, the more it is the center of your situation now.",
+   "kwScatter": "The keywords of this reading are <b>{top}</b>. They are scattered rather than overlapping. It's a day for running several things in parallel rather than focusing on one.",
+   "balanceTitle": "Balance with all five cards",
+   "balanceNote": "Recalculated with the two extra cards included — the numbers now reflect what is blocking you, not just the first three.",
+   "combiTitle": "Card combinations",
+   "combiHead": "The {roleA} {a}, the {roleB} {b} — {orient}",
+   "combiOrientBoth": "both upright.",
+   "combiOrientBothRev": "both reversed.",
+   "combiOrientMixed": "one upright, one reversed.",
+   "combiAdviceBoth": "Conclusion and advice point the same way. That says the path is right, so don't overcorrect; add one small action.",
+   "combiAdviceBothRev": "Both conclusion and advice are turned over. Rather than forcing the outcome, clearing the board once and resetting is faster.",
+   "combiAdviceARev": "The conclusion is blocked while the advice card has the door open. Don't grab at the outcome; do the small action the advice points to first.",
+   "combiAdviceAUp": "The conclusion is open but the advice has no weight behind it. Don't leave a good flow there; turn it into one concrete step so the result stays.",
+   "combiObstBoth": "Mind and obstacle face the same way. So it's easy to push on without stopping — and easy to walk past the obstacle. Set one thing to check today.",
+   "combiObstBothRev": "The hesitation inside and the actual obstacle come from the same root. Instead of looking outside for the cause, handle the one thing you are postponing and both cards release.",
+   "combiObstARev": "The mind is tired already while the obstacle still has room to move. Recover your energy first, then touch it and the result changes.",
+   "combiObstAUp": "The mind is full while the obstacle catches your ankle. Don't push on willpower alone; spend time first removing one blocker.",
+   "combiBridge": "The middle card, {name}, is the bridge between the two pairs. {text}",
+   "roleMind": "mind card",
+   "roleObst": "obstacle card",
+   "roleResult": "outcome card",
+   "roleAdvice": "advice card",
+   "stepsTitle": "What to do",
+   "step1Title": "Right now — one step from {name}",
+   "step1Body": "{text} One thing today: pick a task that matches ‘{kw}’ and start a ten-minute timer.",
+   "step2Title": "This week — clear the blocker",
+   "step2Body": "{text} The obstacle card is {name}, so give this week's time first to removing what it points at. Shrinking it is enough; it doesn't have to be solved.",
+   "step3Title": "Relationships — start from {name}",
+   "step3Body": "{text} Cutting one conversation of guessing today already changes things.",
+   "step4Title": "Money and work — the outcome of {name}",
+   "step4Body": "{money} {work} Look again at big spending and big proposals around {when}.",
+   "step5Title": "Avoid — rushing {field}",
+   "step5Body": "{field} is at {score}. Don't start anything new there today; just continue what is already running.",
+   "timingTip": "Today's timing is <b>{when}</b> and the place is <b>{where}</b>. Handle the delayed call and settlement in that window.",
+   "onelineTitle": "One line for today",
+   "onelineTpl": "{name} says — “{text}”",
+   "gLove": "💗 Love",
+   "gMoney": "🪙 Money",
+   "gWork": "📚 Work · study",
+   "gGeneral": "✨ Overall",
+   "fieldLove": "love and relationships",
+   "fieldMoney": "money",
+   "fieldWork": "work and study",
+   "fineprint": "The deep reading combines the keywords, orientation and area scores of the five cards. The same card reads differently with the cards beside it; results are for fun and reflection."
   },
   "lock": {
-   "sajuTitle": "사주 심화 리포트 전체 열기",
-   "tarotTitle": "심층 2카드 추가 리딩 & 종합 행동 조언",
-   "sajuDesc": "지금 본 무료 사주는 여덟 글자와 오늘의 기운까지예요. 심화 리포트에서는 앞으로 80년의 흐름과 분야별 답을 함께 봐요.",
-   "tarotDesc": "지금 뽑은 3장에 두 장을 더해, 지금 막고 있는 것과 숨은 조언까지 읽어요. 카드가 실제로 계산되고, 조언도 뽑힌 카드에서 나옵니다.",
+   "sajuTitle": "Open the full saju report",
+   "tarotTitle": "Two more cards & what to do",
+   "sajuDesc": "The free chart shows your eight characters and today's energy. The deep report looks at the next 80 years and gives answers by area.",
+   "tarotDesc": "Two more cards join the three you drew, to read what is blocking you and the hidden advice. The cards are actually calculated, and the advice comes from the cards drawn.",
    "featSaju": [
-    "<b>10년 대운</b> — 연령대별 간지와 운세 지수, 지금 대운의 해설",
-    "<b>{y1}·{y2} 세운</b> — 올해와 내년에 할 일·피할 일",
-    "<b>분야별 상세</b> — 재물 · 직업·사업 · 연애·대인 · 건강",
-    "<b>맞춤 개운법</b> — 용신 기반 행운 색·방위·숫자·실천 팁"
+    "<b>10-year cycles</b> — the stem and branch of each decade, a flow index, and a reading of the cycle you are in",
+    "<b>Annual luck {y1} · {y2}</b> — what to do and avoid this year and next",
+    "<b>Detail by area</b> — wealth · career and business · love and people · health",
+    "<b>Personal remedies</b> — lucky color, direction, numbers and practical tips from your key element"
    ],
    "featTarot": [
-    "<b>추가 2장</b> — 핵심 장애물 · 숨은 조언 카드",
-    "<b>5장 종합 해석</b> — 카드 사이의 관계까지 이어서 읽기",
-    "<b>정·역방향 비율과 키워드</b> — 이번 리딩의 중심 주제",
-    "<b>종합 행동 조언</b> — 오늘·이번 주에 실제로 할 일"
+    "<b>Two more cards</b> — the core obstacle and the hidden advice",
+    "<b>Five-card reading</b> — how the cards relate to each other",
+    "<b>Upright and reversed, and keywords</b> — the center of this reading",
+    "<b>What to do</b> — real actions for today and this week"
    ],
-   "expired": "이용권 이용 기간({days}일)이 끝나 잠금 상태로 돌아갔어요. 새 이용권 코드를 입력하면 다시 열려요.",
-   "cta": "심화 리포트 전체 열기 · {price}",
-   "keyBtn": "이용권 코드 입력",
-   "keyBtnOnly": "이용권 코드 입력하고 열기",
-   "lockfootSale": "{days}일 이용권이에요. 결제하면 타로 심화와 사주 심화가 함께 열리고, Polar 결제 후 발급되는 이용권 코드(License Key)를 입력하면 이 브라우저에 저장돼 {days}일 동안 유지됩니다.",
-   "lockfootOnly": "이용권 코드(License Key)가 있으면 심화 리포트를 볼 수 있어요. 코드를 입력하면 이 브라우저에 저장돼 {days}일 동안 유지됩니다.",
-   "previewTagSaju": "🔒 심화 리포트 본문은 이용권 코드 확인 후 열려요",
-   "previewTagTarot": "🔒 추가 2장과 행동 조언은 이용권 코드 확인 후 열려요",
-   "kindSaju": "사주 심화 리포트",
-   "kindTarot": "타로 심화 리딩"
+   "expired": "The access period ({days} days) has ended and the report is locked again. Enter a new license key to open it.",
+   "cta": "Open the full report · {price}",
+   "keyBtn": "Enter license key",
+   "keyBtnOnly": "Enter a license key to open",
+   "lockfootSale": "This is a {days}-day pass. One purchase opens both the tarot and saju deep reports; enter the license key issued by Polar and it is saved in this browser for {days} days.",
+   "lockfootOnly": "With a license key you can open the deep reports. Once entered, the key is saved in this browser for {days} days.",
+   "previewTagSaju": "🔒 The deep report opens after a license key is checked",
+   "previewTagTarot": "🔒 The extra two cards and action advice open after a license key is checked",
+   "kindSaju": "saju deep report",
+   "kindTarot": "tarot deep reading"
   },
   "openbar": {
-   "preview": "심화 미리보기 모드예요 — 실제 결제 없이 열린 화면",
-   "off": "끄기",
-   "on": "심화 리포트 열림 · 이용권 코드 {code}{until}",
-   "until": " · {date}까지",
-   "change": "이용권 코드 변경"
+   "preview": "Deep preview mode — opened without a real purchase",
+   "off": "Turn off",
+   "on": "Deep report open · key {code}{until}",
+   "until": " · until {date}",
+   "change": "Change key"
   },
   "sheet": {
-   "titlePay": "심화 리포트 열기",
-   "titleKey": "이용권 코드 입력",
-   "descPay": "{kind:ul} 포함해, 결제 1건으로 타로 심화와 사주 심화가 {days}일 동안 열려요. Polar 결제창에서 결제를 마치면 이용권 코드(License Key)가 메일과 Polar 고객 포털에 발급되고, 그 코드를 아래에 입력하면 이 브라우저에 저장돼 다음에도 열려요.",
-   "descKey": "이용권 코드(License Key)를 받았다면 그대로 붙여넣어 주세요. 확인되면 잠금이 풀리고, 이 브라우저에 저장돼 {days}일 동안 열려 있어요.",
-   "boxNote": "{priceNote}<br>결제는 Polar(Polar Software, Inc.) 보안 결제창에서 이뤄지고, 카드 정보는 이 사이트에 저장되지 않아요.",
-   "payBtn": "Polar 결제창 열기 · {price}",
-   "payNoLink": "Polar 스토어 연동 준비 중",
-   "noLinkNotice": "결제 링크가 아직 연결되지 않았어요. 이용권 코드(License Key)가 있으면 아래에 입력해 주세요.",
-   "label": "이용권 코드 (License Key)",
-   "placeholder": "예: TAROT-1C285B2D-6CE6-4BC7-B8BE-ADB6A7E304DA",
-   "activate": "이용권 코드 확인하고 열기",
-   "activating": "이용권 코드 확인 중…",
-   "portal": "Polar 고객 포털에서 내 이용권 코드 찾기",
-   "fine": "· 코드 확인은 Polar의 고객용 공개 License Key API로 처리하며, 인증 토큰은 페이지에 들어가지 않아요. 확인된 기록은 이 브라우저에만 저장돼요.<br>· 코드가 보이지 않으면 결제 완료 메일에 온 링크나 Polar 고객 포털에서도 같은 코드를 볼 수 있어요.",
-   "closeAria": "닫기",
-   "dialogAria": "심화 리포트 열기"
+   "titlePay": "Open the deep report",
+   "titleKey": "Enter a license key",
+   "descPay": "Including the {kind}, one purchase opens both the tarot and saju deep reports for {days} days. After you pay in the Polar checkout, a license key is issued by email and in the Polar customer portal; enter it below and it is saved in this browser.",
+   "descKey": "If you have a license key, paste it as it is. Once it is verified the report unlocks, and the key is saved in this browser for {days} days.",
+   "boxNote": "{priceNote}<br>Payment is handled in Polar's (Polar Software, Inc.) secure checkout, and card details are not stored on this site.",
+   "payBtn": "Open Polar checkout · {price}",
+   "payNoLink": "Polar store not connected yet",
+   "noLinkNotice": "The payment link isn't connected yet. If you have a license key, enter it below.",
+   "label": "License key",
+   "placeholder": "e.g. TAROT-1C285B2D-6CE6-4BC7-B8BE-ADB6A7E304DA",
+   "activate": "Check the key and open",
+   "activating": "Checking the key…",
+   "portal": "Find my license key in the Polar customer portal",
+   "fine": "· Keys are checked with Polar's public customer License Key API; no auth token is included in the page. The verified record is stored only in this browser.<br>· If you can't see the key, the same key is in the payment email and in the Polar customer portal.",
+   "closeAria": "Close",
+   "dialogAria": "Open deep report"
   },
   "verify": {
-   "empty": "이용권 코드를 입력해 주세요.",
-   "notReady": "Polar 연동 준비 중이에요. Organization ID가 연결되면 이용권 코드를 바로 확인할 수 있어요.",
-   "expired": "이용권 코드의 이용 기간이 끝났거나 사용이 중지됐어요. Polar 고객 포털에서 상태를 확인하거나 새 이용권을 구매해 주세요.",
-   "ok": "이용권 코드가 확인됐어요. 심화 리포트를 열었습니다.",
-   "limit": "이용권 코드의 사용 한도를 넘었어요. Polar 고객 포털에서 남은 사용량을 확인해 주세요.",
-   "orgBad": "Polar 설정(Organization ID)이 올바르지 않아요. 운영자가 assets/pro-config.js의 organizationId를 확인해야 합니다.",
-   "format": "이용권 코드 형식이 맞지 않아요. 결제 메일의 코드를 그대로 복사해 붙여넣어 주세요.",
-   "net": "Polar에 연결하지 못했어요. 네트워크를 확인한 뒤 다시 시도해 주세요.",
-   "server": "Polar가 응답하지 않아요. 잠시 후 다시 시도해 주세요.",
-   "notFound": "이용권 코드를 확인하지 못했어요. 결제 완료 메일이나 Polar 고객 포털에 있는 코드를 그대로 붙여넣어 주세요.",
-   "generic": "이용권 코드를 확인하지 못했어요. 잠시 후 다시 시도해 주세요."
+   "empty": "Please enter your license key.",
+   "notReady": "Polar isn't connected yet. Once the Organization ID is set, license keys can be checked right away.",
+   "expired": "This license key has expired or been disabled. Check its status in the Polar customer portal, or buy a new pass.",
+   "ok": "License key verified. The deep report is open.",
+   "limit": "This key has reached its usage limit. Check the remaining uses in the Polar customer portal.",
+   "orgBad": "The Polar setting (Organization ID) is not valid. The operator needs to check organizationId in assets/pro-config.js.",
+   "format": "The key format doesn't look right. Copy the code from the payment email exactly and paste it again.",
+   "net": "Couldn't reach Polar. Check your connection and try again.",
+   "server": "Polar isn't responding. Please try again in a moment.",
+   "notFound": "Couldn't verify this key. Paste the code exactly as it appears in the payment email or the Polar customer portal.",
+   "generic": "Couldn't verify the key. Please try again in a moment."
   },
   "toast": {
-   "previewOn": "심화 미리보기 모드로 열었어요 · 저장되지 않아요",
-   "noLink": "Polar 스토어 연동 준비 중이에요",
-   "opened": "이용권 코드가 확인됐어요 · 심화 리포트를 열었어요",
-   "checking": "결제 후 받은 이용권 코드를 확인하고 있어요…",
-   "returned": "Polar 결제 후 돌아왔어요. 결제 완료 메일이나 Polar 고객 포털의 이용권 코드(License Key)를 붙여넣으면 심화 리포트가 열려요.",
-   "noLinkSheet": "Polar 스토어 연동 준비 중이에요. Checkout Link가 연결되면 이 버튼에서 바로 Polar 결제창이 열립니다. 지금은 미리보기로 심화 화면을 확인할 수 있어요."
+   "previewOn": "Deep preview mode is on · nothing is saved",
+   "noLink": "The Polar store isn't connected yet",
+   "opened": "Key verified · the deep report is open",
+   "checking": "Checking the license key from your purchase…",
+   "returned": "Back from Polar. Paste the license key from the payment email or the Polar customer portal and the deep report opens.",
+   "noLinkSheet": "The Polar store isn't connected yet. Once the Checkout Link is set, this button opens the Polar checkout. For now you can look at the deep screens in preview."
   },
-  "priceNote": "30일 이용권 · 타로 심화 + 사주 심화 모두 열림",
-  "productName": "타로 & 사주 심화 리포트",
-  "yearCard": "{y}년 {gz}년",
-  "dayunCard": "{y1}~{y2} · {gz} 대운 · {lv} {score}",
-  "yearHead": "{y}년 {gz} · {tg} · {lv} {score}",
+  "priceNote": "30-day pass · tarot + saju deep reports",
+  "productName": "Tarot & Saju Deep Report",
+  "yearCard": "{y} · {gz}",
+  "dayunCard": "{y1}–{y2} · {gz} cycle · {lv} {score}",
+  "yearHead": "{y} · {gz} · {tg} · {lv} {score}",
   "yearTag": "{lv} {score}",
-  "posZhi": "{pos}지 {zhi}",
+  "posZhi": "{pos} branch {zhi}",
   "chongListSep": ", ",
-  "ageRange": "{a}~{b}세"
+  "ageRange": "{a}–{b}"
+ },
+ "cards": {
+  "fool": {
+   "name": "The Fool",
+   "kw": [
+    "New beginning",
+    "Lightness",
+    "Adventure"
+   ],
+   "up": {
+    "general": "Nothing is fixed yet, so anything can happen. A small act of courage opens the door to a big change.",
+    "love": "Butterflies move first. You can approach without calculating.",
+    "money": "Spend lightly, and plant a seed for a new income.",
+    "work": "Good for a new project or a first attempt. Don't wait for perfect."
+   },
+   "rev": {
+    "general": "Rushing out unprepared trips you up. It's fine to hold back one step today.",
+    "love": "A racing heart can make you miss the other person. Slow down a little.",
+    "money": "Watch impulse spending. Leave the cart overnight.",
+    "work": "Starting without a plan means redoing the work."
+   }
+  },
+  "magician": {
+   "name": "The Magician",
+   "kw": [
+    "Will",
+    "Talent",
+    "Action"
+   ],
+   "up": {
+    "general": "You already have the materials. Words and action can build what you want today.",
+    "love": "The one who reaches out first has the advantage. Expression moves the relationship.",
+    "money": "Ideas turn into money today. You are strong in negotiation and proposals.",
+    "work": "Execution shines. Start the delayed task now and results follow."
+   },
+   "rev": {
+    "general": "Promises ahead of ability cost trust. Promise only what you can do.",
+    "love": "Honesty works better than polished words.",
+    "money": "Double-check an exaggerated offer.",
+    "work": "Overconfidence leaves gaps. Start with a review."
+   }
+  },
+  "priestess": {
+   "name": "The High Priestess",
+   "kw": [
+    "Intuition",
+    "Secrets",
+    "Waiting"
+   ],
+   "up": {
+    "general": "Feeling is more accurate than words today. The answer appears when you don't rush.",
+    "love": "There is a feeling not yet spoken. Don't push on the other person's silence.",
+    "money": "Sleep on big decisions. Move when you feel certain.",
+    "work": "You are quietly gathering information. Prepare rather than reveal."
+   },
+   "rev": {
+    "general": "Too many thoughts blur your judgment. Trust what your body already knows.",
+    "love": "Are you growing a story alone? Check before you believe it.",
+    "money": "There may be hidden conditions. Read the contract again.",
+    "work": "Don't let a vague instruction pass. Ask."
+   }
+  },
+  "empress": {
+   "name": "The Empress",
+   "kw": [
+    "Abundance",
+    "Care",
+    "Senses"
+   ],
+   "up": {
+    "general": "Energy is full today. Eating, making and sharing bring good luck.",
+    "love": "Warmth reaches the other person as it is. Don't hold back.",
+    "money": "What you spend comes back. Spending on yourself is fine.",
+    "work": "Your role in looking after the team shines, and results follow."
+   },
+   "rev": {
+    "general": "You look after everyone but yourself. Fill yourself first today.",
+    "love": "Too much care becomes a burden. Keep a little distance.",
+    "money": "Emotional spending grows. Close your wallet for a moment.",
+    "work": "Don't carry everything alone. Share it to last."
+   }
+  },
+  "emperor": {
+   "name": "The Emperor",
+   "kw": [
+    "Order",
+    "Responsibility",
+    "Protection"
+   ],
+   "up": {
+    "general": "Set a standard and things loosen up. Plans and rules feel comforting today.",
+    "love": "Steadiness is attractive. Put your stubbornness down for a moment.",
+    "money": "A good day to sort expenses. Just checking fixed costs pays off.",
+    "work": "It's time to decide. Don't delay; a decision helps."
+   },
+   "rev": {
+    "general": "Wanting control pushes people away. Ease your grip.",
+    "love": "Holding only to your way blocks the conversation.",
+    "money": "Bold expansion is risky. Protecting is profit now.",
+    "work": "Friction with a superior is likely. Soften your tone."
+   }
+  },
+  "hierophant": {
+   "name": "The Hierophant",
+   "kw": [
+    "Advice",
+    "Tradition",
+    "Learning"
+   ],
+   "up": {
+    "general": "Someone's advice strengthens you today. Investing in learning is good.",
+    "love": "The conventional approach works now. Say it plainly and sincerely.",
+    "money": "Proven methods are the answer. Delay new experiments.",
+    "work": "A senior or mentor holds the hint. Ask."
+   },
+   "rev": {
+    "general": "Rigid rules feel suffocating. Find your own way.",
+    "love": "Your own pace matters more than other people's standards.",
+    "money": "Following the crowd costs you.",
+    "work": "Trim the procedures that only keep the form."
+   }
+  },
+  "lovers": {
+   "name": "The Lovers",
+   "kw": [
+    "Choice",
+    "Bond",
+    "Harmony"
+   ],
+   "up": {
+    "general": "A moment of understanding arrives. Let your heart choose.",
+    "love": "A bond deepens. Good for a confession or a step forward.",
+    "money": "Choosing together pays off. Make a shared plan.",
+    "work": "Collaboration goes well. Two can be faster than one."
+   },
+   "rev": {
+    "general": "You are postponing a choice. Postponing is also a choice.",
+    "love": "You feel a difference in temperature. An honest talk is needed.",
+    "money": "Shared expenses cause misunderstanding. Settle first.",
+    "work": "Overlapping roles create friction. Set boundaries."
+   }
+  },
+  "chariot": {
+   "name": "The Chariot",
+   "kw": [
+    "Drive",
+    "Focus",
+    "Victory"
+   ],
+   "up": {
+    "general": "Speed wins today. Hold one goal and the road opens.",
+    "love": "Moving first brings progress. Don't let it fade.",
+    "money": "What you have pushed forward bears fruit. You won't lose in a negotiation.",
+    "work": "Focus brings results. Finish one thing today."
+   },
+   "rev": {
+    "general": "Your energy is scattered. Narrow to one direction and it frees up.",
+    "love": "Pushing makes the other person tired. Adjust your pace.",
+    "money": "Too much speed invites mistakes. Check once more.",
+    "work": "Greed makes you miss what matters."
+   }
+  },
+  "strength": {
+   "name": "Strength",
+   "kw": [
+    "Courage",
+    "Patience",
+    "Mastery"
+   ],
+   "up": {
+    "general": "You can win without pushing hard. Gentle conviction is strength.",
+    "love": "Mastering your feelings deepens them. Swallowing anger pays off.",
+    "money": "Patient management is stable. Hold on a little longer.",
+    "work": "Consistency creates results. Don't waver today."
+   },
+   "rev": {
+    "general": "Confidence wavers. Make one small success first.",
+    "love": "Enduring is not the same as not feeling. You may say it honestly.",
+    "money": "Touching money out of anxiety increases the loss.",
+    "work": "Don't pressure yourself. One thing today."
+   }
+  },
+  "hermit": {
+   "name": "The Hermit",
+   "kw": [
+    "Reflection",
+    "Sorting",
+    "Solitude"
+   ],
+   "up": {
+    "general": "Time alone is medicine. Quiet sorting brings the answer.",
+    "love": "Stepping back to sort your heart is fine. That is not avoidance.",
+    "money": "Time to review spending. Sorting pays more than new spending.",
+    "work": "A day for focus. Solo work beats meetings."
+   },
+   "rev": {
+    "general": "You have been alone too long. Reach out to someone today.",
+    "love": "If you close your heart, the other waits without knowing why.",
+    "money": "Don't judge alone. Look it up once.",
+    "work": "Asking the right person solves half of it."
+   }
+  },
+  "wheel": {
+   "name": "Wheel of Fortune",
+   "kw": [
+    "Turning point",
+    "Timing",
+    "Chance"
+   ],
+   "up": {
+    "general": "The flow is turning. Something unexpected becomes an opportunity.",
+    "love": "Timing is good. A chance meeting can lead to a connection.",
+    "money": "Money comes back around. Check delayed settlements and refunds.",
+    "work": "The board changes. Getting on early is an advantage."
+   },
+   "rev": {
+    "general": "The flow stalls for a while. Wait without hurrying.",
+    "love": "Even if it doesn't feel like the time, don't rush.",
+    "money": "Count fixed costs again. You'll see the leak.",
+    "work": "Even if change is unwelcome, adapt first."
+   }
+  },
+  "justice": {
+   "name": "Justice",
+   "kw": [
+    "Balance",
+    "Judgment",
+    "Consequence"
+   ],
+   "up": {
+    "general": "What you put in comes back today. Fair judgment leaves no regret.",
+    "love": "Give and take balance out. Is one side doing all the work?",
+    "money": "A good day for contracts and settlements. Keep the terms in writing.",
+    "work": "Your skill is judged fairly. Prepare the evidence."
+   },
+   "rev": {
+    "general": "Things are tilted. Better to correct it even if it's uncomfortable.",
+    "love": "Held-back resentment eventually bursts. Say it now.",
+    "money": "Renegotiate terms that lose you money.",
+    "work": "If something is unfair, write it down. The time to speak comes."
+   }
+  },
+  "hanged": {
+   "name": "The Hanged Man",
+   "kw": [
+    "Pause",
+    "Perspective",
+    "Yielding"
+   ],
+   "up": {
+    "general": "Standing still is not a loss. A change of view shows the answer.",
+    "love": "Seeing from their side explains something. Wait one day.",
+    "money": "This is a holding stretch. Avoid hasty decisions.",
+    "work": "Set it down briefly and a better way appears."
+   },
+   "rev": {
+    "general": "No need to wait longer. It's time to move.",
+    "love": "A relationship without a conclusion should end for your peace.",
+    "money": "Finish the delayed spending decision today.",
+    "work": "Resume what you paused and the flow returns."
+   }
+  },
+  "death": {
+   "name": "Death",
+   "kw": [
+    "Ending",
+    "Transition",
+    "Rebirth"
+   ],
+   "up": {
+    "general": "The end is the beginning. Clear it out and the new comes in.",
+    "love": "What must end should end. Clinging hurts more.",
+    "money": "Cancel subscriptions and recurring payments to stop the leak.",
+    "work": "Finish the old task and new work arrives."
+   },
+   "rev": {
+    "general": "You are holding what should end. Letting go makes you lighter.",
+    "love": "Are you trying to revive a feeling that is already over?",
+    "money": "Unsettled costs keep tripping you up.",
+    "work": "Don't linger on a finished project."
+   }
+  },
+  "temperance": {
+   "name": "Temperance",
+   "kw": [
+    "Blending",
+    "Balance",
+    "Recovery"
+   ],
+   "up": {
+    "general": "Moderation is the best answer. Mixing and tuning brings good results.",
+    "love": "Matching each other's pace deepens the bond. Be gentle today.",
+    "money": "Income and spending balance out. A modest plan is best.",
+    "work": "Collaboration and tuning shine. Take the middle role."
+   },
+   "rev": {
+    "general": "Too much tips over. Take one thing away today.",
+    "love": "The emotional temperature differs widely. Step back and tune.",
+    "money": "Avoid one big purchase; split it.",
+    "work": "An overloaded schedule ends up delayed."
+   }
+  },
+  "devil": {
+   "name": "The Devil",
+   "kw": [
+    "Attachment",
+    "Temptation",
+    "Habit"
+   ],
+   "up": {
+    "general": "The easy temptation is the most dangerous. See what is tying you.",
+    "love": "Jealousy and clinging tighten the relationship. Don't cloud your own judgment.",
+    "money": "A day of impulse buying. Wait ten minutes before paying.",
+    "work": "Are you settling into a familiar way?"
+   },
+   "rev": {
+    "general": "You break free of what bound you. The resolve to cut gains strength.",
+    "love": "Letting go of clinging eases the relationship.",
+    "money": "A good day to fix wasteful habits. Start with subscriptions.",
+    "work": "Breaking one bad habit changes your productivity."
+   }
+  },
+  "tower": {
+   "name": "The Tower",
+   "kw": [
+    "Upheaval",
+    "Shock",
+    "Rebuilding"
+   ],
+   "up": {
+    "general": "Something unexpected may shake things. But only what falls can be rebuilt.",
+    "love": "A hidden problem surfaces. Facing it makes the bond solid.",
+    "money": "Prepare for sudden costs. A small reserve helps a lot.",
+    "work": "Even with sudden change, your skill remains."
+   },
+   "rev": {
+    "general": "You are blocking a big change. Changing in small steps avoids the shock.",
+    "love": "Repair the small cracks and the relationship holds.",
+    "money": "Reviewing your finances now prevents a crisis.",
+    "work": "Fix the weak points one at a time."
+   }
+  },
+  "star": {
+   "name": "The Star",
+   "kw": [
+    "Hope",
+    "Healing",
+    "Intuition"
+   ],
+   "up": {
+    "general": "The dark clears. Saying your wish out loud opens the flow.",
+    "love": "Sincerity reaches them. Old wounds heal.",
+    "money": "Ideas and people help. Take out a delayed plan.",
+    "work": "A long view gains strength. The direction is right."
+   },
+   "rev": {
+    "general": "Hope dims. One small joy is enough today.",
+    "love": "Don't wear yourself out on the gap between ideal and real.",
+    "money": "Don't invest big on hope alone.",
+    "work": "Make the plan a little more realistic."
+   }
+  },
+  "moon": {
+   "name": "The Moon",
+   "kw": [
+    "Anxiety",
+    "Instinct",
+    "Secrets"
+   ],
+   "up": {
+    "general": "What you see is not everything. Trust your instinct, then verify.",
+    "love": "Ambiguous signals shake you. Don't guess before you check.",
+    "money": "Look for hidden conditions. A rushed contract is risky.",
+    "work": "The information is incomplete. Decide after checking."
+   },
+   "rev": {
+    "general": "A misunderstanding clears. Name the source of your anxiety.",
+    "love": "Saying the hidden feeling clears the air.",
+    "money": "Confusing terms sort out. Check again.",
+    "work": "The blurry direction comes into focus. Organize now."
+   }
+  },
+  "sun": {
+   "name": "The Sun",
+   "kw": [
+    "Joy",
+    "Achievement",
+    "Vitality"
+   ],
+   "up": {
+    "general": "A clearly good day. Showing it openly makes it better.",
+    "love": "Laughter brightens the bond. You feel good together.",
+    "money": "Money flows clearly. Collect what you are owed.",
+    "work": "Results show. Present and share with confidence."
+   },
+   "rev": {
+    "general": "Joy dims a little. You don't have to force a smile.",
+    "love": "Are you expecting too much from them?",
+    "money": "Small optimism grows spending. Check once.",
+    "work": "Results may be late but they don't disappear."
+   }
+  },
+  "judgement": {
+   "name": "Judgement",
+   "kw": [
+    "Awakening",
+    "Decision",
+    "Calling"
+   ],
+   "up": {
+    "general": "The answer comes back. Make the delayed decision today.",
+    "love": "Contact returns or your heart settles. Take courage.",
+    "money": "Old problems resolve. Don't delay the settlement.",
+    "work": "A good day to try again. It's not too late."
+   },
+   "rev": {
+    "general": "You are repeating the same conclusion. Act differently this time.",
+    "love": "Are you repeating the same mistake?",
+    "money": "Check the delayed bill before it grows.",
+    "work": "Don't let feedback pass; apply it."
+   }
+  },
+  "world": {
+   "name": "The World",
+   "kw": [
+    "Completion",
+    "Achievement",
+    "Next"
+   ],
+   "up": {
+    "general": "One cycle completes. Celebrate the end and prepare the next.",
+    "love": "The relationship enters a stable stage. Cherish what you have.",
+    "money": "Long preparation bears fruit. A rewarding day.",
+    "work": "The project wraps up. The last detail changes the evaluation."
+   },
+   "rev": {
+    "general": "Almost there but the finish is lacking. Fill the last gap.",
+    "love": "It's fine not to be perfect. Don't rush.",
+    "money": "Closing costs appear. Check even small items.",
+    "work": "Skipping the final check creates rework."
+   }
+  }
  }
 };

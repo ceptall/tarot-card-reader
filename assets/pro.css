@@ -981,3 +981,31 @@
     flex-basis: 88px;
   }
 }
+
+/* ---------- 임베드(iframe)에서의 결제 시트 ----------
+   iframe 안에서는 position:fixed 가 iframe 맨 아래(= 부모 화면 밖)에 붙어
+   시트가 보이지 않는다. 그래서 임베드에서는 결제 버튼이 있던 자리에 카드로 띄운다. */
+.ceptall-embed .pro-modal.is-anchored {
+  position: absolute;
+  inset: auto 0 auto 0;
+  height: 0;
+}
+.ceptall-embed .pro-modal.is-anchored .pm-bg {
+  display: none;
+}
+.ceptall-embed .pro-modal.is-anchored .pm-sheet {
+  position: absolute;
+  top: 10px;
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  max-height: none;
+  border-radius: 22px;
+  border-bottom: 1px solid rgba(217, 184, 120, 0.28);
+  box-shadow: 0 24px 60px -22px rgba(0, 0, 0, 0.95);
+  animation: pmdrop 0.24s cubic-bezier(0.22, 0.9, 0.24, 1) both;
+}
+@keyframes pmdrop {
+  from { opacity: 0; transform: translate(-50%, -14px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}

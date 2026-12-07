@@ -1396,6 +1396,21 @@
      ========================================================= */
   let modalEl = null;
 
+  // iframe 임베드에서는 position:fixed 가 iframe 맨 아래(부모 화면 밖)에 붙는다.
+  // 그래서 임베드일 때는 결제 버튼이 있던 자리에 시트를 띄운다.
+  let lastTriggerBottom = 0;
+  function embedMode() {
+    return !!(window.parent && window.parent !== window);
+  }
+  function trackTrigger(e) {
+    const t = e.target && e.target.closest
+      ? e.target.closest("[data-pro-act],[data-pro-pay],[data-pro-activate],[data-pro-close]")
+      : null;
+    if (!t) return;
+    const r = t.getBoundingClientRect();
+    lastTriggerBottom = Math.round(r.bottom + (window.pageYOffset || 0));
+  }
+
   function buildSheet(kind, notice) {
     const isPay = kind === "pay";
     const kindName = state.sheetKind === "saju" ? "사주 심화 리포트" : "타로 심화 리딩";
@@ -1445,6 +1460,15 @@
     state.sheetKind = kind === "tarot" ? "tarot" : kind === "saju" ? "saju" : state.sheetKind;
     if (!modalEl) return;
     modalEl.innerHTML = buildSheet(kind === "key" ? "key" : "pay", notice);
+    if (embedMode()) {
+      const docH = (document.body && document.body.scrollHeight) || 0;
+      const top = docH > 700 ? Math.min(lastTriggerBottom, docH - 640) : lastTriggerBottom;
+      modalEl.style.top = Math.max(0, top) + "px";
+      modalEl.classList.add("is-anchored");
+    } else {
+      modalEl.style.top = "";
+      modalEl.classList.remove("is-anchored");
+    }
     modalEl.classList.add("on");
     bindSheet();
     sync();
@@ -1455,6 +1479,8 @@
   function closeSheet() {
     if (!modalEl) return;
     modalEl.classList.remove("on");
+    modalEl.classList.remove("is-anchored");
+    modalEl.style.top = "";
     modalEl.innerHTML = "";
     sync();
   }
@@ -1618,6 +1644,7 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && modalEl && modalEl.classList.contains("on")) closeSheet();
     });
+    document.addEventListener("click", trackTrigger, true);
 
     // ?preview=pro 안내
     if (state.preview) {

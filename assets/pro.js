@@ -556,12 +556,12 @@
   function yongsinLine(A, els) {
     const hit = els.filter(Boolean);
     if (hit.indexOf(A.yongEl) >= 0)
-      return "이 시기에는 이 사주의 열쇠인 " + ELFULL[A.yongEl] + " 기운이 들어와, 막혀 있던 부분이 풀리는 흐름이 만들어져요.";
+      return "이 흐름에는 이 사주의 열쇠인 " + ELFULL[A.yongEl] + " 기운이 들어와, 막혀 있던 부분이 풀리는 흐름이 만들어져요.";
     if (hit.indexOf(A.huiEl) >= 0)
-      return "희신인 " + ELFULL[A.huiEl] + " 기운이 함께해 힘을 보태주는 시기예요.";
+      return "희신인 " + ELFULL[A.huiEl] + " 기운이 함께해 힘을 보태주는 흐름이에요.";
     if (hit.indexOf(A.giEl) >= 0)
       return "기신인 " + ELFULL[A.giEl] + " 기운이 세지는 때라, 같은 자리에서 반복되는 실수를 조심해야 해요.";
-    return "열쇠가 되는 " + ELFULL[A.yongEl] + " 기운은 이 시기에 직접 들어오지 않아요. " +
+    return "열쇠가 되는 " + ELFULL[A.yongEl] + " 기운은 이 흐름에 직접 들어오지 않아요. " +
       REMEDY[A.yongEl].color + " 계열과 " + REMEDY[A.yongEl].dir + " 방향으로 부족한 기운을 채워주세요.";
   }
 
@@ -591,11 +591,11 @@
       " 들어옵니다. " + sb.theme + "이 한 해의 중심이 돼요.";
     const p2 = sb.open + (zgrp !== grp ? " " + zsb.care : "") + " " + sb.care;
     let rel = "";
-    if (yr.chong.length) rel += " 원국과는 " + yr.chong.join(", ") + "의 충이 생겨요. 그 자리의 일(관계·직장·건강)이 흔들릴 수 있으니 큰 변경은 충이 지나간 뒤로 미루는 편이 안전해요.";
+    if (yr.chong.length) rel += " 원국의 " + yr.chong.join(", ") + "와 충이 생겨요. 그 자리의 일(관계·직장·건강)이 흔들릴 수 있으니 큰 변경은 충이 지나간 뒤로 미루는 편이 안전해요.";
     if (yr.hap.length) rel += " " + yr.hap.join(", ") + "와는 합이 들어와 사람을 통해 일이 풀려요. 소개와 인연을 적극적으로 받아들이세요.";
     if (!rel) rel = " 원국과 특별한 충돌 없이 들어오는 해라, 흐름을 크게 흔들지 않고 쌓는 쪽이 유리해요.";
     const p3 = yongsinLine(A, [yr.ganEl, yr.zhiEl]) +
-      (yr.score >= 78 ? " 올해는 밀어붙인 만큼 결과가 남는 해예요."
+      (yr.score >= 78 ? " 이 해에는 밀어붙인 만큼 결과가 남아요."
         : yr.score >= 62 ? " 무난하게 흐르는 해라, 새 일보다 벌여둔 일을 정리하는 게 이득이에요."
         : " 지키는 쪽에 무게를 두세요. 큰 지출과 큰 결심은 한 번 더 검토하는 게 좋아요.");
     const doList = (TG_DO[grp] || TG_DO.비겁).slice();
@@ -711,7 +711,7 @@
       loveScore >= 50 ? "표현을 조금만 더하면 관계가 깊어지는 사주" :
       "관계의 거리 조절이 중요한 사주";
     const loveP1 =
-      "배우자성을 " + spouseName + "(" + ELFULL[sp] + ")으로 보면 " + spp + "%예요. " +
+      "배우자성(남자는 재성, 여자는 관성)은 이 사주에서 " + spouseName + ", " + ELFULL[sp] + " 기운이고 사주 안 비중은 " + spp + "%예요. " +
       (spp >= 25
         ? "인연의 기운이 넉넉하게 있어서 사람을 통해 배우고 채워지는 일이 많아요."
         : spp >= 12
@@ -758,7 +758,7 @@
       ico: "🌿", title: "건강운", score: healthScore, head: healthHead,
       p1: healthP1, p2: healthP2,
       act: minP < 12 || maxP >= 40
-        ? REMEDY[A.weakest].act[0] + "부터 2주만 해보세요."
+        ? "‘" + REMEDY[A.weakest].act[0] + "’ — 이 습관 하나를 2주만 반복해 보세요."
         : "수면 시간을 일정하게 유지하는 것만으로도 기운이 안정됩니다."
     };
 
@@ -883,7 +883,7 @@
       "<h4><span class=\"ico\">🀄</span>" + (name ? esc(name) + " 님의 " : "") + "사주 원국과 용신</h4>" +
       chartHTML(A) +
       chartTagsHTML(A) +
-      "<p style=\"margin-top:11px\">일간은 " + A.dayGan + "(" + ELFULL[A.dayEl] + "), 이 사주의 중심이에요. " +
+      "<p style=\"margin-top:11px\">일간은 " + A.dayGan + "(" + ELN[A.dayEl] + "), 이 사주의 중심이에요. " +
       "나를 도와주는 기운이 " + A.support + "%로 " + (A.strength === "strong" ? "넉넉한 편(신강)" : A.strength === "weak" ? "부족한 편(신약)" : "균형에 가까운 편(중화)") +
       "이라, " + (A.strength === "strong"
         ? "가진 힘을 밖으로 쓰는 쪽(일·재물·표현)에서 성과가 나고, 힘을 더 보태는 것보다 덜어내는 선택이 유리해요."
@@ -946,7 +946,7 @@
       '<ul class="pro-steps" style="margin-top:4px">' +
       R.act.map((a) => "<li>" + a + "</li>").join("") +
       "</ul>" +
-      '<div class="pro-tip"><span class="ti">🚫</span><span>' + R.avoid + "은 기운을 더 흩트려요. 특히 " + ELFULL[A.giEl] + " 기운이 강한 날(아래 세운 참고)에는 한 번 더 미루세요.</span></div>" +
+      '<div class="pro-tip"><span class="ti">🚫</span><span>' + R.avoid + "은 기운을 더 흩트려요. 특히 " + ELFULL[A.giEl] + " 기운이 강한 날(세운 참고)에는 한 번 더 미루세요.</span></div>" +
       "</div></div>" +
 
       '<p class="pro-fineprint">사주 심화 리포트는 만세력(lunar-javascript)으로 계산한 원국과 억부(抑扶) 방식의 용신 요약을 바탕으로 만들어집니다. ' +

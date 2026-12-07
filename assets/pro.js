@@ -1154,7 +1154,7 @@
         ? '<div class="kw" style="margin:11px 0 8px">' + A.topKw.map((k) => "<span>" + esc(k) + "</span>").join("") + "</div>" +
           "<p>" + F(A.repKw.length ? L.kwRepeat : L.kwScatter, {
             top: A.topKw.slice(0, 3).map(esc).join(" · "),
-            rep: A.repKw.map(esc).join(", ")
+            rep: A.repKw.map(esc).join(PR().chongListSep || ", ")
           }) + "</p>"
         : "") +
       "</div>" +

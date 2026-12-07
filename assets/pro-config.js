@@ -8,7 +8,8 @@
       예) "https://buy.polar.sh/polar_cl_xxxxxxxxxxxx"
       · 이 링크의 Success URL 은 아래처럼 checkout_id 를 붙여 이 페이지로 돌아오게 설정하세요.
         https://ceptall.github.io/tarot-card-reader/?checkout_id={CHECKOUT_ID}
-      · 비워두면 사이트는 "Polar 스토어 연동 준비 중" 안내와 이용권 코드 입력으로 유도합니다.
+      · 비워두면 결제 버튼 없이 '이용권 코드 입력'만 보여 줍니다(기본값 · 사주·타로 운영 방식).
+      30일 기간제: accessDays(기본 30) 동안만 열리고, Polar가 보내는 expires_at이 있으면 그 시각을 우선합니다.
 
    2) organizationId
       Polar 대시보드 > Settings > Identifiers 에 있는 Organization ID (UUID).
@@ -26,12 +27,16 @@
    5) portalUrl (선택) Polar 고객 포털 주소. 예) "https://polar.sh/ceptall/portal"
    ========================================================= */
 window.POLAR_CONFIG = {
-  checkoutUrl: "https://buy.polar.sh/polar_cl_5eUEYyLA5s7vToBhci5fS96NbLj3GmN31aJl33o71BK",
+  // 이 앱에서는 Polar 결제창을 열지 않는다 (사주·타로는 결제 대상에서 제외).
+  // 이용권 코드(CEPTALL-...) 입력만 남겨 두고, 결제는 MBTI·이상형 페이지에서 받는다.
+  checkoutUrl: "",
   organizationId: "8ddc3e9e-f7ed-4f91-b6eb-e15a7196560c",
   benefitId: "45149bf1-004f-482f-b377-ae7e8ba236c5",
   portalUrl: "https://polar.sh/ceptall/portal",
   priceText: "$2.99",
-  priceNote: "1회 결제 · 타로 심화 + 사주 심화 모두 열림",
+  // 기간제 이용권 — 결제일(Polar expires_at이 있으면 그 시각)부터 30일
+  accessDays: 30,
+  priceNote: "30일 이용권 · 타로 심화 + 사주 심화 모두 열림",
   productName: "타로 & 사주 심화 리포트",
   // 이용권 코드 확인 기록을 보관하는 브라우저 저장소 키
   storageKey: "ceptall_pro_purchase_v1",

@@ -696,7 +696,7 @@
         : workScore >= 50
           ? "실력은 충분한데 말로 정리하는 데서 손해를 보기 쉬워요. 한 일을 숫자와 결과로 요약해 두는 습관이 평가를 바꿉니다."
           : "정해진 틀보다 내가 만든 방식에서 성과가 나는 사주예요. 다만 혼자 판단하기 전에 한 번 공유하는 절차를 넣어두세요.") +
-      " 일의 중심축인 " + ELFULL[gwan] + " 기준으로는, " + REMEDY[gwan].work;
+      " 일에서 보태면 좋은 " + ELFULL[gp >= 10 ? gwan : A.yongEl] + " 기준으로는, " + REMEDY[gp >= 10 ? gwan : A.yongEl].work;
     F.work = {
       ico: "💼", title: "직업·사업운", score: workScore, head: workHead,
       p1: workP1, p2: workP2,
@@ -744,8 +744,8 @@
       healthScore >= 50 ? "한 곳이 과하면 다른 곳이 비는 사주" :
       "생활 리듬으로 기운을 채워야 하는 사주";
     const healthP1 =
-      "가장 강한 기운은 " + ELFULL[A.strongest] + "(" + (p[A.strongest] || 0) + "%), 가장 약한 기운은 " +
-      ELFULL[A.weakest] + "(" + (p[A.weakest] || 0) + "%)예요. 강한 쪽은 " + ORGAN[A.strongest] + "에 부담이 쌓이고, 약한 쪽은 " + ORGAN[A.weakest] + "이 먼저 신호를 보내기 쉬워요.";
+      "가장 강한 기운은 " + ELN[A.strongest] + "(" + (p[A.strongest] || 0) + "%), 가장 약한 기운은 " +
+      ELN[A.weakest] + "(" + (p[A.weakest] || 0) + "%)예요. 강한 쪽은 " + ORGAN[A.strongest] + "에 부담이 쌓이고, 약한 쪽은 " + ORGAN[A.weakest] + "이 먼저 신호를 보내기 쉬워요.";
     const healthP2 =
       (minP < 8
         ? ELFULL[A.weakest] + " 기운이 거의 없어 그 자리의 기능이 쉽게 지칩니다. "
@@ -759,7 +759,7 @@
       ico: "🌿", title: "건강운", score: healthScore, head: healthHead,
       p1: healthP1, p2: healthP2,
       act: minP < 12 || maxP >= 40
-        ? "‘" + REMEDY[A.weakest].act[0] + "’ — 이 습관 하나를 2주만 반복해 보세요."
+        ? "‘" + REMEDY[A.weakest].act[0].replace(/\s*\([^)]*\)/, "") + "’ — 이 습관 하나를 2주만 반복해 보세요."
         : "수면 시간을 일정하게 유지하는 것만으로도 기운이 안정됩니다."
     };
 
@@ -853,7 +853,7 @@
         '<div class="pro-tip" style="margin-top:11px"><span class="ti">✅</span><span><b>이 해에 하면 좋은 것</b><br>' +
         t.do.map((x) => "· " + x).join("<br>") + "</span></div>" +
         '<div class="pro-tip" style="margin-top:7px;background:rgba(232,118,95,.09);border-color:rgba(232,118,95,.26);color:#f0b6a6"><span class="ti">⚠️</span><span><b>이 해에 피할 것</b><br>' +
-        t.avoid + "에 힘을 빼고, 큰 결정은 하루 묵혀서 다시 보세요.</span></div>" +
+        eun(t.avoid) + " 이 해에 특히 조심하세요. 큰 결정은 하루 묵혀서 다시 보세요.</span></div>" +
         "</div>";
     }).join("");
 
@@ -897,7 +897,7 @@
       '<div class="pro-card">' +
       "<h4><span class=\"ico\">🌿</span>오행 균형</h4>" +
       elBarsHTML(A) +
-      "<p style=\"margin-top:12px\">" + ELFULL[A.strongest] + "(" + (A.pct[A.strongest] || 0) + "%)가 가장 강하고 " + ELFULL[A.weakest] +
+      "<p style=\"margin-top:12px\">" + ELN[A.strongest] + "(" + (A.pct[A.strongest] || 0) + "%)가 가장 강하고 " + ELN[A.weakest] +
       "(" + (A.pct[A.weakest] || 0) + "%)가 가장 약해요. " +
       (A.giEl === A.dayEl
         ? "일간과 같은 " + ELFULL[A.giEl] + " 기운이 과하게 몰려 있어 에너지가 안으로만 도는 구조예요. 나를 챙기느라 정작 필요한 곳에 손을 못 대는 패턴을 조심하세요."

@@ -15,7 +15,8 @@
       priceNote: "1회 결제 · 타로 심화 + 사주 심화 모두 열림",
       productName: "타로 & 사주 심화 리포트",
       storageKey: "ceptall_pro_purchase_v1",
-      previewParam: "pro"
+      previewParam: "preview",
+      previewValue: "pro"
     },
     window.STRIPE_CONFIG || {}
   );
@@ -1464,10 +1465,16 @@
   /* =========================================================
      부트
      ========================================================= */
-  function init() {
+  function previewFromUrl() {
     try {
-      state.preview = new URLSearchParams(location.search).get(CONFIG.previewParam) === "pro";
-    } catch (e) {}
+      return new URLSearchParams(location.search).get(CONFIG.previewParam) === CONFIG.previewValue;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function init() {
+    state.preview = state.preview || previewFromUrl();
     state.purch = loadPurchase();
 
     modalEl = document.createElement("div");
@@ -1497,9 +1504,7 @@
   };
 
   // 스크립트 실행 시점에 미리보기 상태를 잡아둔다 (app.js 가 먼저 그리는 경우 대비)
-  try {
-    state.preview = new URLSearchParams(location.search).get(CONFIG.previewParam) === "pro";
-  } catch (e) {}
+  state.preview = previewFromUrl();
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);

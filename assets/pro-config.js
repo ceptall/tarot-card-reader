@@ -28,5 +28,6 @@ window.STRIPE_CONFIG = {
   // 결제 확인 기록을 보관하는 브라우저 저장소 키
   storageKey: "ceptall_pro_purchase_v1",
   // 운영자 검수용 미리보기 파라미터 (?preview=pro)
-  previewParam: "pro"
+  previewParam: "preview",
+  previewValue: "pro"
 };

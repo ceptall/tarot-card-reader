@@ -154,8 +154,8 @@ window.CEP_PACKS.en = {
   "shareSajuTitle": "Today's fortune",
   "shareSajuBtn": "Share today's fortune",
   "summary": {
-   "high": "{best} is especially strong today. Pick up one thing you have been putting off. It's fine to go a little slower with {worst}.",
-   "mid": "A fairly even day. You'll see a small win in {best}, and {worst} is safe if you check once more.",
+   "high": "Today {best} is especially strong. Pick up one thing you have been putting off. With {worst} it's fine to go a little slower.",
+   "mid": "A fairly even day. There is a small win in {best}, and {worst} is safe if you check once more.",
    "low": "Slow down today. Don't rush {worst} in particular. Not missing the small chance in {best} is enough."
   },
   "shortNames": {
@@ -859,7 +859,7 @@ window.CEP_PACKS.en = {
    "balanceTitle": "Balance with all five cards",
    "balanceNote": "Recalculated with the two extra cards included — the numbers now reflect what is blocking you, not just the first three.",
    "combiTitle": "Card combinations",
-   "combiHead": "The {roleA} {a}, the {roleB} {b} — {orient}",
+   "combiHead": "The {roleA}, {a}, and the {roleB}, {b} — {orient}",
    "combiOrientBoth": "both upright.",
    "combiOrientBothRev": "both reversed.",
    "combiOrientMixed": "one upright, one reversed.",

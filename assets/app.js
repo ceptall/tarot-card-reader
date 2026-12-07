@@ -578,6 +578,11 @@
     const btn = $("#draw-btn");
     if (btn) btn.textContent = tarot.done ? T("ui.tBtnAgain") : T("ui.tBtn");
     if (tarot.done && tarot.cards.length) {
+      // 카드 앞면의 이름도 새 언어로 다시 그린다
+      tarot.cards.forEach((p, i) => {
+        const face = $(`[data-front="${i}"]`);
+        if (face) face.innerHTML = CardArt.cardFace(Object.assign({}, p.card, { name: cardText(p).name, rev: p.rev }));
+      });
       const slots = $$("#spread-row .slot-label");
       POS().forEach((p, i) => {
         if (slots[i]) slots[i].innerHTML = `${p.k}<b>${p.d}</b>`;

@@ -101,11 +101,11 @@ window.CEP_PACKS.es = {
    },
    {
     "k": "Obstáculo",
-    "d": "El bloqueo central"
+    "d": "el obstáculo"
    },
    {
     "k": "Consejo",
-    "d": "Consejo oculto"
+    "d": "el consejo oculto"
    }
   ],
   "domains": [
@@ -139,9 +139,9 @@ window.CEP_PACKS.es = {
   ],
   "orient": {
    "up": "al derecho",
-   "rev": "invertida"
+   "rev": "inv."
   },
-  "revShort": "Inv",
+  "revShort": "inv.",
   "heading": {
    "reading": "La lectura de hoy",
    "balance": "Equilibrio de la fortuna",
@@ -154,9 +154,9 @@ window.CEP_PACKS.es = {
   "shareSajuTitle": "La fortuna de hoy",
   "shareSajuBtn": "Compartir la fortuna de hoy",
   "summary": {
-   "high": "{best} está especialmente fuerte hoy. Toma una cosa que hayas aplazado. Con {worst} puedes ir más despacio.",
-   "mid": "Un día bastante equilibrado. Verás un pequeño logro en {best}, y {worst} está a salvo si compruebas una vez más.",
-   "low": "Hoy conviene bajar la velocidad. No te apresures sobre todo en {worst}. Basta con no perder la pequeña oportunidad de {best}."
+   "high": "Hoy {best} está especialmente fuerte. Toma una cosa que hayas aplazado. Con {worst} puedes ir más despacio.",
+   "mid": "Un día bastante equilibrado. Hay un pequeño logro en {best}, y {worst} queda a salvo si lo compruebas una vez más.",
+   "low": "Hoy conviene bajar la velocidad. No te apresures, sobre todo con {worst}. Basta con no perder la pequeña oportunidad que da {best}."
   },
   "shortNames": {
    "love": "el amor",
@@ -833,7 +833,7 @@ window.CEP_PACKS.es = {
    "summaryHead": "Lectura general",
    "obstTag": "obstáculo central",
    "adviceTag": "consejo oculto",
-   "obstMain": "<b>{name}{rev} — el obstáculo central.</b> {text} Que esta carta salga como {posD} significa que el bloqueo no está fuera sino en {root}.",
+   "obstMain": "<b>{name}{rev} — el obstáculo central.</b> {text} Que esta carta aparezca como {posD} significa que el bloqueo no está fuera, sino en {root}.",
    "rootRev": "un sentimiento aún sin ordenar",
    "rootUp": "la manera en que te aferras",
    "advMain": "<b>{name}{rev} — consejo oculto.</b> {text} Si superpones esta carta a la conclusión de las tres ({last}), {advice}",
@@ -846,7 +846,7 @@ window.CEP_PACKS.es = {
    },
    "ratioTitle": "Al derecho e invertidas, y las palabras clave",
    "ratioPos": "{n} al derecho",
-   "ratioRev": "{n} invertidas",
+   "ratioRev": "{n} en posición invertida",
    "ratioTotal": "{n} en total",
    "ratioText": [
     "Solo {n} invertida. Las cartas miran en su mayoría hacia adelante, lo que dice que no hace falta cambiar mucho de dirección. Tampoco es del todo cómodo, así que comprueba lo que haga falta y muévete.",
@@ -859,7 +859,7 @@ window.CEP_PACKS.es = {
    "balanceTitle": "Equilibrio con las cinco cartas",
    "balanceNote": "Recalculado con las dos cartas extra: los números reflejan ya lo que te bloquea, no solo las tres primeras.",
    "combiTitle": "Combinaciones de cartas",
-   "combiHead": "La {roleA} {a} y la {roleB} {b}: {orient}",
+   "combiHead": "La {roleA}, {a}, y la {roleB}, {b}: {orient}",
    "combiOrientBoth": "las dos al derecho.",
    "combiOrientBothRev": "las dos invertidas.",
    "combiOrientMixed": "una al derecho y otra invertida.",
@@ -886,7 +886,7 @@ window.CEP_PACKS.es = {
    "step4Title": "Dinero y trabajo: el resultado de {name}",
    "step4Body": "{money} {work} Vuelve a mirar los grandes gastos y las grandes propuestas hacia {when}.",
    "step5Title": "Evita: apurarte en {field}",
-   "step5Body": "{field} está en {score}. Hoy no empieces nada nuevo ahí; solo continúa lo que ya está en marcha.",
+   "step5Body": "Índice de {field}: {score}. Hoy no empieces nada nuevo ahí; solo continúa lo que ya está en marcha.",
    "timingTip": "El momento de hoy es <b>{when}</b> y el lugar es <b>{where}</b>. Resuelve en esa franja la llamada y el ajuste pendientes.",
    "onelineTitle": "Una línea para hoy",
    "onelineTpl": "{name} dice: «{text}»",

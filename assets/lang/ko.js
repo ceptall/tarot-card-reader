@@ -923,8 +923,8 @@ window.CEP_PACKS.ko = {
    "keyBtnOnly": "이용권 코드 입력하고 열기",
    "lockfootSale": "{days}일 이용권이에요. 결제하면 타로 심화와 사주 심화가 함께 열리고, Polar 결제 후 발급되는 이용권 코드(License Key)를 입력하면 이 브라우저에 저장돼 {days}일 동안 유지됩니다.",
    "lockfootOnly": "이용권 코드(License Key)가 있으면 심화 리포트를 볼 수 있어요. 코드를 입력하면 이 브라우저에 저장돼 {days}일 동안 유지됩니다.",
-   "previewTagSaju": "🔒 심화 리포트 본문은 이용권 코드 확인 후 열려요",
-   "previewTagTarot": "🔒 추가 2장과 행동 조언은 이용권 코드 확인 후 열려요",
+   "previewTagSaju": "🔒 심화 리포트 본문은 PayPal 결제 후 바로 열려요",
+   "previewTagTarot": "🔒 추가 2장과 행동 조언은 PayPal 결제 후 바로 열려요",
    "kindSaju": "사주 심화 리포트",
    "kindTarot": "타로 심화 리딩"
   },

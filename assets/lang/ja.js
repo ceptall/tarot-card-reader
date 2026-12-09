@@ -923,8 +923,8 @@ window.CEP_PACKS.ja = {
    "keyBtnOnly": "ライセンスキーを入れて開く",
    "lockfootSale": "{days}日間の利用券です。決済するとタロット深読みと四柱推命深読みが一緒に開き、Polar決済後に発行されるライセンスキーを入れるとこのブラウザに保存され{days}日間続きます。",
    "lockfootOnly": "ライセンスキーがあれば深読みレポートを見られます。キーを入れるとこのブラウザに保存され{days}日間続きます。",
-   "previewTagSaju": "🔒 深読みレポートの本文はライセンスキーの確認後に開きます",
-   "previewTagTarot": "🔒 追加の2枚と行動アドバイスはライセンスキーの確認後に開きます",
+   "previewTagSaju": "🔒 深読みレポートの本文はPayPal決済の直後に開きます",
+   "previewTagTarot": "🔒 追加の2枚と行動アドバイスはPayPal決済の直後に開きます",
    "kindSaju": "四柱推命の深読みレポート",
    "kindTarot": "タロット深読み"
   },

@@ -923,8 +923,8 @@ window.CEP_PACKS.es = {
    "keyBtnOnly": "Introducir una clave para abrir",
    "lockfootSale": "Es un pase de {days} días. Una compra abre los informes profundos de tarot y saju; introduce la clave que emite Polar y queda guardada en este navegador {days} días.",
    "lockfootOnly": "Con una clave puedes abrir los informes profundos. Al introducirla queda guardada en este navegador {days} días.",
-   "previewTagSaju": "🔒 El informe profundo se abre tras comprobar una clave",
-   "previewTagTarot": "🔒 Las dos cartas extra y el consejo se abren tras comprobar una clave",
+   "previewTagSaju": "🔒 El informe profundo se abre justo después de pagar con PayPal",
+   "previewTagTarot": "🔒 Las dos cartas extra y el consejo se abren justo después de pagar con PayPal",
    "kindSaju": "informe profundo de saju",
    "kindTarot": "lectura profunda de tarot"
   },

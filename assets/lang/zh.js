@@ -923,8 +923,8 @@ window.CEP_PACKS.zh = {
    "keyBtnOnly": "输入密钥并打开",
    "lockfootSale": "这是{days}天通行证。付款后塔罗深度与八字深度一起打开，输入 Polar 发出的许可证密钥后保存在本浏览器{days}天。",
    "lockfootOnly": "有许可证密钥就能看深度报告。输入后保存在本浏览器{days}天。",
-   "previewTagSaju": "🔒 深度报告正文在确认许可证密钥后打开",
-   "previewTagTarot": "🔒 追加两张与行动建议在确认许可证密钥后打开",
+   "previewTagSaju": "🔒 深度报告正文在 PayPal 付款后立即打开",
+   "previewTagTarot": "🔒 追加两张与行动建议在 PayPal 付款后立即打开",
    "kindSaju": "八字深度报告",
    "kindTarot": "塔罗深度解读"
   },

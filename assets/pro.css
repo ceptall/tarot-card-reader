@@ -1009,3 +1009,28 @@
   from { opacity: 0; transform: translate(-50%, -14px); }
   to { opacity: 1; transform: translate(-50%, 0); }
 }
+
+/* ---------- PayPal 결제 (신규) ---------- */
+.pp-box {
+  margin: 12px 0 4px;
+  padding: 14px 14px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(217, 184, 120, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+}
+.pp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.pp-head b { font-size: 13.5px; font-weight: 800; color: #f0e7d8; }
+.pp-head span { font-size: 13px; font-weight: 800; color: var(--gold); }
+.pp-sub { margin: 5px 0 12px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.pp-host { min-height: 48px; }
+.pp-loading { padding: 14px 0; text-align: center; font-size: 12.5px; color: var(--muted); }
+.pp-note { display: none; }
+.pp-note.is-on {
+  display: flex; gap: 6px; margin-top: 10px; padding: 9px 11px;
+  border-radius: 10px; font-size: 12px; line-height: 1.55;
+  background: rgba(255, 255, 255, 0.06); color: #e8ddca;
+}
+.pp-note.is-on.is-err { background: rgba(255, 120, 120, 0.14); color: #ffc9c9; }
+.pp-note.is-on.is-ok { background: rgba(120, 220, 170, 0.14); color: #b8f0d0; }
+.pp-fine { margin: 10px 0 0; font-size: 11px; line-height: 1.55; color: var(--muted); opacity: 0.9; }
+.pp-oid { font-size: 11.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0; color: #f0d9a8; }

@@ -2,7 +2,7 @@
    타로 & 사주 — 유료 심화 리포트 (PRO · 다국어)
    · 사주 심화: 10년 대운 · 세운(2년) · 분야별 상세 · 용신 개운법
    · 타로 심화: 추가 2장(장애물·조언) · 5장 종합 · 행동 조언
-   · Polar Checkout Link 결제 + License Key API 검증 (1건 결제로 둘 다 열림)
+   · PayPal Checkout (JavaScript SDK) $2.99 · 1건 결제로 타로·사주 심화가 30일 열림
    · 모든 문구는 assets/lang/*.js 팩에서 온다 (계산은 키로만)
    ========================================================= */
 (function (window, document) {
@@ -27,22 +27,26 @@
 
   const CONFIG = Object.assign(
     {
-      checkoutUrl: "",
-      organizationId: "",
-      benefitId: "",
-      portalUrl: "",
+      // PayPal Live — Client ID는 공개 값입니다. Secret key는 절대 프론트엔드에 넣지 않습니다.
+      clientId: "",
+      currency: "USD",
+      intent: "capture",
+      amount: "2.99",
       priceText: "$2.99",
-      // 기간제 이용권 — 결제일(또는 Polar expires_at)부터 accessDays일
+      // 기간제 이용권 — 결제 완료 시점부터 accessDays일
       accessDays: 30,
-      priceNote: "",
-      productName: "",
+      priceNote: "30일 이용권 · 타로 심화 + 사주 심화 모두 열림",
+      productName: "타로 & 사주 심화 리포트",
+      // PayPal 결제창에 표시되는 상품 설명
+      itemDesc: "ceptall Tarot & Saju Deep Report",
+      sdkUrl: "",
       storageKey: "ceptall_pro_purchase_v1",
       previewParam: "preview",
-      previewValue: "pro",
-      apiBase: "https://api.polar.sh"
+      previewValue: "pro"
     },
-    window.POLAR_CONFIG || {}
+    window.PAYPAL_CONFIG || {}
   );
+
 
   /* ---------- 기본 상수 ---------- */
   const ELS = ["wood", "fire", "earth", "metal", "water"];
@@ -113,13 +117,18 @@
     el._pt = setTimeout(() => el.classList.remove("on"), 2400);
   }
 
-  /* ---------- 결제 기록 (Polar License Key) ---------- */
+  /* ---------- 결제 기록 · 30일 이용권 (PayPal) ----------
+     · PayPal 주문이 COMPLETED 로 끝나면 바로 이 브라우저에 기록한다.
+       { provider:"paypal", orderId, captureId, payerId, status:"COMPLETED",
+         amount, currency, product, at, expiresAt }
+     · 만료일(expiresAt)은 결제 시각 + accessDays(30)일.
+  ------------------------------------------------ */
   function loadPurchase() {
     try {
       const raw = localStorage.getItem(CONFIG.storageKey);
       if (!raw) return null;
       const d = JSON.parse(raw);
-      if (!d || !(d.licenseKey || d.code)) return null;
+      if (!d || !d.orderId) return null;
       return d;
     } catch (e) {
       return null;
@@ -134,7 +143,7 @@
     state.purch = null;
     try { localStorage.removeItem(CONFIG.storageKey); } catch (e) {}
   }
-  // 기간제 이용권 — 만료 시각(없으면 확인 시점 + accessDays)이 지나면 잠근다
+  // 기간제 이용권 — 저장된 만료 시각이 없으면 결제 시각 + accessDays일
   function recordExpiry(rec) {
     if (!rec) return null;
     if (rec.expiresAt) {
@@ -147,8 +156,8 @@
     return null;
   }
   function recordValid(rec) {
-    if (!rec || !(rec.licenseKey || rec.code)) return false;
-    if (rec.status && rec.status !== "granted") return false;
+    if (!rec || !rec.orderId) return false;
+    if (rec.status && rec.status !== "COMPLETED") return false;
     const t = recordExpiry(rec);
     return t === null || t > Date.now();
   }
@@ -165,198 +174,6 @@
   }
   function isUnlocked() {
     return !!(state.preview || recordValid(state.purch));
-  }
-  function maskCode(c) {
-    if (!c) return "";
-    const s = String(c);
-    if (s.length <= 12) return s;
-    return s.slice(0, 6) + "…" + s.slice(-4);
-  }
-
-  /* ---------- Polar 이용권 코드 검증 ----------
-     고객용 공개 엔드포인트만 사용한다 (인증 토큰 없음, 브라우저에서 호출 가능).
-       POST {apiBase}/v1/customer-portal/license-keys/validate  200 = 유효 / 404 = 무효
-       POST {apiBase}/v1/customer-portal/license-keys/activate  (기기 활성화 한도가 켜진 상품일 때)
-     요청 본문: { key, organization_id, benefit_id? }
-  ------------------------------------------------ */
-  function polarReady() {
-    return !!(CONFIG.organizationId && String(CONFIG.organizationId).trim());
-  }
-  function polarUrl(path) {
-    const base = String(CONFIG.apiBase || "https://api.polar.sh").replace(/\/+$/, "");
-    return base + "/v1/customer-portal/license-keys/" + path;
-  }
-  function polarBody(key) {
-    const body = { key: key, organization_id: String(CONFIG.organizationId).trim() };
-    if (CONFIG.benefitId) body.benefit_id = String(CONFIG.benefitId).trim();
-    return body;
-  }
-  function deviceLabel() {
-    const ua = (typeof navigator !== "undefined" && navigator.userAgent) || "";
-    return "ceptall web · " + (/iPhone|iPad|Android/i.test(ua) ? "mobile" : "desktop");
-  }
-
-  async function polarCall(path, body) {
-    const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
-    const timer = ctl ? setTimeout(function () { ctl.abort(); }, 12000) : null;
-    try {
-      const res = await fetch(polarUrl(path), {
-        method: "POST",
-        headers: { Accept: "application/json", "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-        signal: ctl ? ctl.signal : undefined,
-        cache: "no-store",
-        credentials: "omit"
-      });
-      const data = await res.json().catch(function () { return null; });
-      return { ok: res.ok, status: res.status, data: data || {} };
-    } finally {
-      if (timer) clearTimeout(timer);
-    }
-  }
-
-  function acceptedRecord(key, activationId, data) {
-    const d = data || {};
-    const rec = {
-      licenseKey: key,
-      code: key,
-      activationId: activationId || (d.activation && d.activation.id) || "",
-      customerId: d.customer_id || "",
-      status: d.status || "granted",
-      expiresAt: d.expires_at || null,
-      product: PR().productName || CONFIG.productName || "PRO",
-      at: new Date().toISOString()
-    };
-    // Polar가 만료 시각을 주지 않으면 확인 시점부터 accessDays일로 계산한다.
-    if (!rec.expiresAt && Number(CONFIG.accessDays) > 0)
-      rec.expiresAt = new Date(Date.parse(rec.at) + Number(CONFIG.accessDays) * 86400000).toISOString();
-    rec.checkedAt = rec.at;
-    return rec;
-  }
-
-  // 이용권 코드(License Key)를 Polar로 확인한다. validate → (404면) activate
-  async function verifyLicense(rawKey) {
-    const V = PR().verify || {};
-    const typed = String(rawKey || "").trim();
-    if (!typed) return { ok: false, msg: V.empty };
-    if (!polarReady()) return { ok: false, msg: V.notReady };
-
-    // 코드는 대문자로 발급되므로, 소문자로 붙여넣은 경우 한 번 더 시도한다.
-    const tries = [typed];
-    const upper = typed.toUpperCase();
-    if (upper !== typed) tries.push(upper);
-
-    let notFound = false;
-    let netError = false;
-    let serverError = false;
-
-    for (let i = 0; i < tries.length; i++) {
-      let r;
-      try {
-        r = await polarCall("validate", polarBody(tries[i]));
-      } catch (e) {
-        netError = true;
-        break;
-      }
-      if (r.ok) {
-        const rec = acceptedRecord(tries[i], "", r.data);
-        if (!recordValid(rec)) return { ok: false, msg: V.expired };
-        return { ok: true, rec: rec, data: r.data, msg: V.ok };
-      }
-      if (r.status === 404) { notFound = true; continue; }
-      if (r.status === 400) return { ok: false, msg: V.limit };
-      if (r.status === 422) {
-        // 대개 organization_id(UUID) 설정 오류다.
-        const bad = JSON.stringify((r.data && r.data.detail) || "");
-        if (bad.indexOf("organization_id") >= 0) return { ok: false, msg: V.orgBad };
-        return { ok: false, msg: V.format };
-      }
-      if (r.status >= 500) { serverError = true; break; }
-      notFound = true;
-    }
-
-    // 404는 '없는 코드'이거나 '기기 활성화가 먼저 필요함'일 수 있다.
-    // 활성화 한도가 켜진 상품이면 activate가 200으로 응답하고, 아니면 403이 온다.
-    if (notFound && !netError && !serverError) {
-      for (let i = 0; i < tries.length; i++) {
-        let a;
-        try {
-          a = await polarCall("activate", Object.assign(polarBody(tries[i]), { label: deviceLabel() }));
-        } catch (e) {
-          netError = true;
-          break;
-        }
-        if (a.ok) {
-          const actId = (a.data && a.data.id) || "";
-          const lk = (a.data && a.data.license_key) || a.data || {};
-          const rec = acceptedRecord(tries[i], actId, lk);
-          if (!recordValid(rec)) return { ok: false, msg: V.expired };
-          return { ok: true, rec: rec, data: a.data, msg: V.ok };
-        }
-        if (a.status >= 500) { serverError = true; break; }
-        // 403(활성화 미지원·한도 초과) · 404(없는 코드) → 다음 후보로 넘어간다
-      }
-    }
-
-    if (netError) return { ok: false, msg: V.net };
-    if (serverError) return { ok: false, msg: V.server };
-    return { ok: false, msg: V.notFound };
-  }
-
-  /* ---------- 페이지 로드 시 기간 · 상태 재검증 ----------
-     · 저장된 만료 시각이 지났으면 네트워크 없이 바로 잠근다.
-     · Polar에 다시 물어 status가 granted가 아니면 잠근다.
-     · 네트워크·서버 오류에서는 결제한 사람을 잠그지 않도록 저장된 기록을 둔다.
-  ------------------------------------------------ */
-  async function revalidatePurchase() {
-    const rec = state.purch;
-    if (!rec || state.preview) return;
-    const exp = recordExpiry(rec);
-    if (exp !== null && exp <= Date.now()) { expirePurchase(); return; }
-    if (!polarReady()) return;
-    const key = rec.licenseKey || rec.code;
-    let r;
-    try {
-      r = await polarCall("validate", polarBody(key));
-    } catch (e) {
-      return;
-    }
-    if (r.ok) {
-      const d = r.data || {};
-      const status = d.status || "granted";
-      if (status !== "granted") { expirePurchase(); return; }
-      const next = Object.assign({}, rec, {
-        status: status,
-        expiresAt: d.expires_at || rec.expiresAt || null,
-        checkedAt: new Date().toISOString()
-      });
-      if (!recordValid(next)) { expirePurchase(); return; }
-      savePurchase(next);
-      return;
-    }
-    if (r.status === 404) {
-      // 기기 활성화가 필요한 상품이면 validate가 404다. activate로 한 번 더 확인한다.
-      let a;
-      try {
-        a = await polarCall("activate", Object.assign(polarBody(key), { label: deviceLabel() }));
-      } catch (e) {
-        return;
-      }
-      if (a.ok) {
-        const lk = (a.data && a.data.license_key) || a.data || {};
-        const next = Object.assign({}, rec, {
-          status: lk.status || "granted",
-          expiresAt: lk.expires_at || rec.expiresAt || null,
-          checkedAt: new Date().toISOString()
-        });
-        if (!recordValid(next)) { expirePurchase(); return; }
-        savePurchase(next);
-        return;
-      }
-      if (a.status === 404) { expirePurchase(); return; } // 없는 코드 = 회수·삭제된 이용권
-      return; // 403(활성화 한도) 등은 저장된 기록 유지
-    }
-    // 5xx·기타 오류는 서버 점검으로 보고 저장된 기록을 유지한다.
   }
 
   /* =========================================================
@@ -948,11 +765,21 @@
       '</div><span class="pro-blur-tag">' + esc((L.lock || {}).previewTagSaju) + "</span></div>";
   }
 
+  /* ---------- 잠금 카드 · PayPal 결제 영역 ---------- */
+  function payBoxHTML(scope) {
+    return '<div class="pp-box">' +
+      '<div class="pp-head"><b>' + esc(pt("payTitle")) + "</b><span>" + esc(CONFIG.priceText) + "</span></div>" +
+      '<p class="pp-sub">' + esc(pt("paySub", { n: CONFIG.accessDays })) + "</p>" +
+      '<div class="pp-host" id="pp-host-' + scope + '"><div class="pp-loading">' + esc(pt("loading")) + "</div></div>" +
+      '<div class="pp-note" id="pp-note-' + scope + '" role="status" aria-live="polite"></div>' +
+      '<p class="pp-fine">' + esc(pt("secure")) + "</p>" +
+      "</div>";
+  }
+
   function lockHTML(kind) {
     const L = PR().lock || {};
     const isSaju = kind === "saju";
-    const forSale = !!CONFIG.checkoutUrl;
-    const days = esc(String(CONFIG.accessDays));
+    const scope = isSaju ? "saju" : "tarot";
     const title = isSaju ? L.sajuTitle : L.tarotTitle;
     const desc = isSaju ? L.sajuDesc : L.tarotDesc;
     const y1 = new Date().getFullYear();
@@ -961,18 +788,13 @@
     const price = esc(CONFIG.priceText);
     return '<div class="pro-lock">' +
       '<div class="lock-ico">🔒</div>' +
-      "<h3>" + title + (forSale ? " — " + price : "") + "</h3>" +
-      (state.expired ? '<div class="pro-notice is-err" style="margin-bottom:12px"><span>⏳</span><span>' + esc(F(L.expired, { days: CONFIG.accessDays })) + "</span></div>" : "") +
+      "<h3>" + title + " — " + price + "</h3>" +
+      (state.expired ? '<div class="pro-notice is-err" style="margin-bottom:12px"><span>⏳</span><span>' + esc(pt("expired", { n: CONFIG.accessDays })) + "</span></div>" : "") +
       '<p class="lock-desc">' + desc + "</p>" +
       '<ul class="pro-feats">' + feats.map((f) => '<li><span class="tick">✦</span><span>' + F(f, { y1: y1, y2: y2 }) + "</span></li>").join("") + "</ul>" +
-      (forSale
-        ? '<div class="pro-price-row"><span class="pro-price">' + price + "<small>" + esc(PR().priceNote || CONFIG.priceNote || "") + "</small></span></div>" +
-          '<button class="pro-cta" type="button" data-pro-act="open">' + esc(F(L.cta, { price: CONFIG.priceText })) + "</button>" +
-          '<div class="pro-cta-line"><button class="pro-cta is-ghost" type="button" data-pro-act="key">' + esc(L.keyBtn) + "</button></div>"
-        : '<div class="pro-cta-line"><button class="pro-cta" type="button" data-pro-act="key">' + esc(L.keyBtnOnly) + "</button></div>") +
-      '<p class="pro-lockfoot">' +
-      (forSale ? esc(F(L.lockfootSale, { days: CONFIG.accessDays })) : esc(F(L.lockfootOnly, { days: CONFIG.accessDays }))) +
-      "</p>" +
+      '<div class="pro-price-row"><span class="pro-price">' + price + "<small>" + esc(CONFIG.priceNote || "") + "</small></span></div>" +
+      payBoxHTML(scope) +
+      '<p class="pro-lockfoot">' + esc(pt("lockFoot", { n: CONFIG.accessDays })) + "</p>" +
       "</div>";
   }
 
@@ -982,15 +804,14 @@
       return '<div class="pro-openbar is-preview"><span class="dot-live"></span><span>' + esc(L.preview) + "</span>" +
         '<button class="ob-btn" type="button" data-pro-act="preview-off">' + esc(L.off) + "</button></div>";
     }
-    const until = state.purch ? fmtDay(state.purch.expiresAt) : "";
-    return '<div class="pro-openbar"><span class="dot-live"></span><span>' +
-      esc(F(L.on, {
-        code: maskCode((state.purch && (state.purch.licenseKey || state.purch.code)) || ""),
-        until: until ? F(L.until, { date: until }) : ""
-      })) +
-      '</span><button class="ob-btn" type="button" data-pro-act="key">' + esc(L.change) + "</button></div>";
+    const rec = state.purch || {};
+    const until = rec.expiresAt ? fmtDay(rec.expiresAt) : "";
+    return '<div class="pro-openbar"><span class="dot-live"></span><span>' + esc(pt("openBar")) +
+      (rec.orderId ? ' · <code class="pp-oid">' + esc(rec.orderId) + "</code>" : "") +
+      (until ? " · " + esc(pt("untilLabel", { d: until })) : "") + "</span>" +
+      (rec.orderId ? '<button class="ob-btn" type="button" data-pro-act="copy">' + esc(pt("copy")) + "</button>" : "") +
+      "</div>";
   }
-
   function proHeader(kind) {
     const L = PR();
     return '<div class="pro-hd"><h2><span class="spark">✦</span>' + esc(kind === "saju" ? L.titleSaju : L.titleTarot) + '</h2><span class="pro-badge">' + esc(L.badge || "PRO") + "</span></div>";
@@ -1238,8 +1059,7 @@
       btn.addEventListener("click", function (e) {
         e.preventDefault();
         const act = btn.getAttribute("data-pro-act");
-        if (act === "open") openSheet(kind === "tarot" ? "tarot" : "saju");
-        else if (act === "key") openSheet("key");
+        if (act === "copy") copyOrderId();
         else if (act === "preview-on") {
           state.preview = true;
           rerender();
@@ -1277,6 +1097,7 @@
     }
     box.innerHTML = sajuProHTML(s);
     bindPro(box, "saju");
+    if (!isUnlocked()) mountPayPal("saju");
     animateMeters(box);
     sync();
   }
@@ -1296,6 +1117,7 @@
     }
     box.innerHTML = tarotProHTML(cards, extra, scores);
     bindPro(box, "tarot");
+    if (!isUnlocked()) mountPayPal("tarot");
     animateMeters(box);
     sync();
   }
@@ -1303,240 +1125,293 @@
   function rerender() {
     if (state.saju) attachSaju(state.saju);
     if (state.tarot) attachTarot(state.tarot.cards, state.tarot.scores, true);
-    if (state.sheetOpen) openSheet(state.sheetKind, state.sheetNotice);
   }
 
   /* =========================================================
-     결제 / 이용권 시트
+     PayPal Checkout (JavaScript SDK · 클라이언트 온리)
+     · Client ID는 공개 값이라 프론트엔드에 둔다. Secret key는 절대 넣지 않는다.
+     · createOrder($2.99 USD) → actions.order.capture()
+       → status === "COMPLETED" 이면 즉시 30일 이용권을 열고 Order ID를 남긴다.
+     · 취소·오류는 깨지지 않고 5개국어 안내 문구로 알려 준다.
      ========================================================= */
-  let modalEl = null;
 
-  // iframe 임베드에서는 position:fixed 가 iframe 맨 아래(부모 화면 밖)에 붙는다.
-  // 그래서 임베드일 때는 결제 버튼이 있던 자리에 시트를 띄운다.
-  let lastTriggerBottom = 0;
-  function embedMode() {
-    return !!(window.parent && window.parent !== window);
-  }
-  function trackTrigger(e) {
-    const t = e.target && e.target.closest
-      ? e.target.closest("[data-pro-act],[data-pro-pay],[data-pro-activate],[data-pro-close]")
-      : null;
-    if (!t) return;
-    const r = t.getBoundingClientRect();
-    lastTriggerBottom = Math.round(r.bottom + (window.pageYOffset || 0));
-  }
-
-  function buildSheet(kind, notice) {
-    const S = PR().sheet || {};
-    const isPay = kind === "pay";
-    const kindName = state.sheetKind === "saju" ? (PR().lock || {}).kindSaju : (PR().lock || {}).kindTarot;
-    const noLink = !CONFIG.checkoutUrl;
-    const days = esc(String(CONFIG.accessDays));
-    return '<div class="pm-bg" data-pro-close="1"></div>' +
-      '<div class="pm-sheet" role="dialog" aria-modal="true" aria-label="' + esc(S.dialogAria) + '">' +
-      '<div class="pm-grab"></div>' +
-      '<div class="pm-head"><h3>' + esc(isPay ? S.titlePay : S.titleKey) + "</h3>" +
-      '<button class="pm-x" type="button" data-pro-close="1" aria-label="' + esc(S.closeAria) + '">✕</button></div>' +
-      '<p class="pm-desc">' +
-      (isPay
-        ? esc(F(S.descPay, { kind: kindName, days: CONFIG.accessDays }))
-        : esc(F(S.descKey, { days: CONFIG.accessDays }))) +
-      "</p>" +
-
-      (isPay
-        ? '<div class="pro-box"><div class="bx-t"><b>' + esc(PR().productName || CONFIG.productName) + "</b><span>" + esc(CONFIG.priceText) + "</span></div>" +
-          "<p>" + esc(F(S.boxNote, { priceNote: PR().priceNote || CONFIG.priceNote || "" })) + "</p></div>"
-        : "") +
-
-      (notice ? '<div class="pro-notice ' + (notice.tone === "err" ? "is-err" : notice.tone === "ok" ? "is-ok" : "") + '" data-live="1">' +
-        "<span>" + (notice.tone === "err" ? "⚠️" : notice.tone === "ok" ? "✅" : "ℹ️") + "</span><span>" + esc(notice.msg) + "</span></div>" : "") +
-
-      (isPay
-        ? '<button class="pro-cta" type="button" data-pro-pay="1">' +
-          (noLink ? esc(S.payNoLink) : esc(F(S.payBtn, { price: CONFIG.priceText }))) + "</button>" +
-          (noLink ? '<div class="pro-notice" style="margin-top:10px"><span>🛠</span><span>' + esc(S.noLinkNotice) + "</span></div>" : "") +
-          '<hr class="pro-hr" />'
-        : "") +
-
-      '<div class="pro-form">' +
-      '<label for="pro-key">' + esc(S.label) + "</label>" +
-      '<input id="pro-key" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + esc(S.placeholder) + '" />' +
-      '<button class="pro-cta" type="button" data-pro-activate="1">' + esc(S.activate) + "</button>" +
-      "</div>" +
-      (CONFIG.portalUrl
-        ? '<p class="pro-fineprint" style="margin-top:2px"><a href="' + esc(CONFIG.portalUrl) + '" target="_blank" rel="noopener" style="color:#f0d9a8">' + esc(S.portal) + "</a></p>"
-        : "") +
-      '<p class="pro-fineprint">' + S.fine + "</p>" +
-      "</div>";
-  }
-
-  function openSheet(kind, notice) {
-    if (kind !== "key") state.sheetKind = kind === "tarot" ? "tarot" : kind === "saju" ? "saju" : state.sheetKind;
-    state.sheetOpen = true;
-    state.sheetNotice = notice || null;
-    if (!modalEl) return;
-    modalEl.innerHTML = buildSheet(kind === "key" ? "key" : "pay", notice);
-    if (embedMode()) {
-      const docH = (document.body && document.body.scrollHeight) || 0;
-      const top = docH > 700 ? Math.min(lastTriggerBottom, docH - 640) : lastTriggerBottom;
-      modalEl.style.top = Math.max(0, top) + "px";
-      modalEl.classList.add("is-anchored");
-    } else {
-      modalEl.style.top = "";
-      modalEl.classList.remove("is-anchored");
+  /* 결제 UI 문구 — 언어별 */
+  const PAY_TX = {
+    ko: {
+      payTitle: "PayPal로 결제하고 바로 열기",
+      paySub: "{n}일 이용권 · 결제가 끝나면 이 브라우저에서 바로 열려요",
+      loading: "PayPal 결제 버튼을 불러오는 중…",
+      sdkFail: "PayPal 결제 버튼을 불러오지 못했어요. 네트워크를 확인한 뒤 새로고침해 주세요.",
+      noRender: "이 브라우저에서는 PayPal 결제 버튼을 표시할 수 없어요. 다른 브라우저에서 열어 주세요.",
+      capturing: "결제를 확인하는 중이에요…",
+      opened: "결제가 완료됐어요 · 심화 리포트를 열었어요",
+      notCompleted: "결제가 아직 완료되지 않았어요(상태 {status}). 주문 ID {id} — PayPal 활동 내역에서 확인해 주세요.",
+      captureFail: "결제는 진행됐지만 확인에 실패했어요. PayPal 활동 내역의 주문 ID로 확인한 뒤 새로고침해 주세요.",
+      cancel: "결제를 취소했어요. 필요할 때 다시 눌러 주세요.",
+      error: "결제 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요.",
+      secure: "결제는 PayPal에서 안전하게 처리되고, 카드 정보는 이 사이트에 저장되지 않아요.",
+      lockFoot: "PayPal 계정이나 카드로 결제하면 {n}일 동안 이 브라우저에서 심화 리포트가 열려요. 주문 ID는 화면과 이 브라우저에 남아 결제 확인에 쓸 수 있어요.",
+      expired: "이용 기간({n}일)이 끝나 잠금 상태로 돌아갔어요. 다시 결제하면 바로 열려요.",
+      openBar: "심화 리포트 열림 · PayPal 결제",
+      orderIdLabel: "주문 ID",
+      untilLabel: "{d}까지",
+      copy: "주문 ID 복사",
+      copied: "주문 ID를 복사했어요"
+    },
+    en: {
+      payTitle: "Pay with PayPal to unlock",
+      paySub: "{n}-day pass · opens in this browser as soon as the payment completes",
+      loading: "Loading PayPal checkout…",
+      sdkFail: "Couldn't load the PayPal checkout button. Check your connection and refresh the page.",
+      noRender: "PayPal checkout can't be shown in this browser. Please open this page in another browser.",
+      capturing: "Confirming your payment…",
+      opened: "Payment complete · your deep report is open",
+      notCompleted: "The payment isn't complete yet (status: {status}). Order ID {id} — you can check it in your PayPal activity.",
+      captureFail: "The payment went through but confirmation failed. Check the order ID in your PayPal activity, then refresh the page.",
+      cancel: "Payment cancelled. You can try again whenever you like.",
+      error: "Something went wrong during checkout. Please try again in a moment.",
+      secure: "Payment is processed securely by PayPal. Card details are never stored on this site.",
+      lockFoot: "Pay with PayPal or a card and the deep report opens in this browser for {n} days. Your order ID stays on screen and in this browser so you can check the payment.",
+      expired: "Your {n}-day pass has ended and the report is locked again. Pay again to reopen it.",
+      openBar: "Deep report open · paid with PayPal",
+      orderIdLabel: "Order ID",
+      untilLabel: "until {d}",
+      copy: "Copy order ID",
+      copied: "Order ID copied"
+    },
+    ja: {
+      payTitle: "PayPalで支払ってすぐ開く",
+      paySub: "{n}日間パス · 決済が完了すると、このブラウザですぐに開きます",
+      loading: "PayPal決済ボタンを読み込んでいます…",
+      sdkFail: "PayPal決済ボタンを読み込めませんでした。通信状況を確認して再読み込みしてください。",
+      noRender: "このブラウザではPayPal決済ボタンを表示できません。別のブラウザで開いてください。",
+      capturing: "決済を確認しています…",
+      opened: "決済が完了しました · 深掘りレポートを開きました",
+      notCompleted: "決済がまだ完了していません（状態: {status}）。注文ID {id} — PayPalのアクティビティで確認してください。",
+      captureFail: "決済は行われましたが確認に失敗しました。PayPalのアクティビティで注文IDを確認し、再読み込みしてください。",
+      cancel: "決済をキャンセルしました。必要なときにまた押してください。",
+      error: "決済中に問題が発生しました。しばらくしてからもう一度お試しください。",
+      secure: "決済はPayPalで安全に処理され、カード情報がこのサイトに保存されることはありません。",
+      lockFoot: "PayPalアカウントまたはカードで支払うと、{n}日間このブラウザで深掘りレポートが開きます。注文IDは画面とこのブラウザに残るので、決済確認に使えます。",
+      expired: "利用期間（{n}日）が終わり、再びロックされました。もう一度支払うとすぐに開きます。",
+      openBar: "深掘りレポート表示中 · PayPal決済",
+      orderIdLabel: "注文ID",
+      untilLabel: "{d}まで",
+      copy: "注文IDをコピー",
+      copied: "注文IDをコピーしました"
+    },
+    es: {
+      payTitle: "Paga con PayPal y ábrelo al instante",
+      paySub: "Pase de {n} días · se abre en este navegador en cuanto se completa el pago",
+      loading: "Cargando el botón de pago de PayPal…",
+      sdkFail: "No se pudo cargar el botón de pago de PayPal. Revisa tu conexión y vuelve a cargar la página.",
+      noRender: "PayPal no se puede mostrar en este navegador. Abre esta página en otro navegador.",
+      capturing: "Confirmando el pago…",
+      opened: "Pago completado · tu informe profundo está abierto",
+      notCompleted: "El pago aún no está completo (estado: {status}). ID de pedido {id}: puedes comprobarlo en tu actividad de PayPal.",
+      captureFail: "El pago se realizó pero la confirmación falló. Revisa el ID de pedido en tu actividad de PayPal y vuelve a cargar la página.",
+      cancel: "Pago cancelado. Puedes intentarlo de nuevo cuando quieras.",
+      error: "Hubo un problema durante el pago. Inténtalo de nuevo en un momento.",
+      secure: "PayPal procesa el pago de forma segura. Los datos de tu tarjeta no se guardan en este sitio.",
+      lockFoot: "Paga con PayPal o tarjeta y el informe profundo se abre en este navegador durante {n} días. El ID de pedido queda en pantalla y en este navegador para que puedas comprobar el pago.",
+      expired: "Tu pase de {n} días ha terminado y el informe está bloqueado otra vez. Paga de nuevo para reabrirlo.",
+      openBar: "Informe profundo abierto · pagado con PayPal",
+      orderIdLabel: "ID de pedido",
+      untilLabel: "hasta {d}",
+      copy: "Copiar ID de pedido",
+      copied: "ID de pedido copiado"
+    },
+    zh: {
+      payTitle: "用 PayPal 付款，立即解锁",
+      paySub: "{n} 天访问权 · 付款完成后即可在此浏览器中打开",
+      loading: "正在加载 PayPal 付款按钮…",
+      sdkFail: "无法加载 PayPal 付款按钮。请检查网络后刷新页面。",
+      noRender: "此浏览器无法显示 PayPal 付款按钮。请换一个浏览器打开。",
+      capturing: "正在确认付款…",
+      opened: "付款完成 · 深度报告已打开",
+      notCompleted: "付款尚未完成（状态：{status}）。订单号 {id} — 可在 PayPal 交易记录中查看。",
+      captureFail: "款项已支付，但确认失败。请在 PayPal 交易记录中核对订单号后刷新页面。",
+      cancel: "已取消付款。需要时随时可以再试。",
+      error: "付款过程中出现问题。请稍后再试。",
+      secure: "付款由 PayPal 安全处理，银行卡信息不会保存在本站。",
+      lockFoot: "用 PayPal 账户或银行卡付款后，深度报告将在此浏览器中开放 {n} 天。订单号会显示在页面上并保存在此浏览器中，便于核对付款。",
+      expired: "{n} 天访问期已结束，报告重新上锁。再次付款即可打开。",
+      openBar: "深度报告已打开 · PayPal 付款",
+      orderIdLabel: "订单号",
+      untilLabel: "至 {d}",
+      copy: "复制订单号",
+      copied: "订单号已复制"
     }
-    modalEl.classList.add("on");
-    bindSheet();
-    sync();
-    const inp = modalEl.querySelector("#pro-key");
-    if (kind === "key" && inp) setTimeout(() => inp.focus(), 260);
-  }
+  };
 
-  function closeSheet() {
-    state.sheetOpen = false;
-    state.sheetNotice = null;
-    if (!modalEl) return;
-    modalEl.classList.remove("on");
-    modalEl.classList.remove("is-anchored");
-    modalEl.style.top = "";
-    modalEl.innerHTML = "";
-    sync();
+  function payLang() {
+    const I = window.I18N;
+    let l = "ko";
+    try {
+      l = (I && typeof I.lang === "function") ? I.lang() : (I && I.lang) || "ko";
+    } catch (e) {}
+    l = String(l || "ko").slice(0, 2).toLowerCase();
+    return PAY_TX[l] ? l : "en";
   }
-
-  function liveNotice(tone, msg) {
-    if (!modalEl) return;
-    let live = modalEl.querySelector(".pro-notice[data-live]");
-    if (!live) {
-      const form = modalEl.querySelector(".pro-form");
-      if (!form) return;
-      live = document.createElement("div");
-      live.setAttribute("data-live", "1");
-      form.insertBefore(live, form.firstChild);
-    }
-    live.className = "pro-notice" + (tone === "err" ? " is-err" : tone === "ok" ? " is-ok" : "");
-    live.innerHTML = "<span>" + (tone === "err" ? "⚠️" : tone === "ok" ? "✅" : "ℹ️") + "</span><span>" + esc(msg) + "</span>";
-    sync();
-  }
-
-  function bindSheet() {
-    const S = PR().sheet || {};
-    Array.prototype.forEach.call(modalEl.querySelectorAll("[data-pro-close]"), function (el) {
-      el.addEventListener("click", closeSheet);
+  function pt(key, vars) {
+    const pack = PAY_TX[payLang()] || PAY_TX.en;
+    const s = pack[key] != null ? pack[key] : (PAY_TX.ko[key] != null ? PAY_TX.ko[key] : key);
+    return String(s).replace(/\{(\w+)\}/g, function (m, k) {
+      return vars && vars[k] != null ? vars[k] : m;
     });
-
-    const pay = modalEl.querySelector("[data-pro-pay]");
-    if (pay)
-      pay.addEventListener("click", function () {
-        if (!CONFIG.checkoutUrl) {
-          const inp = modalEl.querySelector("#pro-key");
-          if (inp) inp.focus();
-          liveNotice("", T("pro.toast.noLinkSheet"));
-          toast(T("pro.toast.noLink"));
-          return;
-        }
-        startCheckout();
-      });
-
-    const act = modalEl.querySelector("[data-pro-activate]");
-    if (act)
-      act.addEventListener("click", async function () {
-        if (state.busy) return;
-        const inp = modalEl.querySelector("#pro-key");
-        const code = inp ? inp.value : "";
-        state.busy = true;
-        const label = act.textContent;
-        act.disabled = true;
-        act.textContent = S.activating;
-        let res;
-        try {
-          res = await verifyLicense(code);
-        } catch (e) {
-          res = { ok: false, msg: (PR().verify || {}).generic };
-        }
-        state.busy = false;
-        act.disabled = false;
-        act.textContent = label;
-        if (res.ok) {
-          if (res.rec) savePurchase(res.rec);
-          closeSheet();
-          rerender();
-          toast(T("pro.toast.opened"));
-        } else {
-          liveNotice("err", res.msg || (PR().verify || {}).generic);
-        }
-      });
-
-    const inp = modalEl.querySelector("#pro-key");
-    if (inp)
-      inp.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          const b = modalEl.querySelector("[data-pro-activate]");
-          if (b) b.click();
-        }
-      });
   }
 
-  // Polar Checkout Link 열기 (iframe 안에서는 새 탭)
-  function startCheckout() {
-    const url = CONFIG.checkoutUrl;
-    if (!url) return false;
-    const inFrame = !!(window.parent && window.parent !== window);
-    if (!inFrame) {
-      try { location.href = url; } catch (e) { window.top.location.href = url; }
-      return true;
-    }
-    // 임베드된 페이지에서는 Polar 결제창을 iframe 안에 띄울 수 없어 새 탭으로 연다.
-    try {
-      const a = document.createElement("a");
-      a.href = url;
-      a.target = "_blank";
-      a.rel = "noopener";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      return true;
-    } catch (e) {}
-    try { window.top.location.href = url; } catch (err) { location.href = url; }
-    return true;
+  /* ---------- SDK 로드 ---------- */
+  let ppSdk = null;
+  function paySdkUrl() {
+    if (CONFIG.sdkUrl) return CONFIG.sdkUrl;
+    return "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(CONFIG.clientId) +
+      "&currency=" + encodeURIComponent(CONFIG.currency || "USD") +
+      "&intent=" + encodeURIComponent(CONFIG.intent || "capture");
+  }
+  function loadPayPal() {
+    if (window.paypal && window.paypal.Buttons) return Promise.resolve(window.paypal);
+    if (ppSdk) return ppSdk;
+    ppSdk = new Promise(function (resolve, reject) {
+      const s = document.createElement("script");
+      s.src = paySdkUrl();
+      s.async = true;
+      s.onload = function () {
+        if (window.paypal && window.paypal.Buttons) resolve(window.paypal);
+        else reject(new Error("paypal-unavailable"));
+      };
+      s.onerror = function () { reject(new Error("paypal-sdk-error")); };
+      (document.head || document.documentElement).appendChild(s);
+    });
+    ppSdk.catch(function () { ppSdk = null; });
+    return ppSdk;
   }
 
-  // Polar 결제 후 돌아온 주소의 파라미터 처리
-  //   ?license_key=…  → 바로 검증 (Success URL에 넣어 두면 자동으로 열린다)
-  //   ?checkout_id=…  → 결제 세션 ID일 뿐 코드가 아니므로 코드 입력을 안내
-  async function checkReturnParams() {
-    let params;
-    try { params = new URLSearchParams(location.search); } catch (e) { return; }
-    const licKey = params.get("license_key") || params.get("licenseKey") || params.get("licensekey") || "";
-    const checkoutId = params.get("checkout_id") || params.get("checkoutId") || "";
-    if (!licKey && !checkoutId) return;
-
-    // 주소에서 값을 지워 새로고침 시 재검증/오작동을 막는다
-    try {
-      const u = new URL(location.href);
-      ["license_key", "licenseKey", "licensekey", "checkout_id", "checkoutId", "session_id"].forEach(function (k) {
-        u.searchParams.delete(k);
-      });
-      history.replaceState({}, "", u.pathname + u.search + u.hash);
-    } catch (e) {}
-
-    if (licKey) {
-      openSheet("key", { tone: "", msg: T("pro.toast.checking") });
-      const res = await verifyLicense(licKey);
-      if (res.ok) {
-        if (res.rec) savePurchase(res.rec);
-        closeSheet();
-        rerender();
-        toast(T("pro.toast.opened"));
-      } else {
-        liveNotice("err", res.msg);
-        const inp = modalEl && modalEl.querySelector("#pro-key");
-        if (inp) inp.value = licKey;
-      }
+  /* ---------- 안내 문구 ---------- */
+  function payNote(scope, tone, msg) {
+    const box = document.getElementById("pp-note-" + scope);
+    if (!box) return;
+    if (!msg) {
+      box.className = "pp-note";
+      box.innerHTML = "";
       return;
     }
+    box.className = "pp-note is-on" + (tone === "err" ? " is-err" : tone === "ok" ? " is-ok" : "");
+    box.innerHTML = '<span aria-hidden="true">' + (tone === "err" ? "⚠️" : tone === "ok" ? "✅" : "ℹ️") + "</span><span>" + esc(msg) + "</span>";
+    sync();
+  }
 
-    openSheet("key", { tone: "", msg: T("pro.toast.returned") });
+  function captureIdOf(details) {
+    try {
+      const pu = details.purchase_units && details.purchase_units[0];
+      const cap = pu && pu.payments && pu.payments.captures && pu.payments.captures[0];
+      return (cap && cap.id) || "";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  /* ---------- 버튼 렌더 + 결제 처리 ---------- */
+  function mountPayPal(scope) {
+    const host = document.getElementById("pp-host-" + scope);
+    if (!host) return;
+    host.innerHTML = '<div class="pp-loading">' + esc(pt("loading")) + "</div>";
+
+    loadPayPal().then(function (paypal) {
+      const live = document.getElementById("pp-host-" + scope);
+      if (!live) return; // 화면이 다시 그려졌으면 그쪽에서 새로 붙인다
+      live.innerHTML = "";
+
+      let btn;
+      try {
+        btn = paypal.Buttons({
+          style: { layout: "vertical", shape: "pill", color: "gold", label: "paypal", height: 48, tagline: false },
+          createOrder: function (data, actions) {
+            payNote(scope, "", "");
+            return actions.order.create({
+              intent: "CAPTURE",
+              application_context: {
+                brand_name: "ceptall",
+                shipping_preference: "NO_SHIPPING",
+                user_action: "PAY_NOW"
+              },
+              purchase_units: [{
+                description: CONFIG.itemDesc,
+                amount: { currency_code: CONFIG.currency, value: CONFIG.amount }
+              }]
+            });
+          },
+          onApprove: function (data, actions) {
+            payNote(scope, "", pt("capturing"));
+            return actions.order.capture().then(function (details) {
+              const st = (details && details.status) || "";
+              if (st !== "COMPLETED") {
+                payNote(scope, "err", pt("notCompleted", {
+                  status: st || "-",
+                  id: (details && details.id) || data.orderID || "-"
+                }));
+                return;
+              }
+              const at = new Date();
+              const rec = {
+                provider: "paypal",
+                orderId: details.id || data.orderID || "",
+                captureId: captureIdOf(details),
+                payerId: (details.payer && details.payer.payer_id) || "",
+                status: "COMPLETED",
+                amount: CONFIG.amount,
+                currency: CONFIG.currency,
+                product: CONFIG.productName,
+                at: at.toISOString(),
+                expiresAt: new Date(at.getTime() + Number(CONFIG.accessDays) * 86400000).toISOString()
+              };
+              savePurchase(rec);
+              rerender();
+              toast(pt("opened"));
+            }).catch(function () {
+              payNote(scope, "err", pt("captureFail"));
+            });
+          },
+          onCancel: function () {
+            payNote(scope, "", pt("cancel"));
+          },
+          onError: function () {
+            payNote(scope, "err", pt("error"));
+          }
+        });
+      } catch (e) {
+        payNote(scope, "err", pt("noRender"));
+        return;
+      }
+
+      if (btn && typeof btn.isEligible === "function") {
+        let ok = true;
+        try { ok = btn.isEligible(); } catch (e) { ok = false; }
+        if (!ok) {
+          payNote(scope, "err", pt("noRender"));
+          return;
+        }
+      }
+      const p = btn.render(live);
+      if (p && typeof p.catch === "function") {
+        p.catch(function () { payNote(scope, "err", pt("sdkFail")); });
+      }
+    }).catch(function () {
+      const live = document.getElementById("pp-host-" + scope);
+      if (live) live.innerHTML = '<div class="pp-note is-on is-err"><span aria-hidden="true">⚠️</span><span>' + esc(pt("sdkFail")) + "</span></div>";
+    });
+  }
+
+  function copyOrderId() {
+    const id = (state.purch && state.purch.orderId) || "";
+    if (!id) return;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(id).then(function () { toast(pt("copied")); }, function () { toast(id); });
+        return;
+      }
+    } catch (e) {}
+    toast(id);
   }
 
   /* =========================================================
@@ -1559,31 +1434,16 @@
       if (new URLSearchParams(location.search).get("lockdemo") === "1") state.purch = null;
     } catch (e) {}
 
-    // 기간제 검증 — 만료됐거나 Polar에서 granted가 아니면 잠금 화면으로 되돌린다
+    // 기간제 검증 — 저장된 만료 시각이 지났으면 잠금 화면으로 되돌린다
     if (state.purch) {
       const exp = recordExpiry(state.purch);
-      if (exp !== null && exp <= Date.now()) {
-        expirePurchase();
-        rerender();
-      } else {
-        revalidatePurchase().then(function () { rerender(); });
-      }
+      if (exp !== null && exp <= Date.now()) expirePurchase();
     }
-
-    modalEl = document.createElement("div");
-    modalEl.className = "pro-modal";
-    document.body.appendChild(modalEl);
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && modalEl && modalEl.classList.contains("on")) closeSheet();
-    });
-    document.addEventListener("click", trackTrigger, true);
 
     // ?preview=pro 안내
     if (state.preview) {
       document.documentElement.setAttribute("data-pro-preview", "1");
     }
-    // Polar 결제 후 ?license_key=... / ?checkout_id=... 로 돌아온 경우 처리
-    checkReturnParams();
   }
 
   /* 공개 API */
@@ -1591,7 +1451,6 @@
     attachSaju: attachSaju,
     attachTarot: attachTarot,
     isUnlocked: isUnlocked,
-    openSheet: openSheet,
     config: CONFIG,
     refresh: function () { rerender(); },
     preview: function () { state.preview = true; rerender(); },

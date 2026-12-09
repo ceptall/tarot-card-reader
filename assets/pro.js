@@ -792,7 +792,7 @@
       (state.expired ? '<div class="pro-notice is-err" style="margin-bottom:12px"><span>⏳</span><span>' + esc(pt("expired", { n: CONFIG.accessDays })) + "</span></div>" : "") +
       '<p class="lock-desc">' + desc + "</p>" +
       '<ul class="pro-feats">' + feats.map((f) => '<li><span class="tick">✦</span><span>' + F(f, { y1: y1, y2: y2 }) + "</span></li>").join("") + "</ul>" +
-      '<div class="pro-price-row"><span class="pro-price">' + price + "<small>" + esc(CONFIG.priceNote || "") + "</small></span></div>" +
+      '<div class="pro-price-row"><span class="pro-price">' + price + "<small>" + esc(PR().priceNote || CONFIG.priceNote || "") + "</small></span></div>" +
       payBoxHTML(scope) +
       '<p class="pro-lockfoot">' + esc(pt("lockFoot", { n: CONFIG.accessDays })) + "</p>" +
       "</div>";

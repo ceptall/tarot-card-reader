@@ -1497,11 +1497,7 @@
      부트
      ========================================================= */
   function previewFromUrl() {
-    try {
-      return new URLSearchParams(location.search).get(CONFIG.previewParam) === CONFIG.previewValue;
-    } catch (e) {
-      return false;
-    }
+    return false;
   }
 
   function init() {
@@ -1532,7 +1528,6 @@
     isUnlocked: isUnlocked,
     config: CONFIG,
     refresh: function () { rerender(); },
-    preview: function () { state.preview = true; rerender(); },
     lock: function () { state.preview = false; rerender(); }
   };
 

@@ -26,7 +26,7 @@ window.CEP_PACKS.en = {
   "tBtnAgain": "Draw again",
   "tNote": "Three cards are drawn at random from the 22 Major Arcana. Reversed cards can appear.",
   "tFoot1": "Tarot & Four Pillars",
-  "tFoot2": "For fun and reflection — not a basis for important decisions.",
+  "tFoot2": "For entertainment purposes only — enjoy and reflect, but don't base important decisions on it.",
   "sPill": "Four Pillars · today's fortune",
   "sH1": "Your Four Pillars and <em>today's energy</em>",
   "sLead": "Enter your birth date and time to get your four pillars (year, month, day, hour), element balance, day-master character and today's fortune.",
@@ -46,7 +46,7 @@ window.CEP_PACKS.en = {
   "namePh": "e.g. Lucky Kim",
   "sBtn": "Read my chart",
   "sFoot1": "The chart is calculated with lunar-javascript (a Korean calendar library): solar–lunar conversion and the four pillars.",
-  "sFoot2": "Results are for fun.",
+  "sFoot2": "Saju readings are for entertainment only.",
   "ceptLine": "From today's style to a meal idea, fortunes and personality tests — keep going at ceptall.co.kr.",
   "ceptHome": "ceptall home",
   "ceptCoupang": "Today's Coupang deals",
@@ -828,7 +828,7 @@ window.CEP_PACKS.en = {
     "place": "Space · objects"
    }
   },
-  "fineprintSaju": "The deep report is built on the chart calculated with lunar-javascript and a key-element summary from the eokbu (support-and-suppress) method. The same birth date can give a different cycle direction and starting point depending on birth time and gender. Results are for fun and reflection, not a basis for medical, investment or legal decisions.",
+  "fineprintSaju": "The deep report is built on the chart calculated with lunar-javascript and a key-element summary from the eokbu (support-and-suppress) method. The same birth date can give a different cycle direction and starting point depending on birth time and gender. Results are for fun and reflection, not a basis for medical, investment or legal decisions. This report is provided for entertainment purposes only and is not a basis for medical, investment or legal decisions.",
   "tarotDeep": {
    "sub": "Three cards spoke of today's flow; two more reveal <b>what is blocking it</b> and <b>where to move</b>. The extra two were drawn fresh so they don't repeat the first three.",
    "summaryHead": "Overall reading",
@@ -898,7 +898,7 @@ window.CEP_PACKS.en = {
    "fieldLove": "love and relationships",
    "fieldMoney": "money",
    "fieldWork": "work and study",
-   "fineprint": "The deep reading combines the keywords, orientation and area scores of the five cards. The same card reads differently with the cards beside it; results are for fun and reflection."
+   "fineprint": "The deep reading combines the keywords, orientation and area scores of the five cards. The same card reads differently with the cards beside it; results are for fun and reflection. This reading is provided for entertainment purposes only."
   },
   "lock": {
    "sajuTitle": "Open the full saju report",

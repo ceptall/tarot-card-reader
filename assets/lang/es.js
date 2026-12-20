@@ -26,7 +26,7 @@ window.CEP_PACKS.es = {
   "tBtnAgain": "Sacar otra vez",
   "tNote": "Se sacan tres cartas al azar de los 22 Arcanos Mayores. También pueden salir invertidas.",
   "tFoot1": "Tarot y Cuatro Pilares",
-  "tFoot2": "Para disfrutar y reflexionar, no es base para decisiones importantes.",
+  "tFoot2": "Este servicio tiene fines de ocio y entretenimiento. Disfruta y reflexiona, pero no lo uses como base para decisiones importantes.",
   "sPill": "Cuatro Pilares · fortuna de hoy",
   "sH1": "Tu carta y <em>la energía de hoy</em>",
   "sLead": "Introduce tu fecha y hora de nacimiento para ver tus cuatro pilares (año, mes, día y hora), el equilibrio de los elementos, tu carácter y la fortuna de hoy.",
@@ -46,7 +46,7 @@ window.CEP_PACKS.es = {
   "namePh": "ej. Lucky Kim",
   "sBtn": "Ver mi carta",
   "sFoot1": "La carta se calcula con lunar-javascript (biblioteca de calendario coreano): conversión solar-lunar y los cuatro pilares.",
-  "sFoot2": "El resultado es para divertirse.",
+  "sFoot2": "La lectura de saju es una adivinación con fines de ocio y entretenimiento.",
   "ceptLine": "Del estilo de hoy a una idea para comer, fortunas y tests de personalidad: sigue en ceptall.co.kr.",
   "ceptHome": "Ir a ceptall",
   "ceptCoupang": "Ofertas de Coupang de hoy",
@@ -828,7 +828,7 @@ window.CEP_PACKS.es = {
     "place": "Espacio · objetos"
    }
   },
-  "fineprintSaju": "El informe profundo se construye con la carta calculada con lunar-javascript y un resumen del elemento clave según el método eokbu (apoyar y suprimir). La misma fecha de nacimiento puede dar distinta dirección y punto de partida de los ciclos según la hora y el sexo. El resultado es para disfrutar y reflexionar, no es base para decisiones médicas, de inversión o legales.",
+  "fineprintSaju": "El informe profundo se construye con la carta calculada con lunar-javascript y un resumen del elemento clave según el método eokbu (apoyar y suprimir). La misma fecha de nacimiento puede dar distinta dirección y punto de partida de los ciclos según la hora y el sexo. El resultado es para disfrutar y reflexionar, no es base para decisiones médicas, de inversión o legales. Este informe se ofrece solo con fines de ocio y entretenimiento y no es base para decisiones médicas, de inversión o legales.",
   "tarotDeep": {
    "sub": "Tres cartas hablaron del flujo de hoy; dos más revelan <b>qué lo bloquea</b> y <b>hacia dónde moverte</b>. Las dos extra se sacaron nuevas para no repetir las tres primeras.",
    "summaryHead": "Lectura general",
@@ -898,7 +898,7 @@ window.CEP_PACKS.es = {
    "fieldLove": "el amor y las relaciones",
    "fieldMoney": "el dinero",
    "fieldWork": "el trabajo y el estudio",
-   "fineprint": "La lectura profunda combina las palabras clave, la orientación y las puntuaciones de área de las cinco cartas. La misma carta se lee distinto según las que la acompañan; el resultado es para disfrutar y reflexionar."
+   "fineprint": "La lectura profunda combina las palabras clave, la orientación y las puntuaciones de área de las cinco cartas. La misma carta se lee distinto según las que la acompañan; el resultado es para disfrutar y reflexionar. Esta lectura se ofrece solo con fines de ocio y entretenimiento."
   },
   "lock": {
    "sajuTitle": "Abrir el informe completo de saju",

@@ -26,7 +26,7 @@ window.CEP_PACKS.es = {
   "tBtnAgain": "Sacar otra vez",
   "tNote": "Se sacan tres cartas al azar de los 22 Arcanos Mayores. También pueden salir invertidas.",
   "tFoot1": "Tarot y Cuatro Pilares",
-  "tFoot2": "Este servicio tiene fines de ocio y entretenimiento. Disfruta y reflexiona, pero no lo uses como base para decisiones importantes.",
+  "tFoot2": "Para disfrutar y reflexionar, no es base para decisiones importantes.",
   "sPill": "Cuatro Pilares · fortuna de hoy",
   "sH1": "Tu carta y <em>la energía de hoy</em>",
   "sLead": "Introduce tu fecha y hora de nacimiento para ver tus cuatro pilares (año, mes, día y hora), el equilibrio de los elementos, tu carácter y la fortuna de hoy.",
@@ -46,7 +46,7 @@ window.CEP_PACKS.es = {
   "namePh": "ej. Lucky Kim",
   "sBtn": "Ver mi carta",
   "sFoot1": "La carta se calcula con lunar-javascript (biblioteca de calendario coreano): conversión solar-lunar y los cuatro pilares.",
-  "sFoot2": "La lectura de saju es una adivinación con fines de ocio y entretenimiento.",
+  "sFoot2": "El resultado es para divertirse.",
   "ceptLine": "Del estilo de hoy a una idea para comer, fortunas y tests de personalidad: sigue en ceptall.co.kr.",
   "ceptHome": "Ir a ceptall",
   "ceptCoupang": "Ofertas de Coupang de hoy",
@@ -828,7 +828,7 @@ window.CEP_PACKS.es = {
     "place": "Espacio · objetos"
    }
   },
-  "fineprintSaju": "El informe profundo se construye con la carta calculada con lunar-javascript y un resumen del elemento clave según el método eokbu (apoyar y suprimir). La misma fecha de nacimiento puede dar distinta dirección y punto de partida de los ciclos según la hora y el sexo. El resultado es para disfrutar y reflexionar, no es base para decisiones médicas, de inversión o legales. Este informe se ofrece solo con fines de ocio y entretenimiento y no es base para decisiones médicas, de inversión o legales.",
+  "fineprintSaju": "El informe profundo se construye con la carta calculada con lunar-javascript y un resumen del elemento clave según el método eokbu (apoyar y suprimir). La misma fecha de nacimiento puede dar distinta dirección y punto de partida de los ciclos según la hora y el sexo. El resultado es para disfrutar y reflexionar, no es base para decisiones médicas, de inversión o legales.",
   "tarotDeep": {
    "sub": "Tres cartas hablaron del flujo de hoy; dos más revelan <b>qué lo bloquea</b> y <b>hacia dónde moverte</b>. Las dos extra se sacaron nuevas para no repetir las tres primeras.",
    "summaryHead": "Lectura general",
@@ -898,7 +898,7 @@ window.CEP_PACKS.es = {
    "fieldLove": "el amor y las relaciones",
    "fieldMoney": "el dinero",
    "fieldWork": "el trabajo y el estudio",
-   "fineprint": "La lectura profunda combina las palabras clave, la orientación y las puntuaciones de área de las cinco cartas. La misma carta se lee distinto según las que la acompañan; el resultado es para disfrutar y reflexionar. Esta lectura se ofrece solo con fines de ocio y entretenimiento."
+   "fineprint": "La lectura profunda combina las palabras clave, la orientación y las puntuaciones de área de las cinco cartas. La misma carta se lee distinto según las que la acompañan; el resultado es para disfrutar y reflexionar."
   },
   "lock": {
    "sajuTitle": "Abrir el informe completo de saju",
@@ -923,8 +923,8 @@ window.CEP_PACKS.es = {
    "keyBtnOnly": "Introducir una clave para abrir",
    "lockfootSale": "Es un pase de {days} días. Una compra abre los informes profundos de tarot y saju; introduce la clave que emite Polar y queda guardada en este navegador {days} días.",
    "lockfootOnly": "Con una clave puedes abrir los informes profundos. Al introducirla queda guardada en este navegador {days} días.",
-   "previewTagSaju": "🔒 El informe profundo se abre justo después del pago",
-   "previewTagTarot": "🔒 Las dos cartas extra y el consejo se abren justo después del pago",
+   "previewTagSaju": "🔒 El informe profundo se abre tras comprobar una clave",
+   "previewTagTarot": "🔒 Las dos cartas extra y el consejo se abren tras comprobar una clave",
    "kindSaju": "informe profundo de saju",
    "kindTarot": "lectura profunda de tarot"
   },
@@ -982,7 +982,229 @@ window.CEP_PACKS.es = {
   "yearTag": "{lv} {score}",
   "posZhi": "{pos} · {zhi}",
   "chongListSep": ", ",
-  "ageRange": "{a}–{b} años"
+  "ageRange": "{a}–{b} años",
+  "tarotDeep2": {
+   "cardTitle": "Lectura profunda carta por carta",
+   "cardSub": "Tus cinco cartas leídas con su posición y su dirección.",
+   "posMind": "Dónde está tu corazón ahora",
+   "posFlow": "El flujo que viene",
+   "posLast": "A dónde lleva",
+   "posObst": "Obstáculo central",
+   "posAdv": "Consejo oculto",
+   "revHint": "Lectura invertida — {hint}",
+   "timingLine": "Momento — {timing}",
+   "fieldTitle": "Lectura detallada por área",
+   "fieldSub": "Amor, dinero, trabajo y salud leídos por separado.",
+   "fLove": "Amor y relaciones",
+   "fMoney": "Dinero",
+   "fWork": "Trabajo · estudio",
+   "fHealth": "Salud",
+   "fieldLead": "La carta que más pesa es {name}{rev} — {text}",
+   "fieldObst": "La carta obstáculo ({name}) dice esto aquí: {text}",
+   "fieldAdv": "Lo que ofrece la carta consejo ({name}): {text}",
+   "fieldAct": "Acción de hoy — {act}",
+   "fieldAvoidLow": "Esta es tu área más débil. No empieces nada nuevo; sigue solo lo que ya está en marcha.",
+   "fieldAvoidGen": "Evita — {avoid}",
+   "fieldMeter": "Índice de energía",
+   "periodTitle": "Flujo por momentos",
+   "periodSub": "Ahora → en 2 semanas → en un mes",
+   "periodNow": "Ahora",
+   "periodSoon": "En 2 semanas",
+   "periodMonth": "En un mes",
+   "periodSoonBody": "{general} Pista de momento: {timing}.",
+   "periodMonthBody": "{general} Intenta cerrarlo hacia {timing}.",
+   "avoidTitle": "Decisiones a evitar y puntos de suerte",
+   "avoidWorst": "Tu área más débil es {field} ({score}). Ahí no empieces nada nuevo; mantén solo lo que ya avanza.",
+   "avoidObst": "Lo que bloquea la carta obstáculo — {text}",
+   "avoidRev": "Lo que advierte {name} invertida — {hint}",
+   "avoidRevNone": "No hay cartas invertidas, así que hay pocos obstáculos esta semana. Solo no te apresures.",
+   "luckyTitle": "Puntos de suerte",
+   "luckyCard": "Punto de suerte de la carta consejo {name} — {luck}",
+   "luckyTime": "Momento {timing} · buena hora {when} · dirección {where}",
+   "luckyAct": "Acción de suerte de hoy — {act}",
+   "gHealth": "🌿 Salud"
+  },
+  "sajuDeep2": {
+   "dayTitle": "Análisis a fondo del día maestro · {gan}",
+   "daySub": "Tu fibra innata",
+   "dayCoreLabel": "Naturaleza central",
+   "dayShadowLabel": "Sombra",
+   "dayWorkLabel": "En el trabajo",
+   "dayLoveLabel": "En el amor",
+   "dayStrength": "La energía de esta carta es {strength}. {lead}",
+   "sibgTitle": "Tu carácter a través de los Diez Dioses",
+   "sibgSub": "La disposición de tu energía innata",
+   "sibgLead": "Al contar los Diez Dioses de tu carta, el más fuerte es {top}.",
+   "sibgTop": "Energía más fuerte — {grp}",
+   "sibgStrong": "Cuando sobra: {text}",
+   "sibgLack": "Cuando falta: {text}",
+   "sibgWork": "Dirección de trabajo: {text}",
+   "tgLead": "Lectura en una línea de tus Diez Dioses destacados",
+   "countUnit": "",
+   "weakTitle": "Equilibrio de los cinco elementos — lo que falta",
+   "weakLead": "Tu energía más débil es {el}, solo el {pct}%. {text}",
+   "strengthTitle": "Guía de suerte a tu medida",
+   "strengthSub": "Fuerte · equilibrada · débil",
+   "strengthActs": "Prueba esto",
+   "strengthAvoid": "Cuidado con — {avoid}",
+   "yongDeepTitle": "Cómo usar tu elemento clave y el de cautela",
+   "yongDeepLead": "La llave de tu carta es {yong}, el elemento que la ayuda es {hui} y el que hay que vigilar es {gi}.",
+   "yongHit": "Elemento clave {yong} — añade más de él a tu día a día y lo trabado se abre.",
+   "huiHit": "Elemento auxiliar {hui} — apoya al clave y suma fuerza en los momentos decisivos.",
+   "giHit": "Elemento de cautela {gi} — los días en que se fortalece, deja las grandes decisiones y gastos para mañana.",
+   "giManage": "Manejo de cautela — {avoid}",
+   "yearSec3": "Flujo anual · {y1} / {y2} / {y3}"
+  },
+  "dayGanDeep": {
+   "甲": {
+    "title": "La fibra de un árbol alto que crece recto",
+    "core": "Fijas una dirección y avanzas recto con impulso y lealtad. La gente te sigue.",
+    "shadow": "No querer doblarte se ve como terquedad, y te cuesta parar aunque el rumbo esté mal.",
+    "work": "Marcar el panorama grande y guiar a personas — planificación, gestión general, desarrollo de negocio, educación.",
+    "love": "Tiendes a llevar la iniciativa; dura más cuando tu pareja puede marcar su ritmo."
+   },
+   "乙": {
+    "title": "La fibra de una enredadera flexible",
+    "core": "Sobrevives doblándote con suavidad. Tienes un don para conectar personas.",
+    "shadow": "Fuerte por dentro pero blanda por fuera, te malinterpretan como indecisa.",
+    "work": "Conectar y coordinar — ventas, consejería, planificación, servicio, mediación.",
+    "love": "Para no agotarte adaptándote, di primero lo que quieres."
+   },
+   "丙": {
+    "title": "La fibra del sol de mediodía",
+    "core": "Luminosa y llena de energía; muestras lo que sientes e iluminas el lugar.",
+    "shadow": "Los ánimos oscilan y, cuando la emoción manda, tus palabras se vuelven duras y cansan a los demás.",
+    "work": "Ponerse delante de la gente — presentar, ventas, transmisión, marketing, docencia.",
+    "love": "Tu expresión es muy cálida; cuida el ritmo del otro y dura."
+   },
+   "丁": {
+    "title": "La fibra de una vela que arde largo y suave",
+    "core": "Entregas el corazón a fondo a una persona y lees el ambiente con gran sensibilidad.",
+    "shadow": "Necesitas tiempo a solas para recargar; sin él llega el agotamiento.",
+    "work": "Crear atmósfera y concentración — diseño, contenido, consejería, investigación, educación.",
+    "love": "Profundo y duradero; por eso di pronto lo que duele en vez de guardarlo."
+   },
+   "戊": {
+    "title": "La fibra de una gran montaña",
+    "core": "Firme y fiable. No te tambaleas fácil y terminas lo que asumes.",
+    "shadow": "Preferir la estabilidad al cambio hace que decidas lento ante las oportunidades.",
+    "work": "Proteger organizaciones y sistemas — operaciones, administración, inmobiliaria, contabilidad, función pública.",
+    "love": "Cuidas en silencio aunque parezcas brusca. Decirlo en voz alta abre la relación."
+   },
+   "己": {
+    "title": "La fibra de tierra fértil que cría personas",
+    "core": "Talento para criar y cuidar personas, con flexibilidad y sentido práctico a la vez.",
+    "shadow": "No muestras lo que sientes, así que los demás andan a ciegas.",
+    "work": "Cuidar y cultivar — educación, RR. HH., consejería, cocina, bienestar, agricultura.",
+    "love": "Tu cuidado es profundo. Practica también recibir."
+   },
+   "庚": {
+    "title": "La fibra de una gran hoja que decide rápido",
+    "core": "Decisiones rápidas y gran empuje. No toleras lo incorrecto y cierras con limpieza.",
+    "shadow": "Palabras directas traen malentendidos y un corte duro deja heridas.",
+    "work": "Donde se necesita decidir y empujar — ventas, legal, desarrollo, reestructuración, dirección de campo.",
+    "love": "No das rodeos. Añade una línea de empatía antes de la conclusión y todo se suaviza."
+   },
+   "辛": {
+    "title": "La fibra de una gema que brilla fino",
+    "core": "Sentidos finos y exigencia estética alta. Tu gusto es claramente tuyo.",
+    "shadow": "Blanda por fuera pero orgullosa por dentro, guardas las heridas mucho tiempo y te cuesta decirlas.",
+    "work": "Tratar el acabado y la sensibilidad — diseño, edición, branding, finanzas, trabajo de precisión.",
+    "love": "Exigente como eres de fina. Di la expectativa en voz alta y el daño se reduce."
+   },
+   "壬": {
+    "title": "La fibra de un gran río",
+    "core": "Mente amplia y generosa. Te adaptas a donde fluyes y absorbes rápido.",
+    "shadow": "Seguir la corriente dispersa tus metas y tus límites pueden parecer difusos.",
+    "work": "Tratar gente e información a lo ancho — comercio, planificación, medios, logística, diplomacia, negocio.",
+    "love": "Tu abrazo es amplio, pero tu pareja se calma cuando también muestras tu corazón."
+   },
+   "癸": {
+    "title": "La fibra de una llovizna silenciosa",
+    "core": "Delicada y de intuición fina. Recuerdas mucho tiempo las cosas pequeñas y lees bien los corazones.",
+    "shadow": "Demasiados pensamientos frenan la acción y te tragas el dolor.",
+    "work": "Donde se necesitan observación y cuidado — investigación, consejería, planificación, educación, médico, contenido.",
+    "love": "Lees primero el ánimo del otro. Asegúrate de decir también el tuyo."
+   }
+  },
+  "sibgDeep": {
+   "비겁": {
+    "when": "Ganas fuerza empujando bajo tu propio nombre. Unir manos con iguales agranda el trabajo y no cedes ante la competencia.",
+    "lack": "Se debilitan tu criterio y tu voz propia y te dejas arrastrar. Di claro lo tuyo y dónde está el límite.",
+    "work": "Construir tu propia experiencia — emprender, profesiones, ventas, planificación: sitios con tu nombre encima."
+   },
+   "식상": {
+    "when": "Las ganas de expresar y crear desbordan. Palabras, escritura, contenido y planificación dan fruto rápido.",
+    "lack": "Los pensamientos no salen en palabras y te tragas la frustración. Practicar hablar y escribir es tu medicina.",
+    "work": "Crear y expresar — contenido, diseño, ventas, educación, arte: donde el resultado se ve en palabras o manos."
+   },
+   "재성": {
+    "when": "Gran sentido del dinero y de la realidad. Conviertes oportunidades en resultados y eres fuerte en tratos y contratos.",
+    "lack": "El dinero no se acumula y los planes se dispersan sin agarre de la realidad. Hazte amiga de los números.",
+    "work": "Manejar dinero y tratos — ventas, gestión, distribución, finanzas, MD: donde el resultado se ve en números."
+   },
+   "관성": {
+    "when": "Ganas responsabilidad y posición. Creces rápido dentro de procedimientos formales y organizaciones.",
+    "lack": "Quieres salir de reglas y deberes, y el terreno estable tiembla. Pon plazos para sostenerte.",
+    "work": "Ganar poder dentro de sistemas — gerencia, empresa pública, función pública, finanzas, legal: cargos con rango y credenciales."
+   },
+   "인성": {
+    "when": "El poder de aprender y llenarte es grande. Credenciales, documentos y ayuda de la gente son la base de tu habilidad.",
+    "lack": "Pedir ayuda o aprender te resulta incómodo y te agotas haciendo todo sola. Pon estudio y descanso en la agenda.",
+    "work": "Aprender y enseñar — educación, investigación, consejería, planificación, médico: donde las credenciales y la experiencia son tu arma."
+   }
+  },
+  "tgLine": {
+   "비견": "Criterio propio e independencia. Ganas fuerza en trabajos que empiezas con tu nombre.",
+   "겁재": "Competencia y empuje. Agranda el tablero, pero vigila que el gasto crezca con él.",
+   "식신": "Expresión tranquila y constancia. La suerte llega con el trabajo que produces sin pausa.",
+   "상관": "Expresión ingeniosa y rebeldía. Si evitas que las palabras se adelanten, es un gran talento.",
+   "편재": "Sentido para mover dinero grande y trato social. Cazas oportunidades en tratos y ventas.",
+   "정재": "Sentido práctico para ahorrar con constancia. Ingreso estable y diligencia son tus armas.",
+   "편관": "Carisma que vence la presión. Tu valía se ve en posiciones difíciles.",
+   "정관": "Responsabilidad y honor. Construyes confianza en organizaciones y puestos.",
+   "편인": "Intuición y foco intenso en el estudio. Talento para cavar hondo un solo pozo.",
+   "정인": "Aprendizaje y protección. La ayuda de madre, maestro y organización es tu base."
+  },
+  "weak": {
+   "wood": "Ojos y músculos tensos, fatiga visual, decisiones lentas",
+   "fire": "Manos y pies fríos, poca motivación, expresión apagada",
+   "earth": "Digestión débil, estómago inquieto, centro inestable",
+   "metal": "Piel seca, decisiones dudosas, respiración superficial",
+   "water": "Lumbares y rodillas frías, cabeza pesada, sueño ligero"
+  },
+  "strengthGuide": {
+   "strong": {
+    "title": "Carta fuerte — suerte restando",
+    "lead": "Tu carta rebosa fuerza. La suerte se abre cuando la gastas hacia fuera y restas en vez de llenar.",
+    "acts": [
+     "Gasta energía hacia fuera con ejercicio y actividad",
+     "Comparte tu fuerza con expresión, creación o donación",
+     "Una vez al mes, revisa gastos y agenda para 'sacar cosas'"
+    ],
+    "avoid": "Exceso de trabajo que queme más energía y peleas de orgullo"
+   },
+   "balanced": {
+    "title": "Carta equilibrada — suerte circulando parejo",
+    "lead": "Una carta bien equilibrada. Llena un poco el lado que falta y el flujo durará.",
+    "acts": [
+     "Mantén estable tu ritmo diario",
+     "Ten cerca el color, la comida y el espacio de tu elemento más débil",
+     "Pon un plazo y decide dentro de él"
+    ],
+    "avoid": "Una vida desequilibrada y gastar todo en una sola cosa"
+   },
+   "weak": {
+    "title": "Carta débil — suerte llenando",
+    "lead": "Una carta delicada. La suerte sube cuando te llenas de aprendizaje, gente y descanso.",
+    "acts": [
+     "Pon primero sueño y descanso en la agenda",
+     "Elige a una persona a la que puedas pedir ayuda",
+     "Invierte con constancia en aprendizaje, credenciales y estudio"
+    ],
+    "avoid": "Cargarlo todo sola, expansión temeraria y exceso de trabajo"
+   }
+  }
  },
  "cards": {
   "fool": {
@@ -996,14 +1218,21 @@ window.CEP_PACKS.es = {
     "general": "Nada está decidido todavía, así que todo puede pasar. Un pequeño acto de valor abre la puerta a un gran cambio.",
     "love": "El cosquilleo se mueve primero. Puedes acercarte sin calcular.",
     "money": "Gasta ligero y planta una semilla para un ingreso nuevo.",
-    "work": "Bueno para un proyecto nuevo o un primer intento. No esperes a la perfección."
+    "work": "Bueno para un proyecto nuevo o un primer intento. No esperes a la perfección.",
+    "health": "El movimiento ligero es tu medicina hoy. Camina 10 minutos por una calle desconocida."
    },
    "rev": {
     "general": "Salir sin preparación te hace tropezar. Hoy puedes esperar un paso.",
     "love": "Un corazón acelerado puede hacerte perder a la otra persona. Baja un poco el ritmo.",
     "money": "Cuidado con las compras impulsivas. Deja el carrito para mañana.",
-    "work": "Empezar sin plan significa rehacer el trabajo."
-   }
+    "work": "Empezar sin plan significa rehacer el trabajo.",
+    "health": "Un impulso sin preparación acaba en tirón. Empieza con calentamiento."
+   },
+   "advice": "No esperes a la perfección: da hoy el primer paso más pequeño.",
+   "obstacle": "Precipitarse sin preparación",
+   "hint": "Escribe el plan en tres líneas y muévete.",
+   "timing": "en 3 días",
+   "luck": "Amarillo · número 1 · un cuaderno nuevo"
   },
   "magician": {
    "name": "El Mago",
@@ -1016,14 +1245,21 @@ window.CEP_PACKS.es = {
     "general": "Ya tienes los materiales. Palabras y acción pueden construir lo que deseas hoy.",
     "love": "Quien da el primer paso lleva ventaja. La expresión mueve la relación.",
     "money": "Las ideas se convierten en dinero hoy. Eres fuerte negociando y proponiendo.",
-    "work": "La ejecución brilla. Empieza ahora la tarea aplazada y llegan los resultados."
+    "work": "La ejecución brilla. Empieza ahora la tarea aplazada y llegan los resultados.",
+    "health": "Hoy la concentración es alta. Si trabajas mucho con las manos, suelta cuello y hombros."
    },
    "rev": {
     "general": "Prometer más de lo que puedes cuesta confianza. Promete solo lo que harás.",
     "love": "La honestidad funciona mejor que las palabras pulidas.",
     "money": "Revisa dos veces una oferta exagerada.",
-    "work": "El exceso de confianza deja huecos. Empieza por revisar."
-   }
+    "work": "El exceso de confianza deja huecos. Empieza por revisar.",
+    "health": "La confianza excesiva trae sobrecarga. Haz una cosa a la vez."
+   },
+   "advice": "Promete solo lo que puedes hacer y termina una cosa para demostrarlo.",
+   "obstacle": "Un plan grandilocuente sin acción detrás",
+   "hint": "Muestra un resultado en vez de solo afirmarlo.",
+   "timing": "en 1–2 días",
+   "luck": "Rojo · número 2 · lleva tu herramienta de siempre"
   },
   "priestess": {
    "name": "La Sacerdotisa",
@@ -1036,14 +1272,21 @@ window.CEP_PACKS.es = {
     "general": "Hoy lo que sientes es más exacto que las palabras. La respuesta aparece cuando no te apresuras.",
     "love": "Hay un sentimiento que aún no has dicho. No presiones el silencio del otro.",
     "money": "Duerme las grandes decisiones. Muévete cuando tengas certeza.",
-    "work": "Estás reuniendo información en silencio. Prepara más que mostrar."
+    "work": "Estás reuniendo información en silencio. Prepara más que mostrar.",
+    "health": "El ritmo de sueño importa. Reduce la cafeína tarde y acuéstate temprano."
    },
    "rev": {
     "general": "Demasiados pensamientos nublan tu juicio. Confía en lo que tu cuerpo ya sabe.",
     "love": "¿Estás escribiendo una historia tú solo? Comprueba antes de creerla.",
     "money": "Puede haber condiciones ocultas. Lee el contrato otra vez.",
-    "work": "No dejes pasar una instrucción vaga. Pregunta."
-   }
+    "work": "No dejes pasar una instrucción vaga. Pregunta.",
+    "health": "Tantos pensamientos pueden quitarte el sueño. Escribe 10 minutos antes de dormir."
+   },
+   "advice": "Deja reposar las grandes decisiones un día más; muévete cuando sientas certeza.",
+   "obstacle": "Suposiciones que alimentas en silencio",
+   "hint": "Pregunta directamente una vez para confirmar.",
+   "timing": "en un mes",
+   "luck": "Morado · número 3 · una librería o biblioteca tranquila"
   },
   "empress": {
    "name": "La Emperatriz",
@@ -1056,14 +1299,21 @@ window.CEP_PACKS.es = {
     "general": "La energía está llena hoy. Comer, crear y compartir trae buena suerte.",
     "love": "La calidez llega tal cual al otro. No te contengas.",
     "money": "Lo que gastas vuelve. Gastar en ti está bien.",
-    "work": "Tu papel cuidando al equipo brilla y llegan los resultados."
+    "work": "Tu papel cuidando al equipo brilla y llegan los resultados.",
+    "health": "Comer y descansar bien es tu salud. Disfruta de productos de temporada."
    },
    "rev": {
     "general": "Cuidas a todos menos a ti. Hoy llénate primero.",
     "love": "Demasiado cuidado se vuelve carga. Mantén algo de distancia.",
     "money": "El gasto emocional crece. Cierra la cartera un momento.",
-    "work": "No lo cargues todo solo. Compártelo para que dure."
-   }
+    "work": "No lo cargues todo solo. Compártelo para que dure.",
+    "health": "Estás agotada de cuidar a otros. Hoy date de comer y dormir primero a ti."
+   },
+   "advice": "Cuanto cuidas a los demás, dale hoy a ti una buena comida.",
+   "obstacle": "Cuidar de más y gasto emocional",
+   "hint": "Mantén una distancia sana: di 'no' una vez al día.",
+   "timing": "esta semana",
+   "luck": "Verde · número 4 · una sola flor"
   },
   "emperor": {
    "name": "El Emperador",
@@ -1076,14 +1326,21 @@ window.CEP_PACKS.es = {
     "general": "Pon un estándar y las cosas se aflojan. Hoy los planes y las reglas dan tranquilidad.",
     "love": "La firmeza es atractiva. Deja la terquedad a un lado un momento.",
     "money": "Buen día para ordenar gastos. Solo revisar los fijos ya vale la pena.",
-    "work": "Es hora de decidir. No lo aplaces; una decisión ayuda."
+    "work": "Es hora de decidir. No lo aplaces; una decisión ayuda.",
+    "health": "Comidas y sueño regulares son tu medicina. Pon las horas y cúmplelas."
    },
    "rev": {
     "general": "Querer controlar aleja a la gente. Afloja la mano.",
     "love": "Sostener solo tu manera bloquea la conversación.",
     "money": "Expandirse con fuerza es riesgoso. Ahora proteger es ganancia.",
-    "work": "Es probable la fricción con un superior. Suaviza el tono."
-   }
+    "work": "Es probable la fricción con un superior. Suaviza el tono.",
+    "health": "La tensión se acumula en hombros y cuello. Haz estiramientos para soltarla."
+   },
+   "advice": "Decide hoy una elección pospuesta y suelta el resto.",
+   "obstacle": "Controlar y tener criterios rígidos",
+   "hint": "Aparta un poco tu manera y escucha una vez al otro.",
+   "timing": "en una semana",
+   "luck": "Azul marino · número 5 · ordena la mesa y los papeles"
   },
   "hierophant": {
    "name": "El Hierofante",
@@ -1096,14 +1353,21 @@ window.CEP_PACKS.es = {
     "general": "El consejo de alguien te fortalece hoy. Invertir en aprender es bueno.",
     "love": "El enfoque convencional funciona ahora. Dilo con claridad y sinceridad.",
     "money": "Los métodos probados son la respuesta. Aplaza los experimentos.",
-    "work": "Un senior o mentor tiene la pista. Pregunta."
+    "work": "Un senior o mentor tiene la pista. Pregunta.",
+    "health": "Los hábitos probados son la respuesta. Duerme y levántate a horas fijas."
    },
    "rev": {
     "general": "Las reglas rígidas agobian. Busca tu propia manera.",
     "love": "Tu ritmo importa más que el estándar de los demás.",
     "money": "Seguir a la multitud te cuesta dinero.",
-    "work": "Recorta los trámites que solo guardan la forma."
-   }
+    "work": "Recorta los trámites que solo guardan la forma.",
+    "health": "Si la rutina te aprieta, cambia tu ruta de paseo."
+   },
+   "advice": "Pregunta hoy una vez a un mayor o mentor de confianza.",
+   "obstacle": "Trámites vacíos y los criterios de otros",
+   "hint": "Vuelve a fijar el criterio al ritmo de ustedes dos.",
+   "timing": "en 2 semanas",
+   "luck": "Azul celeste · número 6 · una biblioteca o aula"
   },
   "lovers": {
    "name": "Los Enamorados",
@@ -1116,14 +1380,21 @@ window.CEP_PACKS.es = {
     "general": "Llega un momento de entendimiento. Deja que el corazón elija.",
     "love": "Un vínculo se profundiza. Bueno para declararte o dar un paso.",
     "money": "Elegir juntos compensa. Hagan un plan compartido.",
-    "work": "La colaboración va bien. Dos pueden ser más rápidos que uno."
+    "work": "La colaboración va bien. Dos pueden ser más rápidos que uno.",
+    "health": "Caminar juntos mejora el ánimo. Da un paseo de 20 minutos con alguien."
    },
    "rev": {
     "general": "Estás aplazando una elección. Aplazar también es elegir.",
     "love": "Sientes una diferencia de temperatura. Hace falta una charla honesta.",
     "money": "Los gastos compartidos causan malentendidos. Aclárenlo primero.",
-    "work": "Los roles superpuestos crean fricción. Pongan límites."
-   }
+    "work": "Los roles superpuestos crean fricción. Pongan límites.",
+    "health": "La diferencia de temperatura en la relación se vuelve tensión corporal. Di una frase sincera."
+   },
+   "advice": "No pospongas la elección: di en voz alta hacia dónde va tu corazón.",
+   "obstacle": "Indecisión y diferencia de temperatura",
+   "hint": "Habla con sinceridad una vez y decide.",
+   "timing": "en una semana",
+   "luck": "Rosa · número 7 · un paseo con alguien que te gusta"
   },
   "chariot": {
    "name": "El Carro",
@@ -1136,14 +1407,21 @@ window.CEP_PACKS.es = {
     "general": "Hoy gana la velocidad. Sostén una meta y el camino se abre.",
     "love": "Dar el primer paso trae avance. No lo dejes desvanecer.",
     "money": "Lo que has empujado da fruto. No perderás en una negociación.",
-    "work": "La concentración trae resultados. Termina una cosa hoy."
+    "work": "La concentración trae resultados. Termina una cosa hoy.",
+    "health": "Buen día para hacer ejercicio. Muévete hasta sudar."
    },
    "rev": {
     "general": "Tu energía está dispersa. Reduce a una dirección y se libera.",
     "love": "Empujar cansa al otro. Ajusta el ritmo.",
     "money": "Demasiada velocidad invita errores. Comprueba una vez más.",
-    "work": "La codicia te hace perder lo importante."
-   }
+    "work": "La codicia te hace perder lo importante.",
+    "health": "Si vas demasiado rápido, crece el riesgo de lesión. Baja la intensidad y añade descanso."
+   },
+   "advice": "Sujeta una sola meta y termina hoy una cosa sin falta.",
+   "obstacle": "Esfuerzo disperso y prisa",
+   "hint": "Deja una sola meta y pasa el resto a mañana.",
+   "timing": "en 3 días",
+   "luck": "Azul · número 8 · deporte o ejercicio"
   },
   "strength": {
    "name": "La Fuerza",
@@ -1156,14 +1434,21 @@ window.CEP_PACKS.es = {
     "general": "Puedes ganar sin empujar fuerte. La convicción serena es fuerza.",
     "love": "Dominar lo que sientes lo profundiza. Tragar la rabia compensa.",
     "money": "La gestión paciente es estable. Aguanta un poco más.",
-    "work": "La constancia crea resultados. Hoy no flaquees."
+    "work": "La constancia crea resultados. Hoy no flaquees.",
+    "health": "La constancia brilla. Haz 10 minutos de estiramientos suaves cada día."
    },
    "rev": {
     "general": "La confianza tiembla. Logra primero un pequeño éxito.",
     "love": "Aguantar no es lo mismo que no sentir. Puedes decirlo con honestidad.",
     "money": "Tocar el dinero por ansiedad aumenta la pérdida.",
-    "work": "No te presiones. Una cosa hoy."
-   }
+    "work": "No te presiones. Una cosa hoy.",
+    "health": "La confianza tiembla. Duerme lo suficiente y cuida tu cuerpo."
+   },
+   "advice": "No empujes fuerte: aguanta una ronda más con suavidad.",
+   "obstacle": "Aguantar sin expresar nunca",
+   "hint": "Está bien decirlo claro. Nombra la emoción en vez de tragarla.",
+   "timing": "en 2 semanas",
+   "luck": "Rosa · número 9 · mascotas o jardín"
   },
   "hermit": {
    "name": "El Ermitaño",
@@ -1176,14 +1461,21 @@ window.CEP_PACKS.es = {
     "general": "El tiempo a solas es medicina. Ordenar en silencio trae la respuesta.",
     "love": "Retirarte para ordenar el corazón está bien. Eso no es evitar.",
     "money": "Es hora de revisar los gastos. Ordenar vale más que gastar nuevo.",
-    "work": "Un día para concentrarte. El trabajo solo rinde más que las reuniones."
+    "work": "Un día para concentrarte. El trabajo solo rinde más que las reuniones.",
+    "health": "El tiempo a solas y en calma es recuperación. Apaga la luz temprano."
    },
    "rev": {
     "general": "Has estado solo demasiado tiempo. Hoy contacta con alguien.",
     "love": "Si cierras el corazón, el otro espera sin saber por qué.",
     "money": "No decidas solo. Búscalo una vez.",
-    "work": "Preguntar a la persona correcta resuelve la mitad."
-   }
+    "work": "Preguntar a la persona correcta resuelve la mitad.",
+    "health": "El aislamiento largo baja tu energía. Contacta con alguien."
+   },
+   "advice": "Da un paso atrás para ordenar y pregunta a quien sepa.",
+   "obstacle": "Un corazón cerrado demasiado tiempo a solas",
+   "hint": "Escribe a alguien hoy una vez y abre un poco el corazón.",
+   "timing": "en un mes",
+   "luck": "Gris pizarra · número 10 · un paseo o caminata tranquila"
   },
   "wheel": {
    "name": "La Rueda de la Fortuna",
@@ -1196,14 +1488,21 @@ window.CEP_PACKS.es = {
     "general": "El flujo está girando. Algo inesperado se vuelve oportunidad.",
     "love": "El momento es bueno. Un encuentro casual puede traer un vínculo.",
     "money": "El dinero vuelve a su ciclo. Revisa pagos y devoluciones pendientes.",
-    "work": "El tablero cambia. Subirse pronto es ventaja."
+    "work": "El tablero cambia. Subirse pronto es ventaja.",
+    "health": "El flujo está girando. Reajusta tu ritmo diario."
    },
    "rev": {
     "general": "El flujo se detiene un tiempo. Espera sin apurarte.",
     "love": "Aunque no parezca el momento, no te apresures.",
     "money": "Cuenta otra vez los gastos fijos. Verás la fuga.",
-    "work": "Aunque el cambio no guste, adáptate primero."
-   }
+    "work": "Aunque el cambio no guste, adáptate primero.",
+    "health": "Sentirte estancada pesa en el cuerpo. El movimiento ligero es la respuesta."
+   },
+   "advice": "Revisa liquidaciones o reembolsos pendientes y súbete al flujo que cambia.",
+   "obstacle": "Estancamiento e impaciencia",
+   "hint": "Espera el momento mientras te prepares.",
+   "timing": "este mes",
+   "luck": "Dorado · número 11 · un lugar nuevo"
   },
   "justice": {
    "name": "La Justicia",
@@ -1216,14 +1515,21 @@ window.CEP_PACKS.es = {
     "general": "Lo que pones vuelve hoy. Juzgar con justicia no deja arrepentimiento.",
     "love": "El dar y recibir se equilibra. ¿Una sola parte se esfuerza?",
     "money": "Buen día para contratos y acuerdos. Deja las condiciones por escrito.",
-    "work": "Tu habilidad se juzga con justicia. Ten las pruebas listas."
+    "work": "Tu habilidad se juzga con justicia. Ten las pruebas listas.",
+    "health": "Equilibra tu ritmo diario. Sueño y comidas a horas regulares."
    },
    "rev": {
     "general": "Todo está inclinado. Mejor corregirlo aunque incomode.",
     "love": "El resentimiento guardado estalla al final. Dilo ahora.",
     "money": "Renegocia unas condiciones que te hacen perder.",
-    "work": "Si algo es injusto, anótalo. Llegará el momento de hablar."
-   }
+    "work": "Si algo es injusto, anótalo. Llegará el momento de hablar.",
+    "health": "Una rutina desequilibrada trae fatiga. Recupera el balance."
+   },
+   "advice": "En contratos y liquidaciones, deja los términos por escrito y juzga con justicia.",
+   "obstacle": "Términos desequilibrados y rencor acumulado",
+   "hint": "Corrígelo aunque incomode. Guarda registro y elige el momento de hablar.",
+   "timing": "en una semana",
+   "luck": "Gris · número 12 · ordena contratos y cuentas"
   },
   "hanged": {
    "name": "El Colgado",
@@ -1236,14 +1542,21 @@ window.CEP_PACKS.es = {
     "general": "Quedarse quieto no es perder. Un cambio de mirada muestra la respuesta.",
     "love": "Verlo desde su lado explica algo. Espera un día.",
     "money": "Es una etapa de aguantar. Evita decisiones apresuradas.",
-    "work": "Suéltalo un momento y aparece una manera mejor."
+    "work": "Suéltalo un momento y aparece una manera mejor.",
+    "health": "Detente y calma la respiración. Estirar y respirar hondo ayuda."
    },
    "rev": {
     "general": "No hace falta esperar más. Es hora de moverse.",
     "love": "Una relación sin conclusión debe terminar para tu paz.",
     "money": "Termina hoy la decisión de gasto pendiente.",
-    "work": "Retoma lo pausado y el flujo vuelve."
-   }
+    "work": "Retoma lo pausado y el flujo vuelve.",
+    "health": "Suelta la tensión acumulada de esperar. Un paseo ligero ayuda."
+   },
+   "advice": "Suelta un poco y cambia el ángulo: la respuesta aparece.",
+   "obstacle": "Esperar sin conclusión y decisiones pospuestas",
+   "hint": "Termina hoy una decisión pospuesta.",
+   "timing": "en 2 semanas",
+   "luck": "Turquesa · número 13 · yoga o meditación"
   },
   "death": {
    "name": "La Muerte",
@@ -1256,14 +1569,21 @@ window.CEP_PACKS.es = {
     "general": "El final es el comienzo. Vacía y lo nuevo entra.",
     "love": "Lo que debe terminar debe terminar. Aferrarse duele más.",
     "money": "Cancela suscripciones y pagos recurrentes para cortar la fuga.",
-    "work": "Termina la tarea vieja y llega trabajo nuevo."
+    "work": "Termina la tarea vieja y llega trabajo nuevo.",
+    "health": "Buen día para dejar un mal hábito. Corta la comida nocturna o la pantalla tarde."
    },
    "rev": {
     "general": "Estás sosteniendo lo que debe terminar. Soltarlo te alivia.",
     "love": "¿Intentas revivir un sentimiento que ya terminó?",
     "money": "Los gastos sin ordenar te siguen haciendo tropezar.",
-    "work": "No te quedes en un proyecto terminado."
-   }
+    "work": "No te quedes en un proyecto terminado.",
+    "health": "Te aferras a un hábito que debe terminar. Suelta uno."
+   },
+   "advice": "Termina hoy lo que debe acabar y deja libre el espacio para lo nuevo.",
+   "obstacle": "Aferrarte a lo que ya terminó",
+   "hint": "Suéltalo. Te sentirás más ligera.",
+   "timing": "en un mes",
+   "luck": "Negro y blanco · número 14 · deshazte de lo que no usas"
   },
   "temperance": {
    "name": "La Templanza",
@@ -1276,14 +1596,21 @@ window.CEP_PACKS.es = {
     "general": "La moderación es la mejor respuesta. Mezclar y ajustar trae buenos resultados.",
     "love": "Igualar el ritmo del otro profundiza el vínculo. Hoy con suavidad.",
     "money": "Ingresos y gastos se equilibran. Un plan modesto es lo mejor.",
-    "work": "La colaboración y el ajuste brillan. Toma el papel intermedio."
+    "work": "La colaboración y el ajuste brillan. Toma el papel intermedio.",
+    "health": "La moderación es tu mejor salud. Bebe agua a menudo."
    },
    "rev": {
     "general": "Demasiado inclina la balanza. Hoy quita una cosa.",
     "love": "La temperatura emocional difiere mucho. Da un paso atrás y ajusta.",
     "money": "Evita una compra grande; divídela.",
-    "work": "Una agenda sobrecargada acaba aplazándose."
-   }
+    "work": "Una agenda sobrecargada acaba aplazándose.",
+    "health": "Demasiado te hace caer. Hoy quita una cosa."
+   },
+   "advice": "Ajusta el ritmo de ambos, quita una cosa y encuentra el balance.",
+   "obstacle": "Deseo excesivo y diferencia de temperatura",
+   "hint": "Da un paso atrás y ajusta.",
+   "timing": "esta semana",
+   "luck": "Verde claro · número 15 · una taza de té caliente"
   },
   "devil": {
    "name": "El Diablo",
@@ -1296,14 +1623,21 @@ window.CEP_PACKS.es = {
     "general": "La tentación fácil es la más peligrosa. Mira qué te ata.",
     "love": "Los celos y el apego tensan la relación. No nublen tu juicio.",
     "money": "Día de compras impulsivas. Espera diez minutos antes de pagar.",
-    "work": "¿Te acomodas a una manera conocida?"
+    "work": "¿Te acomodas a una manera conocida?",
+    "health": "Hoy eres débil ante la tentación. Cuida la comida nocturna, el alcohol y la pantalla tarde."
    },
    "rev": {
     "general": "Te liberas de lo que te ataba. La decisión de cortar toma fuerza.",
     "love": "Soltar el apego hace la relación más ligera.",
     "money": "Buen día para corregir hábitos de derroche. Empieza por las suscripciones.",
-    "work": "Cortar un mal hábito cambia tu productividad."
-   }
+    "work": "Cortar un mal hábito cambia tu productividad.",
+    "health": "La decisión de renunciar gana fuerza. Rompe solo un mal hábito."
+   },
+   "advice": "Espera 10 minutos antes de pagar y corta un hábito que te ata.",
+   "obstacle": "Tentación fácil y apego",
+   "hint": "Cancela una suscripción y suelta el móvil un rato.",
+   "timing": "en 3 días",
+   "luck": "Morado oscuro · número 16 · bloquea el móvil, apaga la pantalla"
   },
   "tower": {
    "name": "La Torre",
@@ -1316,14 +1650,21 @@ window.CEP_PACKS.es = {
     "general": "Algo inesperado puede sacudir las cosas. Pero solo lo que cae se puede reconstruir.",
     "love": "Un problema oculto sale a la luz. Afrontarlo hace sólido el vínculo.",
     "money": "Prepárate para gastos repentinos. Un pequeño colchón ayuda mucho.",
-    "work": "Aunque llegue un cambio repentino, tu habilidad permanece."
+    "work": "Aunque llegue un cambio repentino, tu habilidad permanece.",
+    "health": "Prepárate para lo inesperado. Evita una agenda excesiva y protege tu sueño."
    },
    "rev": {
     "general": "Estás frenando un gran cambio. Cambiar poco a poco evita el golpe.",
     "love": "Repara las grietas pequeñas y la relación se sostiene.",
     "money": "Revisar tus finanzas ahora evita una crisis.",
-    "work": "Corrige los puntos débiles uno a uno."
-   }
+    "work": "Corrige los puntos débiles uno a uno.",
+    "health": "Reparar grietas pequeñas a tiempo evita un gran derrumbe. Un chequeo."
+   },
+   "advice": "Saca a la luz el problema oculto y reconstruye lo caído.",
+   "obstacle": "Un problema oculto que has evitado",
+   "hint": "Empieza con cambios pequeños y pasarás sin sobresalto.",
+   "timing": "en una semana",
+   "luck": "Naranja · número 17 · fondo de emergencia y botiquín"
   },
   "star": {
    "name": "La Estrella",
@@ -1336,14 +1677,21 @@ window.CEP_PACKS.es = {
     "general": "La oscuridad se despeja. Decir tu deseo en voz alta abre el flujo.",
     "love": "La sinceridad llega. Las heridas antiguas sanan.",
     "money": "Las ideas y la gente ayudan. Saca un plan aplazado.",
-    "work": "La mirada larga toma fuerza. La dirección es correcta."
+    "work": "La mirada larga toma fuerza. La dirección es correcta.",
+    "health": "Cuerpo y mente se recuperan. Pasea mirando el cielo nocturno."
    },
    "rev": {
     "general": "La esperanza se apaga. Una alegría pequeña basta hoy.",
     "love": "No te desgastes en la distancia entre el ideal y lo real.",
     "money": "No inviertas fuerte solo por esperanza.",
-    "work": "Haz el plan un poco más realista."
-   }
+    "work": "Haz el plan un poco más realista.",
+    "health": "Estás agotada mientras se nubla la esperanza. Una pequeña alegría basta."
+   },
+   "advice": "Di tu deseo en voz alta y saca otra vez el plan pospuesto.",
+   "obstacle": "La brecha entre ideal y realidad",
+   "hint": "Reduce el plan a algo realista.",
+   "timing": "en un mes",
+   "luck": "Azul cielo y plata · número 18 · paseo nocturno, mirar estrellas"
   },
   "moon": {
    "name": "La Luna",
@@ -1356,14 +1704,21 @@ window.CEP_PACKS.es = {
     "general": "Lo que ves no es todo. Confía en tu instinto y luego comprueba.",
     "love": "Las señales ambiguas te mueven. No adivines antes de comprobar.",
     "money": "Busca condiciones ocultas. Un contrato apresurado es riesgoso.",
-    "work": "La información está incompleta. Decide tras comprobar."
+    "work": "La información está incompleta. Decide tras comprobar.",
+    "health": "La ansiedad altera tu sueño. Apaga las pantallas y calma la respiración antes de dormir."
    },
    "rev": {
     "general": "Un malentendido se aclara. Nombra el origen de tu ansiedad.",
     "love": "Decir el sentimiento oculto despeja el aire.",
     "money": "Las condiciones confusas se ordenan. Revisa otra vez.",
-    "work": "La dirección borrosa se enfoca. Ordena ahora."
-   }
+    "work": "La dirección borrosa se enfoca. Ordena ahora.",
+    "health": "Aclarar un malentendido te alivia. Ponle nombre a la ansiedad."
+   },
+   "advice": "No supongas: comprueba. Mira bien las condiciones ocultas.",
+   "obstacle": "Información incompleta y señales vagas",
+   "hint": "Decide después de comprobar. Los términos confusos se ordenan.",
+   "timing": "en 2 semanas",
+   "luck": "Azul violáceo · número 19 · paseo junto al agua, una taza de té"
   },
   "sun": {
    "name": "El Sol",
@@ -1376,14 +1731,21 @@ window.CEP_PACKS.es = {
     "general": "Un día claramente bueno. Mostrarlo abiertamente lo mejora.",
     "love": "La risa ilumina el vínculo. Se sienten bien juntos.",
     "money": "El dinero fluye claro. Cobra lo que te deben.",
-    "work": "Los resultados se ven. Presenta y comparte con confianza."
+    "work": "Los resultados se ven. Presenta y comparte con confianza.",
+    "health": "La luz del sol es tu medicina. Camina 15 minutos al aire libre de día."
    },
    "rev": {
     "general": "La alegría se apaga un poco. No hace falta forzar la sonrisa.",
     "love": "¿Esperas demasiado de esa persona?",
     "money": "Un pequeño optimismo aumenta el gasto. Comprueba una vez.",
-    "work": "Los resultados pueden tardar, pero no desaparecen."
-   }
+    "work": "Los resultados pueden tardar, pero no desaparecen.",
+    "health": "No tienes que forzarte a estar radiante. Descansa bien y vuelve a salir."
+   },
+   "advice": "No lo escondas: muéstralo. Cobra lo que te deben y comparte los resultados.",
+   "obstacle": "Expectativas grandes y optimismo pequeño",
+   "hint": "Baja un poco la expectativa y comprueba una vez más.",
+   "timing": "hoy o en 3 días",
+   "luck": "Amarillo y naranja · número 20 · una ventana con sol"
   },
   "judgement": {
    "name": "El Juicio",
@@ -1396,14 +1758,21 @@ window.CEP_PACKS.es = {
     "general": "La respuesta vuelve. Toma hoy la decisión aplazada.",
     "love": "Vuelve el contacto o se ordena el corazón. Ten valor.",
     "money": "Los problemas viejos se resuelven. No aplaces el ajuste.",
-    "work": "Buen día para intentarlo otra vez. No es tarde."
+    "work": "Buen día para intentarlo otra vez. No es tarde.",
+    "health": "Buen día para intentarlo de nuevo. Retoma el ejercicio regular."
    },
    "rev": {
     "general": "Estás repitiendo la misma conclusión. Actúa distinto esta vez.",
     "love": "¿Repites el mismo error?",
     "money": "Revisa la factura pendiente antes de que crezca.",
-    "work": "No dejes pasar el comentario; aplícalo."
-   }
+    "work": "No dejes pasar el comentario; aplícalo.",
+    "health": "Para no repetir el mismo error, cambia un pequeño hábito diario."
+   },
+   "advice": "Toma hoy la decisión pospuesta y vuelve a empezar.",
+   "obstacle": "La misma conclusión que se repite",
+   "hint": "Elige una cosa que cambiar y hazla hoy.",
+   "timing": "esta semana",
+   "luck": "Dorado · número 21 · una rutina que reinicias"
   },
   "world": {
    "name": "El Mundo",
@@ -1416,14 +1785,21 @@ window.CEP_PACKS.es = {
     "general": "Un ciclo se completa. Celebra el final y prepara lo siguiente.",
     "love": "La relación entra en una etapa estable. Cuida lo que tienes.",
     "money": "La preparación larga da fruto. Un día gratificante.",
-    "work": "El proyecto se cierra. El último detalle cambia la evaluación."
+    "work": "El proyecto se cierra. El último detalle cambia la evaluación.",
+    "health": "Un ciclo se cierra. Deja descansar el cuerpo y prepara lo siguiente."
    },
    "rev": {
     "general": "Casi llegas pero falta el remate. Rellena el último hueco.",
     "love": "No pasa nada por no ser perfecto. No te apresures.",
     "money": "Aparecen gastos de cierre. Revisa hasta lo pequeño.",
-    "work": "Saltarse la revisión final crea rehacer."
-   }
+    "work": "Saltarse la revisión final crea rehacer.",
+    "health": "El cierre queda a medias. Completa el último detalle y descansa."
+   },
+   "advice": "Celebra el final y completa un último detalle.",
+   "obstacle": "Cierre incompleto y pesar",
+   "hint": "No te saltes la última revisión.",
+   "timing": "en un mes",
+   "luck": "Azul marino y blanco · número 22 · viajar, celebrar algo terminado"
   }
  }
 };

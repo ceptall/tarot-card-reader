@@ -204,5 +204,227 @@
  "yearTag": "{lv} {score}",
  "posZhi": "{pos} · {zhi}",
  "chongListSep": ", ",
- "ageRange": "{a}–{b} años"
+ "ageRange": "{a}–{b} años",
+ "tarotDeep2": {
+  "cardTitle": "Lectura profunda carta por carta",
+  "cardSub": "Tus cinco cartas leídas con su posición y su dirección.",
+  "posMind": "Dónde está tu corazón ahora",
+  "posFlow": "El flujo que viene",
+  "posLast": "A dónde lleva",
+  "posObst": "Obstáculo central",
+  "posAdv": "Consejo oculto",
+  "revHint": "Lectura invertida — {hint}",
+  "timingLine": "Momento — {timing}",
+  "fieldTitle": "Lectura detallada por área",
+  "fieldSub": "Amor, dinero, trabajo y salud leídos por separado.",
+  "fLove": "Amor y relaciones",
+  "fMoney": "Dinero",
+  "fWork": "Trabajo · estudio",
+  "fHealth": "Salud",
+  "fieldLead": "La carta que más pesa es {name}{rev} — {text}",
+  "fieldObst": "La carta obstáculo ({name}) dice esto aquí: {text}",
+  "fieldAdv": "Lo que ofrece la carta consejo ({name}): {text}",
+  "fieldAct": "Acción de hoy — {act}",
+  "fieldAvoidLow": "Esta es tu área más débil. No empieces nada nuevo; sigue solo lo que ya está en marcha.",
+  "fieldAvoidGen": "Evita — {avoid}",
+  "fieldMeter": "Índice de energía",
+  "periodTitle": "Flujo por momentos",
+  "periodSub": "Ahora → en 2 semanas → en un mes",
+  "periodNow": "Ahora",
+  "periodSoon": "En 2 semanas",
+  "periodMonth": "En un mes",
+  "periodSoonBody": "{general} Pista de momento: {timing}.",
+  "periodMonthBody": "{general} Intenta cerrarlo hacia {timing}.",
+  "avoidTitle": "Decisiones a evitar y puntos de suerte",
+  "avoidWorst": "Tu área más débil es {field} ({score}). Ahí no empieces nada nuevo; mantén solo lo que ya avanza.",
+  "avoidObst": "Lo que bloquea la carta obstáculo — {text}",
+  "avoidRev": "Lo que advierte {name} invertida — {hint}",
+  "avoidRevNone": "No hay cartas invertidas, así que hay pocos obstáculos esta semana. Solo no te apresures.",
+  "luckyTitle": "Puntos de suerte",
+  "luckyCard": "Punto de suerte de la carta consejo {name} — {luck}",
+  "luckyTime": "Momento {timing} · buena hora {when} · dirección {where}",
+  "luckyAct": "Acción de suerte de hoy — {act}",
+  "gHealth": "🌿 Salud"
+ },
+ "sajuDeep2": {
+  "dayTitle": "Análisis a fondo del día maestro · {gan}",
+  "daySub": "Tu fibra innata",
+  "dayCoreLabel": "Naturaleza central",
+  "dayShadowLabel": "Sombra",
+  "dayWorkLabel": "En el trabajo",
+  "dayLoveLabel": "En el amor",
+  "dayStrength": "La energía de esta carta es {strength}. {lead}",
+  "sibgTitle": "Tu carácter a través de los Diez Dioses",
+  "sibgSub": "La disposición de tu energía innata",
+  "sibgLead": "Al contar los Diez Dioses de tu carta, el más fuerte es {top}.",
+  "sibgTop": "Energía más fuerte — {grp}",
+  "sibgStrong": "Cuando sobra: {text}",
+  "sibgLack": "Cuando falta: {text}",
+  "sibgWork": "Dirección de trabajo: {text}",
+  "tgLead": "Lectura en una línea de tus Diez Dioses destacados",
+  "countUnit": "",
+  "weakTitle": "Equilibrio de los cinco elementos — lo que falta",
+  "weakLead": "Tu energía más débil es {el}, solo el {pct}%. {text}",
+  "strengthTitle": "Guía de suerte a tu medida",
+  "strengthSub": "Fuerte · equilibrada · débil",
+  "strengthActs": "Prueba esto",
+  "strengthAvoid": "Cuidado con — {avoid}",
+  "yongDeepTitle": "Cómo usar tu elemento clave y el de cautela",
+  "yongDeepLead": "La llave de tu carta es {yong}, el elemento que la ayuda es {hui} y el que hay que vigilar es {gi}.",
+  "yongHit": "Elemento clave {yong} — añade más de él a tu día a día y lo trabado se abre.",
+  "huiHit": "Elemento auxiliar {hui} — apoya al clave y suma fuerza en los momentos decisivos.",
+  "giHit": "Elemento de cautela {gi} — los días en que se fortalece, deja las grandes decisiones y gastos para mañana.",
+  "giManage": "Manejo de cautela — {avoid}",
+  "yearSec3": "Flujo anual · {y1} / {y2} / {y3}"
+ },
+ "dayGanDeep": {
+  "甲": {
+   "title": "La fibra de un árbol alto que crece recto",
+   "core": "Fijas una dirección y avanzas recto con impulso y lealtad. La gente te sigue.",
+   "shadow": "No querer doblarte se ve como terquedad, y te cuesta parar aunque el rumbo esté mal.",
+   "work": "Marcar el panorama grande y guiar a personas — planificación, gestión general, desarrollo de negocio, educación.",
+   "love": "Tiendes a llevar la iniciativa; dura más cuando tu pareja puede marcar su ritmo."
+  },
+  "乙": {
+   "title": "La fibra de una enredadera flexible",
+   "core": "Sobrevives doblándote con suavidad. Tienes un don para conectar personas.",
+   "shadow": "Fuerte por dentro pero blanda por fuera, te malinterpretan como indecisa.",
+   "work": "Conectar y coordinar — ventas, consejería, planificación, servicio, mediación.",
+   "love": "Para no agotarte adaptándote, di primero lo que quieres."
+  },
+  "丙": {
+   "title": "La fibra del sol de mediodía",
+   "core": "Luminosa y llena de energía; muestras lo que sientes e iluminas el lugar.",
+   "shadow": "Los ánimos oscilan y, cuando la emoción manda, tus palabras se vuelven duras y cansan a los demás.",
+   "work": "Ponerse delante de la gente — presentar, ventas, transmisión, marketing, docencia.",
+   "love": "Tu expresión es muy cálida; cuida el ritmo del otro y dura."
+  },
+  "丁": {
+   "title": "La fibra de una vela que arde largo y suave",
+   "core": "Entregas el corazón a fondo a una persona y lees el ambiente con gran sensibilidad.",
+   "shadow": "Necesitas tiempo a solas para recargar; sin él llega el agotamiento.",
+   "work": "Crear atmósfera y concentración — diseño, contenido, consejería, investigación, educación.",
+   "love": "Profundo y duradero; por eso di pronto lo que duele en vez de guardarlo."
+  },
+  "戊": {
+   "title": "La fibra de una gran montaña",
+   "core": "Firme y fiable. No te tambaleas fácil y terminas lo que asumes.",
+   "shadow": "Preferir la estabilidad al cambio hace que decidas lento ante las oportunidades.",
+   "work": "Proteger organizaciones y sistemas — operaciones, administración, inmobiliaria, contabilidad, función pública.",
+   "love": "Cuidas en silencio aunque parezcas brusca. Decirlo en voz alta abre la relación."
+  },
+  "己": {
+   "title": "La fibra de tierra fértil que cría personas",
+   "core": "Talento para criar y cuidar personas, con flexibilidad y sentido práctico a la vez.",
+   "shadow": "No muestras lo que sientes, así que los demás andan a ciegas.",
+   "work": "Cuidar y cultivar — educación, RR. HH., consejería, cocina, bienestar, agricultura.",
+   "love": "Tu cuidado es profundo. Practica también recibir."
+  },
+  "庚": {
+   "title": "La fibra de una gran hoja que decide rápido",
+   "core": "Decisiones rápidas y gran empuje. No toleras lo incorrecto y cierras con limpieza.",
+   "shadow": "Palabras directas traen malentendidos y un corte duro deja heridas.",
+   "work": "Donde se necesita decidir y empujar — ventas, legal, desarrollo, reestructuración, dirección de campo.",
+   "love": "No das rodeos. Añade una línea de empatía antes de la conclusión y todo se suaviza."
+  },
+  "辛": {
+   "title": "La fibra de una gema que brilla fino",
+   "core": "Sentidos finos y exigencia estética alta. Tu gusto es claramente tuyo.",
+   "shadow": "Blanda por fuera pero orgullosa por dentro, guardas las heridas mucho tiempo y te cuesta decirlas.",
+   "work": "Tratar el acabado y la sensibilidad — diseño, edición, branding, finanzas, trabajo de precisión.",
+   "love": "Exigente como eres de fina. Di la expectativa en voz alta y el daño se reduce."
+  },
+  "壬": {
+   "title": "La fibra de un gran río",
+   "core": "Mente amplia y generosa. Te adaptas a donde fluyes y absorbes rápido.",
+   "shadow": "Seguir la corriente dispersa tus metas y tus límites pueden parecer difusos.",
+   "work": "Tratar gente e información a lo ancho — comercio, planificación, medios, logística, diplomacia, negocio.",
+   "love": "Tu abrazo es amplio, pero tu pareja se calma cuando también muestras tu corazón."
+  },
+  "癸": {
+   "title": "La fibra de una llovizna silenciosa",
+   "core": "Delicada y de intuición fina. Recuerdas mucho tiempo las cosas pequeñas y lees bien los corazones.",
+   "shadow": "Demasiados pensamientos frenan la acción y te tragas el dolor.",
+   "work": "Donde se necesitan observación y cuidado — investigación, consejería, planificación, educación, médico, contenido.",
+   "love": "Lees primero el ánimo del otro. Asegúrate de decir también el tuyo."
+  }
+ },
+ "sibgDeep": {
+  "비겁": {
+   "when": "Ganas fuerza empujando bajo tu propio nombre. Unir manos con iguales agranda el trabajo y no cedes ante la competencia.",
+   "lack": "Se debilitan tu criterio y tu voz propia y te dejas arrastrar. Di claro lo tuyo y dónde está el límite.",
+   "work": "Construir tu propia experiencia — emprender, profesiones, ventas, planificación: sitios con tu nombre encima."
+  },
+  "식상": {
+   "when": "Las ganas de expresar y crear desbordan. Palabras, escritura, contenido y planificación dan fruto rápido.",
+   "lack": "Los pensamientos no salen en palabras y te tragas la frustración. Practicar hablar y escribir es tu medicina.",
+   "work": "Crear y expresar — contenido, diseño, ventas, educación, arte: donde el resultado se ve en palabras o manos."
+  },
+  "재성": {
+   "when": "Gran sentido del dinero y de la realidad. Conviertes oportunidades en resultados y eres fuerte en tratos y contratos.",
+   "lack": "El dinero no se acumula y los planes se dispersan sin agarre de la realidad. Hazte amiga de los números.",
+   "work": "Manejar dinero y tratos — ventas, gestión, distribución, finanzas, MD: donde el resultado se ve en números."
+  },
+  "관성": {
+   "when": "Ganas responsabilidad y posición. Creces rápido dentro de procedimientos formales y organizaciones.",
+   "lack": "Quieres salir de reglas y deberes, y el terreno estable tiembla. Pon plazos para sostenerte.",
+   "work": "Ganar poder dentro de sistemas — gerencia, empresa pública, función pública, finanzas, legal: cargos con rango y credenciales."
+  },
+  "인성": {
+   "when": "El poder de aprender y llenarte es grande. Credenciales, documentos y ayuda de la gente son la base de tu habilidad.",
+   "lack": "Pedir ayuda o aprender te resulta incómodo y te agotas haciendo todo sola. Pon estudio y descanso en la agenda.",
+   "work": "Aprender y enseñar — educación, investigación, consejería, planificación, médico: donde las credenciales y la experiencia son tu arma."
+  }
+ },
+ "tgLine": {
+  "비견": "Criterio propio e independencia. Ganas fuerza en trabajos que empiezas con tu nombre.",
+  "겁재": "Competencia y empuje. Agranda el tablero, pero vigila que el gasto crezca con él.",
+  "식신": "Expresión tranquila y constancia. La suerte llega con el trabajo que produces sin pausa.",
+  "상관": "Expresión ingeniosa y rebeldía. Si evitas que las palabras se adelanten, es un gran talento.",
+  "편재": "Sentido para mover dinero grande y trato social. Cazas oportunidades en tratos y ventas.",
+  "정재": "Sentido práctico para ahorrar con constancia. Ingreso estable y diligencia son tus armas.",
+  "편관": "Carisma que vence la presión. Tu valía se ve en posiciones difíciles.",
+  "정관": "Responsabilidad y honor. Construyes confianza en organizaciones y puestos.",
+  "편인": "Intuición y foco intenso en el estudio. Talento para cavar hondo un solo pozo.",
+  "정인": "Aprendizaje y protección. La ayuda de madre, maestro y organización es tu base."
+ },
+ "weak": {
+  "wood": "Ojos y músculos tensos, fatiga visual, decisiones lentas",
+  "fire": "Manos y pies fríos, poca motivación, expresión apagada",
+  "earth": "Digestión débil, estómago inquieto, centro inestable",
+  "metal": "Piel seca, decisiones dudosas, respiración superficial",
+  "water": "Lumbares y rodillas frías, cabeza pesada, sueño ligero"
+ },
+ "strengthGuide": {
+  "strong": {
+   "title": "Carta fuerte — suerte restando",
+   "lead": "Tu carta rebosa fuerza. La suerte se abre cuando la gastas hacia fuera y restas en vez de llenar.",
+   "acts": [
+    "Gasta energía hacia fuera con ejercicio y actividad",
+    "Comparte tu fuerza con expresión, creación o donación",
+    "Una vez al mes, revisa gastos y agenda para 'sacar cosas'"
+   ],
+   "avoid": "Exceso de trabajo que queme más energía y peleas de orgullo"
+  },
+  "balanced": {
+   "title": "Carta equilibrada — suerte circulando parejo",
+   "lead": "Una carta bien equilibrada. Llena un poco el lado que falta y el flujo durará.",
+   "acts": [
+    "Mantén estable tu ritmo diario",
+    "Ten cerca el color, la comida y el espacio de tu elemento más débil",
+    "Pon un plazo y decide dentro de él"
+   ],
+   "avoid": "Una vida desequilibrada y gastar todo en una sola cosa"
+  },
+  "weak": {
+   "title": "Carta débil — suerte llenando",
+   "lead": "Una carta delicada. La suerte sube cuando te llenas de aprendizaje, gente y descanso.",
+   "acts": [
+    "Pon primero sueño y descanso en la agenda",
+    "Elige a una persona a la que puedas pedir ayuda",
+    "Invierte con constancia en aprendizaje, credenciales y estudio"
+   ],
+   "avoid": "Cargarlo todo sola, expansión temeraria y exceso de trabajo"
+  }
+ }
 }

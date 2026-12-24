@@ -1180,3 +1180,79 @@
 
 /* 24시간 유지 안내 한 줄 (2026-12-25) */
 .pp-keep { margin: -6px 0 10px; font-size: 11.5px; font-weight: 700; color: var(--gold); }
+
+/* ---------- 카드별 심층 리딩 · 영역별 상세 · 시기별 흐름 (2026-12-25 보강) ---------- */
+.pro-cd {
+  padding: 12px 13px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  margin-top: 8px;
+}
+.pro-cd:first-of-type { margin-top: 4px; }
+.pcd-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 5px;
+}
+.pcd-pos {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(217, 184, 120, 0.14);
+  border: 1px solid rgba(217, 184, 120, 0.28);
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.pcd-top b { font-size: 12.5px; font-weight: 800; color: #f6e8cd; }
+.pro-cd p { margin: 0; font-size: 12.5px; line-height: 1.74; color: var(--ink-2); }
+
+.pro-field {
+  padding: 13px 13px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--line);
+  margin-top: 10px;
+}
+.pf-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.pf-top b { font-size: 12.5px; font-weight: 800; color: var(--ink); }
+.pf-top span { font-size: 15px; font-weight: 800; color: var(--gold); }
+.pro-field .pro-meter { margin: 2px 0 9px; }
+.pro-field p { font-size: 12.5px; }
+.pro-field p.pf-sub {
+  margin-top: 6px;
+  padding-left: 9px;
+  border-left: 2px solid rgba(217, 184, 120, 0.3);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pro-period {
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  margin-top: 8px;
+}
+.pro-period b {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(169, 138, 214, 0.16);
+  border: 1px solid rgba(169, 138, 214, 0.3);
+  color: #d9c9f5;
+  font-size: 10px;
+  font-weight: 800;
+}
+.pro-period p { margin: 0; font-size: 12.5px; line-height: 1.72; color: var(--ink-2); }

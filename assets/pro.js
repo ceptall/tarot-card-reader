@@ -305,9 +305,24 @@
     }
     if (giEl === yongEl) giEl = ELS.filter((e) => e !== yongEl).sort((a, b) => (pct[b] || 0) - (pct[a] || 0))[0];
 
+    // 십성 분포 (일간 제외, 천간·지지 본기 기준)
+    const tgCount = {};
+    chart.forEach((c) => {
+      if (!c.known) return;
+      if (c.pos !== "일" && c.tg) tgCount[c.tg] = (tgCount[c.tg] || 0) + 1;
+      if (c.ztg) tgCount[c.ztg] = (tgCount[c.ztg] || 0) + 1;
+    });
+    const tgList = Object.keys(tgCount).sort((a, b) => tgCount[b] - tgCount[a] || (a < b ? -1 : 1));
+    const grpCount = {};
+    tgList.forEach((tg) => {
+      const g = TG_GROUP[tg] || "비겁";
+      grpCount[g] = (grpCount[g] || 0) + tgCount[tg];
+    });
+    const grpList = Object.keys(grpCount).sort((a, b) => grpCount[b] - grpCount[a] || (a < b ? -1 : 1));
+
     const A = {
       dayGan, dayEl, pct, cnt, gender, chart, support, strength,
-      yongEl, huiEl, giEl,
+      yongEl, huiEl, giEl, tgCount, tgList, grpCount, grpList,
       jaeEl: KE[dayEl], gwanEl: INV_KE[dayEl],
       spouseEl: gender === 1 ? KE[dayEl] : INV_KE[dayEl],
       bioEl: gender === 1 ? INV_KE[dayEl] : KE[dayEl],
@@ -365,9 +380,9 @@
       if (nowY >= d.startYear && nowY <= d.endYear) A.yun.nowIndex = i;
     });
 
-    // 세운: 올해 · 내년
+    // 세운: 올해 · 내년 · 내후년
     A.years = [];
-    [nowY, nowY + 1].forEach((y) => {
+    [nowY, nowY + 1, nowY + 2].forEach((y) => {
       const gz = yearGanZhi(y);
       if (!gz || gz.length < 2) return;
       const ganEl = GAN_EL[gz.charAt(0)];
@@ -674,6 +689,14 @@
     const next = nowIdx >= 0 ? A.yun.list[nowIdx + 1] : A.yun.list[0];
     const R = remedyOf(A.yongEl);
     const CH = L.chart || {};
+    const D2 = L.sajuDeep2 || {};
+    const DG = (L.dayGanDeep || {})[A.dayGan] || {};
+    const SG = (L.strengthGuide || {})[A.strength] || {};
+    const SD = L.sibgDeep || {};
+    const TGL = L.tgLine || {};
+    const WK = L.weak || {};
+    const topGrp = (A.grpList && A.grpList[0]) || "비겁";
+    const topGrpDef = SD[topGrp] || {};
 
     const dayunDetail = A.yun.list.map((d) => {
       const t = dayunParagraph(A, d);
@@ -733,6 +756,31 @@
       "</div>" +
 
       '<div class="pro-card">' +
+      "<h4><span class=\"ico\">🪵</span>" + esc(F(D2.dayTitle || "", { gan: A.dayGan + "(" + eln(A.dayEl) + ")" })) + "</h4>" +
+      '<p class="pro-sub" style="margin:2px 0 10px">' + esc(DG.title || "") + "</p>" +
+      '<div class="pro-tip"><span class="ti">🧭</span><span><b>' + esc(D2.dayCoreLabel || "") + "</b><br>" + esc(DG.core || "") + "</span></div>" +
+      '<div class="pro-tip" style="margin-top:7px"><span class="ti">🌑</span><span><b>' + esc(D2.dayShadowLabel || "") + "</b><br>" + esc(DG.shadow || "") + "</span></div>" +
+      '<div class="pro-tip" style="margin-top:7px"><span class="ti">💼</span><span><b>' + esc(D2.dayWorkLabel || "") + "</b><br>" + esc(DG.work || "") + "</span></div>" +
+      '<div class="pro-tip" style="margin-top:7px"><span class="ti">💗</span><span><b>' + esc(D2.dayLoveLabel || "") + "</b><br>" + esc(DG.love || "") + "</span></div>" +
+      '<p style="margin-top:11px">' + esc(F(D2.dayStrength || "", { strength: ((L.tags || {}).strengthLabel || {})[A.strength] || A.strength, lead: SG.lead || "" })) + "</p>" +
+      "</div>" +
+
+      '<div class="pro-card">' +
+      "<h4><span class=\"ico\">🪐</span>" + esc(D2.sibgTitle || "") + "</h4>" +
+      '<p class="pro-lead">' + esc(F(D2.sibgLead || "", { top: grpName(topGrp) })) + "</p>" +
+      '<div class="tagline" style="margin-top:0;margin-bottom:10px">' + (A.tgList || []).slice(0, 6).map(function (tg) {
+        return "<span>" + esc(tgName(tg)) + " " + (A.tgCount[tg] || 0) + esc(D2.countUnit || "") + "</span>";
+      }).join("") + "</div>" +
+      '<div class="pro-tip"><span class="ti">🔺</span><span><b>' + esc(F(D2.sibgTop || "", { grp: grpName(topGrp) })) + "</b><br>" + esc(F(D2.sibgStrong || "", { text: topGrpDef.when || "" })) + "</span></div>" +
+      '<div class="pro-tip" style="margin-top:7px"><span class="ti">🔻</span><span>' + esc(F(D2.sibgLack || "", { text: topGrpDef.lack || "" })) + "</span></div>" +
+      '<div class="pro-tip" style="margin-top:7px"><span class="ti">🧭</span><span>' + esc(F(D2.sibgWork || "", { text: topGrpDef.work || "" })) + "</span></div>" +
+      '<h4 style="margin-top:15px"><span class="ico\">🔤</span>' + esc(D2.tgLead || "") + "</h4>" +
+      '<ul class="pro-signal" style="margin-top:8px">' + (A.tgList || []).slice(0, 3).map(function (tg) {
+        return '<li><span>·</span><span><b>' + esc(tgName(tg)) + "</b> — " + esc(TGL[tg] || "") + "</span></li>";
+      }).join("") + "</ul>" +
+      "</div>" +
+
+      '<div class="pro-card">' +
       "<h4><span class=\"ico\">🌿</span>" + esc((L.balance || {}).title || "") + "</h4>" +
       elBarsHTML(A) +
       '<p style="margin-top:12px">' + F((L.balance || {}).p, {
@@ -743,6 +791,16 @@
             : (L.balance || {}).giOk,
         weakFull: elfull(A.weakest), yongFull: elfull(A.yongEl)
       }) + "</p>" +
+      (WK[A.weakest] ? '<div class="pro-tip" style="margin-top:10px"><span class="ti">🫧</span><span>' + esc(F(D2.weakLead || "", { el: elfull(A.weakest), pct: A.pct[A.weakest] || 0, text: WK[A.weakest] })) + "</span></div>" : "") +
+      "</div>" +
+
+      '<div class="pro-card">' +
+      "<h4><span class=\"ico\">🔑</span>" + esc(D2.yongDeepTitle || "") + "</h4>" +
+      "<p>" + esc(F(D2.yongDeepLead || "", { yong: elfull(A.yongEl), hui: elfull(A.huiEl), gi: elfull(A.giEl) })) + "</p>" +
+      '<div class="pro-tip"><span class="ti">🔑</span><span>' + esc(F(D2.yongHit || "", { yong: elfull(A.yongEl) })) + "</span></div>" +
+      '<div class="pro-tip" style="margin-top:7px"><span class="ti">🤝</span><span>' + esc(F(D2.huiHit || "", { hui: elfull(A.huiEl) })) + "</span></div>" +
+      '<div class="pro-tip" style="margin-top:7px;background:rgba(232,118,95,.09);border-color:rgba(232,118,95,.26);color:#f0b6a6"><span class="ti">⚠️</span><span>' + esc(F(D2.giHit || "", { gi: elfull(A.giEl) })) + "</span></div>" +
+      (R.avoid ? '<div class="pro-tip" style="margin-top:7px"><span class="ti">🚫</span><span>' + esc(F(D2.giManage || "", { avoid: R.avoid })) + "</span></div>" : "") +
       "</div>" +
 
       '<div class="pro-sec"><div class="pro-sec-title">' + esc((L.dayunSec || {}).title || "") + "</div>" +
@@ -769,13 +827,21 @@
       '<button class="pro-linkbtn" type="button" data-pro-toggle="dayun-all" data-label-open="' + esc((L.dayun || {}).toggleOpen) + '" data-label-close="' + esc((L.dayun || {}).toggleClose) + '" style="margin:2px 2px 0">' + esc((L.dayun || {}).toggleOpen) + "</button>" +
       "</div>" +
 
-      '<div class="pro-sec"><div class="pro-sec-title">' + esc(F((L.yearSec || {}).title, { y1: nowD ? nowD.y : "", y2: nextD ? nextD.y : "" })) + "</div>" +
-      (nowD ? yearCardHTML(nowD) : "") +
-      (nextD ? yearCardHTML(nextD) : "") +
+      '<div class="pro-sec"><div class="pro-sec-title">' + esc((A.years.length >= 3 && D2.yearSec3) ? F(D2.yearSec3, { y1: nowD ? nowD.y : "", y2: nextD ? nextD.y : "", y3: A.years[2].y }) : F((L.yearSec || {}).title, { y1: nowD ? nowD.y : "", y2: nextD ? nextD.y : "" })) + "</div>" +
+      A.years.map((yr) => yearCardHTML(yr)).join("") +
       yearBlocks +
       "</div>" +
 
       '<div class="pro-sec"><div class="pro-sec-title">' + esc((L.fieldSec || {}).title || "") + "</div>" + fieldBlocks + "</div>" +
+
+      '<div class="pro-sec"><div class="pro-sec-title">' + esc(D2.strengthTitle || "") + "</div>" +
+      '<div class="pro-card">' +
+      "<h4><span class=\"ico\">🧬</span>" + esc(SG.title || "") + "</h4>" +
+      "<p>" + esc(SG.lead || "") + "</p>" +
+      '<p class="pro-lead" style="margin-top:10px">' + esc(D2.strengthActs || "") + "</p>" +
+      '<ul class="pro-steps">' + (SG.acts || []).map((a) => "<li>" + esc(a) + "</li>").join("") + "</ul>" +
+      '<div class="pro-tip" style="margin-top:11px;background:rgba(232,118,95,.09);border-color:rgba(232,118,95,.26);color:#f0b6a6"><span class="ti">⚠️</span><span>' + esc(F(D2.strengthAvoid || "", { avoid: SG.avoid || "" })) + "</span></div>" +
+      "</div></div>" +
 
       '<div class="pro-sec"><div class="pro-sec-title">' + esc(F((L.remedySec || {}).title, { el: elfull(A.yongEl) })) + "</div>" +
       '<div class="pro-card">' +
@@ -894,7 +960,14 @@
   }
   function cardSide(c) {
     const tx = I.card(c.card) || {};
-    return (c.rev ? tx.rev : tx.up) || {};
+    const base = (c.rev ? tx.rev : tx.up) || {};
+    return Object.assign({}, base, {
+      advice: tx.advice || base.advice || "",
+      obstacle: tx.obstacle || base.obstacle || "",
+      hint: tx.hint || base.hint || "",
+      timing: tx.timing || base.timing || "",
+      luck: tx.luck || base.luck || ""
+    });
   }
 
   function pickExtra(cards) {
@@ -915,7 +988,7 @@
   function analyzeTarot(cards, extra, scores) {
     const all = cards.concat(extra);
     const deep = {};
-    ["love", "money", "work"].forEach((k) => {
+    ["love", "money", "work", "health"].forEach((k) => {
       let s = 50;
       all.forEach((c, i) => {
         const e = (c.card.e[k] || 0) * (c.rev ? -1 : 1);
@@ -973,8 +1046,104 @@
       '<div class="mn">' + (hidden ? "??? " : esc(cardName(c))) + (c.rev && !hidden ? ' <span class="mrev">' + esc(P().tarot.revShort || "") + "</span>" : "") + "</div></div>";
   }
 
+  /* ---------- 타로 심화 2단계: 카드별 심층 · 영역별 · 시기별 · 피할 것/행운 ---------- */
+  function tarotRevTag(c) {
+    return c.rev ? " (" + P().tarot.orient.rev + ")" : "";
+  }
+
+  function tarotCardByCardHTML(A, D2) {
+    const labels = [D2.posMind, D2.posFlow, D2.posLast, D2.posObst, D2.posAdv];
+    const rows = A.all.map(function (c, i) {
+      const sd = cardSide(c);
+      let body;
+      if (i === 0) body = sd.general;
+      else if (i === 1) body = sd.general + (sd.timing ? " " + F(D2.timingLine, { timing: sd.timing }) : "");
+      else if (i === 2) body = sd.general;
+      else if (i === 3) body = sd.obstacle || sd.general;
+      else body = sd.advice || sd.general;
+      if (c.rev && sd.hint) body += " " + F(D2.revHint, { hint: sd.hint });
+      return '<div class="pro-cd">' +
+        '<div class="pcd-top"><span class="pcd-pos">' + esc(labels[i] || "") + '</span><b>' + esc(cardName(c)) + esc(tarotRevTag(c)) + '</b></div>' +
+        '<p>' + esc(body) + '</p></div>';
+    }).join("");
+    return '<div class="pro-card">' +
+      "<h4><span class=\"ico\">🃏</span>" + esc(D2.cardTitle || "") + "</h4>" +
+      '<p class="pro-lead">' + esc(D2.cardSub || "") + "</p>" + rows + "</div>";
+  }
+
+  function tarotFieldHTML(A, extra, D2) {
+    const keys = ["love", "money", "work", "health"];
+    const names = { love: D2.fLove, money: D2.fMoney, work: D2.fWork, health: D2.fHealth };
+    const icos = { love: "💗", money: "🪙", work: "💼", health: "🌿" };
+    const lowest = keys.slice().sort(function (x, y) { return A.deep[x] - A.deep[y]; })[0];
+    const os = cardSide(extra[0]), as = cardSide(extra[1]);
+    const blocks = keys.map(function (k) {
+      let dom = A.all[0], dv = -1;
+      A.all.forEach(function (c) {
+        const v = Math.abs(((c.card.e || {})[k]) || 0);
+        if (v > dv) { dv = v; dom = c; }
+      });
+      const ds = cardSide(dom);
+      const sc = A.deep[k];
+      return '<div class="pro-field">' +
+        '<div class="pf-top"><b>' + icos[k] + " " + esc(names[k] || k) + "</b><span>" + sc + "</span></div>" +
+        '<div class="pro-meter"><span>' + esc(D2.fieldMeter || "") + '</span><div class="bar"><i data-w="' + sc + '"></i></div><em>' + sc + "</em></div>" +
+        "<p>" + esc(F(D2.fieldLead, { name: cardName(dom), rev: tarotRevTag(dom), text: ds[k] || ds.general || "" })) + "</p>" +
+        '<p class="pf-sub">' + esc(F(D2.fieldObst, { name: cardName(extra[0]), text: os[k] || os.general || "" })) + "</p>" +
+        '<p class="pf-sub">' + esc(F(D2.fieldAdv, { name: cardName(extra[1]), text: as[k] || as.general || "" })) + "</p>" +
+        '<div class="pro-tip" style="margin-top:8px"><span class="ti">👉</span><span>' + esc(F(D2.fieldAct, { act: as.advice || "" })) + "</span></div>" +
+        (k === lowest
+          ? '<div class="pro-tip" style="margin-top:6px;background:rgba(232,118,95,.09);border-color:rgba(232,118,95,.26);color:#f0b6a6"><span class="ti">⚠️</span><span>' + esc(D2.fieldAvoidLow || "") + "</span></div>"
+          : '<div class="pro-tip" style="margin-top:6px"><span class="ti">🚫</span><span>' + esc(F(D2.fieldAvoidGen, { avoid: os.obstacle || "" })) + "</span></div>") +
+        "</div>";
+    }).join("");
+    return '<div class="pro-card">' +
+      "<h4><span class=\"ico\">🗂</span>" + esc(D2.fieldTitle || "") + "</h4>" +
+      '<p class="pro-lead">' + esc(D2.fieldSub || "") + "</p>" + blocks + "</div>";
+  }
+
+  function tarotPeriodHTML(cards, D2) {
+    const mind = cards[0], flow = cards[1], last = cards[2];
+    const p0 = cardSide(mind), p1 = cardSide(flow), p2 = cardSide(last);
+    const tail = function (c, sd) { return c.rev && sd.hint ? " " + F(D2.revHint, { hint: sd.hint }) : ""; };
+    const rows = [
+      { lab: D2.periodNow, text: p0.general + tail(mind, p0) },
+      { lab: D2.periodSoon, text: F(D2.periodSoonBody, { general: p1.general, timing: p1.timing || "" }) + tail(flow, p1) },
+      { lab: D2.periodMonth, text: F(D2.periodMonthBody, { general: p2.general, timing: p2.timing || "" }) + tail(last, p2) }
+    ];
+    return '<div class="pro-card">' +
+      "<h4><span class=\"ico\">📆</span>" + esc(D2.periodTitle || "") + "</h4>" +
+      '<p class="pro-lead">' + esc(D2.periodSub || "") + "</p>" +
+      rows.map(function (r) {
+        return '<div class="pro-period"><b>' + esc(r.lab || "") + "</b><p>" + esc(r.text) + "</p></div>";
+      }).join("") + "</div>";
+  }
+
+  function tarotAvoidLuckyHTML(A, extra, D2, when, where) {
+    const keys = ["love", "money", "work", "health"];
+    const names = { love: D2.fLove, money: D2.fMoney, work: D2.fWork, health: D2.fHealth };
+    const wf = keys.slice().sort(function (x, y) { return A.deep[x] - A.deep[y]; })[0];
+    const revs = A.all.filter(function (c) { return c.rev; });
+    const revLines = revs.length
+      ? revs.map(function (c) {
+          return esc(F(D2.avoidRev, { name: cardName(c), hint: cardSide(c).hint || "" }));
+        }).join("<br>")
+      : esc(D2.avoidRevNone || "");
+    const os = cardSide(extra[0]), as = cardSide(extra[1]);
+    return '<div class="pro-card">' +
+      "<h4><span class=\"ico\">🚧</span>" + esc(D2.avoidTitle || "") + "</h4>" +
+      '<div class="pro-tip" style="background:rgba(232,118,95,.09);border-color:rgba(232,118,95,.26);color:#f0b6a6"><span class="ti">⚠️</span><span>' + esc(F(D2.avoidWorst, { field: names[wf] || wf, score: A.deep[wf] })) + "</span></div>" +
+      '<div class="pro-tip" style="margin-top:7px"><span class="ti">🚧</span><span>' + esc(F(D2.avoidObst, { text: os.obstacle || "" })) + "</span></div>" +
+      '<div class="pro-tip" style="margin-top:7px"><span class="ti">↩️</span><span>' + revLines + "</span></div>" +
+      '<h4 style="margin-top:15px"><span class="ico\">🍀</span>' + esc(D2.luckyTitle || "") + "</h4>" +
+      '<div class="pro-tip" style="background:rgba(217,184,120,.09);border-color:rgba(217,184,120,.28);color:#f4e6c9"><span class="ti">🍀</span><span>' + esc(F(D2.luckyCard, { name: cardName(extra[1]), luck: as.luck || "" })) + "<br>" + esc(F(D2.luckyTime, { timing: as.timing || "", when: when || "", where: where || "" })) + "</span></div>" +
+      '<div class="pro-tip" style="margin-top:7px"><span class="ti">✨</span><span>' + esc(F(D2.luckyAct, { act: as.advice || "" })) + "</span></div>" +
+      "</div>";
+  }
+
   function deepTarotHTML(cards, extra, A) {
     const L = PR().tarotDeep || {};
+    const D2 = PR().tarotDeep2 || {};
     const scores0 = A.deep;
     const a0 = extra[0], a1 = extra[1];
     const t0 = cardSide(a0);
@@ -1020,6 +1189,11 @@
       }) + "</p>" +
       "<p>" + esc(scores0.general >= 70 ? L.overall.high : scores0.general >= 50 ? L.overall.mid : L.overall.low) + "</p>" +
       "</div>" +
+
+      tarotCardByCardHTML(A, D2) +
+      tarotFieldHTML(A, extra, D2) +
+      tarotPeriodHTML(cards, D2) +
+      tarotAvoidLuckyHTML(A, extra, D2, when, where) +
 
       '<div class="pro-card">' +
       "<h4><span class=\"ico\">⚖️</span>" + esc(L.ratioTitle) + "</h4>" +

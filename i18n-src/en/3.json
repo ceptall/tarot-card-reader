@@ -204,5 +204,227 @@
  "yearTag": "{lv} {score}",
  "posZhi": "{pos} branch {zhi}",
  "chongListSep": ", ",
- "ageRange": "{a}–{b}"
+ "ageRange": "{a}–{b}",
+ "tarotDeep2": {
+  "cardTitle": "Card-by-card deep reading",
+  "cardSub": "Your five cards read together with position and direction.",
+  "posMind": "Where your heart is now",
+  "posFlow": "The flow ahead",
+  "posLast": "Where it leads",
+  "posObst": "Core obstacle",
+  "posAdv": "Hidden advice",
+  "revHint": "Reversed reading — {hint}",
+  "timingLine": "Timing — {timing}",
+  "fieldTitle": "Detailed reading by area",
+  "fieldSub": "Love, money, work and health read separately.",
+  "fLove": "Love & relationships",
+  "fMoney": "Money",
+  "fWork": "Work · study",
+  "fHealth": "Health",
+  "fieldLead": "The card that weighs most is {name}{rev} — {text}",
+  "fieldObst": "The obstacle card ({name}) says this here: {text}",
+  "fieldAdv": "What the advice card ({name}) offers: {text}",
+  "fieldAct": "Today's action — {act}",
+  "fieldAvoidLow": "This is your weakest area. Don't start anything new; just carry on what's already going.",
+  "fieldAvoidGen": "Avoid — {avoid}",
+  "fieldMeter": "Energy score",
+  "periodTitle": "Timing flow",
+  "periodSub": "Now → within 2 weeks → within a month",
+  "periodNow": "Now",
+  "periodSoon": "Within 2 weeks",
+  "periodMonth": "Within a month",
+  "periodSoonBody": "{general} Timing hint: {timing}.",
+  "periodMonthBody": "{general} Aim to wrap it up around {timing}.",
+  "avoidTitle": "Choices to avoid & lucky points",
+  "avoidWorst": "Your weakest area is {field} ({score}). Don't start anything new there; keep only what's already moving.",
+  "avoidObst": "What the obstacle card is blocking — {text}",
+  "avoidRev": "What reversed {name} warns about — {hint}",
+  "avoidRevNone": "No reversed cards, so few obstacles this week. Just don't rush.",
+  "luckyTitle": "Lucky points",
+  "luckyCard": "Lucky point from the advice card {name} — {luck}",
+  "luckyTime": "Timing {timing} · good hour {when} · direction {where}",
+  "luckyAct": "Today's lucky action — {act}",
+  "gHealth": "🌿 Health"
+ },
+ "sajuDeep2": {
+  "dayTitle": "Day master in depth · {gan}",
+  "daySub": "Your innate grain",
+  "dayCoreLabel": "Core nature",
+  "dayShadowLabel": "Shadow",
+  "dayWorkLabel": "At work",
+  "dayLoveLabel": "In love",
+  "dayStrength": "The energy of this chart is {strength}. {lead}",
+  "sibgTitle": "Your nature through the Ten Gods",
+  "sibgSub": "The layout of your innate energy",
+  "sibgLead": "Counting the Ten Gods in your chart, {top} is strongest.",
+  "sibgTop": "Strongest energy — {grp}",
+  "sibgStrong": "When strong: {text}",
+  "sibgLack": "When lacking: {text}",
+  "sibgWork": "Work direction: {text}",
+  "tgLead": "One-line reading of your prominent Ten Gods",
+  "countUnit": "",
+  "weakTitle": "Five-element balance — what's low",
+  "weakLead": "Your weakest energy is {el} at {pct}%. {text}",
+  "strengthTitle": "Luck guide tailored to your type",
+  "strengthSub": "Strong · balanced · weak",
+  "strengthActs": "Try these",
+  "strengthAvoid": "Be careful of — {avoid}",
+  "yongDeepTitle": "How to use your key and caution elements",
+  "yongDeepLead": "Your chart's key is {yong}, the element that helps it is {hui}, and the one to watch is {gi}.",
+  "yongHit": "Key element {yong} — add more of it to daily life and blocked things open up.",
+  "huiHit": "Helper {hui} — supports the key element and adds strength at decisive moments.",
+  "giHit": "Caution element {gi} — on days it strengthens, let big decisions and big spending wait a day.",
+  "giManage": "Managing caution — {avoid}",
+  "yearSec3": "Yearly flow · {y1} / {y2} / {y3}"
+ },
+ "dayGanDeep": {
+  "甲": {
+   "title": "The grain of a tall tree that grows straight",
+   "core": "Once you set a direction you go straight ahead with drive and loyalty. People follow you.",
+   "shadow": "Disliking bends shows as stubbornness, and you find it hard to stop even when the direction is wrong.",
+   "work": "Setting the big picture and leading people — planning, general management, business development, education.",
+   "love": "You tend to lead; it lasts longer when your partner can set their own pace."
+  },
+  "乙": {
+   "title": "The grain of a flexible vine",
+   "core": "You survive by bending softly. You have a gift for connecting people.",
+   "shadow": "Hard inside but looking soft, you're easily misread as indecisive.",
+   "work": "Connecting and coordinating — sales, counselling, planning, service, mediation.",
+   "love": "To avoid tiring from adapting, say what you want first."
+  },
+  "丙": {
+   "title": "The grain of the noonday sun",
+   "core": "Bright and full of energy, you show what you feel and light up the room.",
+   "shadow": "Moods swing, and when emotion leads your words turn sharp and wear others out.",
+   "work": "Standing in front of people — presenting, sales, broadcasting, marketing, teaching.",
+   "love": "Your expression runs hot; watch your partner's pace and it lasts."
+  },
+  "丁": {
+   "title": "The grain of a candle that burns long and soft",
+   "core": "You give your heart deeply to one person and read the mood with great sensitivity.",
+   "shadow": "You need time alone to recharge; without it burnout comes.",
+   "work": "Creating atmosphere and focus — design, content, counselling, research, education.",
+   "love": "Deep and lasting — so say hurt early instead of holding it."
+  },
+  "戊": {
+   "title": "The grain of a great mountain",
+   "core": "Steady and dependable. You don't waver easily and finish what you take on.",
+   "shadow": "Preferring stability over change, decisions can come slow when opportunity knocks.",
+   "work": "Protecting organizations and systems — operations, management, real estate, accounting, public service.",
+   "love": "You care quietly even if you seem gruff. Saying it out loud opens the relationship."
+  },
+  "己": {
+   "title": "The grain of rich soil that grows people",
+   "core": "A talent for raising and caring for people, with flexibility and good sense together.",
+   "shadow": "You don't show your inner feelings, so others feel in the dark.",
+   "work": "Caring and growing — education, HR, counselling, cooking, welfare, agriculture.",
+   "love": "Your caring runs deep. Practice receiving too."
+  },
+  "庚": {
+   "title": "The grain of a great blade that decides fast",
+   "core": "Quick decisions and strong drive. You can't stand what's wrong and finish cleanly.",
+   "shadow": "Blunt words cause misunderstandings, and a hard cut leaves wounds.",
+   "work": "Where decisions and drive are needed — sales, legal, development, restructuring, field leadership.",
+   "love": "You don't talk around things. Add one line of empathy before the conclusion and it eases."
+  },
+  "辛": {
+   "title": "The grain of a gem that shines finely",
+   "core": "Fine senses and high aesthetic standards. Your taste is clearly your own.",
+   "shadow": "Soft outside but proud inside, you hold wounds long and struggle to voice them.",
+   "work": "Handling polish and sensibility — design, editing, branding, finance, precision work.",
+   "love": "Your standards are high as you're delicate. Say the expectation out loud and hurt shrinks."
+  },
+  "壬": {
+   "title": "The grain of a great river",
+   "core": "Broad-minded and generous. You adapt wherever you flow and absorb fast.",
+   "shadow": "Following the flow scatters your goals, and your boundaries can look vague.",
+   "work": "Handling people and information widely — trade, planning, media, logistics, diplomacy, business.",
+   "love": "Your embrace is wide, but your partner relaxes when you show your own heart too."
+  },
+  "癸": {
+   "title": "The grain of a quiet drizzle",
+   "core": "Delicate with sharp intuition. You remember small things long and read hearts well.",
+   "shadow": "Too many thoughts slow action, and you swallow hurt inside.",
+   "work": "Where observation and care are needed — research, counselling, planning, education, medical, content.",
+   "love": "You read your partner's mood first. Make sure to say your own mood too."
+  }
+ },
+ "sibgDeep": {
+  "비겁": {
+   "when": "You gain strength pushing forward under your own name. Joining hands with peers grows the work, and you hold your ground in competition.",
+   "lack": "Your own convictions weaken and you get swept along. Say clearly what's yours and where the line is.",
+   "work": "Building your own expertise — founding, professions, sales, planning: places where your name is on it."
+  },
+  "식상": {
+   "when": "The urge to express and make things overflows. Words, writing, content and planning bear fruit fast.",
+   "lack": "Thoughts don't turn into words and you swallow frustration. Practising speaking and writing is your medicine.",
+   "work": "Making and expressing — content, design, sales, education, art: where results show in words or hands."
+  },
+  "재성": {
+   "when": "Great sense for money and reality. You turn opportunities into results and you're strong in deals and contracts.",
+   "lack": "Money doesn't accumulate and plans scatter without a grip on reality. Get friendly with numbers.",
+   "work": "Handling money and deals — sales, management, distribution, finance, MD: where results show in numbers."
+  },
+  "관성": {
+   "when": "You gain responsibility and position. You grow fast inside formal procedures and organizations.",
+   "lack": "You want out of rules and duty, and stable ground wobbles. Set deadlines to hold yourself.",
+   "work": "Gaining power inside systems — managers, public enterprise, civil service, finance, legal: roles with rank and credentials."
+  },
+  "인성": {
+   "when": "The power to learn and be filled is strong. Credentials, documents and people's help become the base of your skill.",
+   "lack": "Asking for help or learning feels awkward, and you tire doing everything alone. Put study and rest on the schedule.",
+   "work": "Learning and teaching — education, research, counselling, planning, medical: where credentials and expertise are your weapon."
+  }
+ },
+ "tgLine": {
+  "비견": "Self-direction and independence. You gain strength in work you start under your own name.",
+  "겁재": "Competition and drive. Grow the board, but watch spending growing with it.",
+  "식신": "Easy expression and steadiness. Luck attaches to work you steadily produce.",
+  "상관": "Witty expression and a rebellious streak. If you keep words from running ahead, it's a big talent.",
+  "편재": "A sense for moving big money and social flair. You catch opportunities in deals and sales.",
+  "정재": "A practical sense for saving steadily. Stable income and diligence are your weapons.",
+  "편관": "Charisma that overcomes pressure. Your worth shows in tough positions.",
+  "정관": "Responsibility and honor. You build trust in organizations and positions.",
+  "편인": "Intuition and intense focus on study. A talent for digging one well deep.",
+  "정인": "Learning and protection. The help of mother, teacher and organization becomes your base."
+ },
+ "weak": {
+  "wood": "Stiff eyes and muscles, eye fatigue, slow decisions",
+  "fire": "Cold hands and feet, low motivation, a dim expression",
+  "earth": "Weak digestion, uneasy stomach, a shaky center",
+  "metal": "Dry skin, hesitant decisions, shallow breathing",
+  "water": "Cold lower back and knees, heavy head, shallow sleep"
+ },
+ "strengthGuide": {
+  "strong": {
+   "title": "Strong chart — luck by subtracting",
+   "lead": "Your chart is overflowing with strength. Luck opens when you spend it outward and subtract rather than fill.",
+   "acts": [
+    "Spend energy outward with exercise and activity",
+    "Share your strength through expression, creation or giving",
+    "Once a month, review spending and schedules to 'take things out'"
+   ],
+   "avoid": "Overwork that burns more energy, and battles of pride"
+  },
+  "balanced": {
+   "title": "Balanced chart — luck by circulating evenly",
+   "lead": "A well-balanced chart. Fill the lacking side a little and the flow lasts long.",
+   "acts": [
+    "Keep your daily rhythm steady",
+    "Keep the color, food and space of your weakest element near you",
+    "Set a deadline and decide within it"
+   ],
+   "avoid": "A lopsided lifestyle and all-in spending on one thing"
+  },
+  "weak": {
+   "title": "Weak chart — luck by filling up",
+   "lead": "A delicate chart. Luck rises when you fill yourself with learning, people and rest.",
+   "acts": [
+    "Put sleep and rest on the schedule first",
+    "Pick one person you can ask for help",
+    "Invest steadily in learning, credentials and study"
+   ],
+   "avoid": "Carrying everything alone, reckless expansion and overwork"
+  }
+ }
 }

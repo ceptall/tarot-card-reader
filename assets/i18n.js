@@ -118,12 +118,23 @@
     var id = c.id || (c.card && c.card.id);
     var base = baseCard(id) || c;
     var tr = (pack().cards && pack().cards[id]) || null;
-    if (!tr) return { name: base.name, kw: base.kw, up: base.up, rev: base.rev };
+    if (!tr) {
+      return {
+        name: base.name, kw: base.kw, up: base.up, rev: base.rev,
+        advice: base.advice, obstacle: base.obstacle, hint: base.hint,
+        timing: base.timing, luck: base.luck
+      };
+    }
     return {
       name: tr.name || base.name,
       kw: tr.kw || base.kw,
-      up: tr.up || base.up,
-      rev: tr.rev || base.rev
+      up: Object.assign({}, base.up, tr.up || {}),
+      rev: Object.assign({}, base.rev, tr.rev || {}),
+      advice: tr.advice || base.advice,
+      obstacle: tr.obstacle || base.obstacle,
+      hint: tr.hint || base.hint,
+      timing: tr.timing || base.timing,
+      luck: tr.luck || base.luck
     };
   }
 

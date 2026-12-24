@@ -923,8 +923,8 @@ window.CEP_PACKS.en = {
    "keyBtnOnly": "Enter a license key to open",
    "lockfootSale": "This is a {days}-day pass. One purchase opens both the tarot and saju deep reports; enter the license key issued by Polar and it is saved in this browser for {days} days.",
    "lockfootOnly": "With a license key you can open the deep reports. Once entered, the key is saved in this browser for {days} days.",
-   "previewTagSaju": "🔒 The deep report opens right after you pay with PayPal",
-   "previewTagTarot": "🔒 The extra two cards and action advice open right after you pay with PayPal",
+   "previewTagSaju": "🔒 The deep report opens right after payment",
+   "previewTagTarot": "🔒 The extra two cards and action advice open right after payment",
    "kindSaju": "saju deep report",
    "kindTarot": "tarot deep reading"
   },

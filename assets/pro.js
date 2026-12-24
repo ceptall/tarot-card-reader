@@ -2,7 +2,7 @@
    타로 & 사주 — 유료 심화 리포트 (PRO · 다국어)
    · 사주 심화: 10년 대운 · 세운(2년) · 분야별 상세 · 용신 개운법
    · 타로 심화: 추가 2장(장애물·조언) · 5장 종합 · 행동 조언
-   · PayPal Checkout (JavaScript SDK) $2.99 · 1건 결제로 타로·사주 심화가 30일 열림
+   · PayPal Checkout (JavaScript SDK) $2.99 · 1건 결제로 타로·사주 심화가 24시간 열림
    · 모든 문구는 assets/lang/*.js 팩에서 온다 (계산은 키로만)
    ========================================================= */
 (function (window, document) {
@@ -33,9 +33,10 @@
       intent: "capture",
       amount: "2.99",
       priceText: "$2.99",
-      // 기간제 이용권 — 결제 완료 시점부터 accessDays일 (이 앱의 심화 리포트만 열림)
-      accessDays: 30,
-      priceNote: "30일 이용권 · 타로 & 사주 심화 리포트",
+      // 기간제 이용권 — 결제 완료 시점부터 24시간 (accessDays: 1일) · 이 앱의 심화 리포트만 열림
+      accessDays: 1,
+      accessHours: 24,
+      priceNote: "24시간 이용권 · 타로 & 사주 심화 리포트",
       productName: "타로 & 사주 심화 리포트",
       // PayPal 결제창에 표시되는 상품 설명
       itemDesc: "ceptall Tarot & Saju Deep Report",
@@ -146,7 +147,7 @@
     el._pt = setTimeout(() => el.classList.remove("on"), 2400);
   }
 
-  /* ---------- 결제 기록 · 30일 이용권 (PayPal) ----------
+  /* ---------- 결제 기록 · 24시간 이용권 (PayPal) ----------
      · PayPal 주문이 COMPLETED 로 끝나면 바로 이 브라우저에 기록한다.
        { provider:"paypal", orderId, captureId, payerId, status:"COMPLETED",
          amount, currency, product, at, expiresAt }
@@ -804,7 +805,7 @@
       '</div><span class="pro-blur-tag">' + esc((L.lock || {}).previewTagSaju) + "</span></div>";
   }
 
-  /* 앱 단독 30일 이용권 배지 (다른 앱의 잠금은 열지 않는다) */
+  /* 앱 단독 24시간 이용권 배지 (다른 앱의 잠금은 열지 않는다) */
   function passStripHTML() {
     return '<div class="pass-strip">' +
       '<span class="pass-pill">✦ ' + esc(pt("passBadge", { n: CONFIG.accessDays })) + "</span>" +
@@ -821,6 +822,7 @@
     return '<div class="pp-box">' +
       '<div class="pp-head"><b>' + esc(pt(titleKey)) + "</b><span>" + esc(priceLabel()) + "</span></div>" +
       '<p class="pp-sub">' + esc(pt(subKey, { n: CONFIG.accessDays })) + "</p>" +
+      '<p class="pp-keep">' + esc(pt("keepNote")) + "</p>" +
       '<div class="pp-host" id="pp-host-' + scope + '"><div class="pp-loading">' + esc(pt(prov === "payapp" ? "loadingP" : "loading")) + "</div></div>" +
       '<div class="pp-note" id="pp-note-' + scope + '" role="status" aria-live="polite"></div>' +
       '<p class="pp-fine">' + esc(pt(fineKey)) + "</p>" +
@@ -1186,7 +1188,7 @@
      PayPal Checkout (JavaScript SDK · 클라이언트 온리)
      · Client ID는 공개 값이라 프론트엔드에 둔다. Secret key는 절대 넣지 않는다.
      · createOrder($2.99 USD) → actions.order.capture()
-       → status === "COMPLETED" 이면 즉시 30일 이용권을 열고 Order ID를 남긴다.
+       → status === "COMPLETED" 이면 즉시 24시간 이용권을 열고 Order ID를 남긴다.
      · 취소·오류는 깨지지 않고 5개국어 안내 문구로 알려 준다.
      ========================================================= */
 
@@ -1194,7 +1196,7 @@
   const PAY_TX = {
     ko: {
       payTitle: "PayPal로 결제하고 심화 리포트 바로 열기",
-      paySub: "{n}일 이용권 · 결제가 끝나면 이 브라우저에서 이 리포트가 열려요",
+      paySub: "24시간 이용권 · 결제가 끝나면 이 브라우저에서 이 리포트가 열려요",
       loading: "PayPal 결제 버튼을 불러오는 중…",
       sdkFail: "PayPal 결제 버튼을 불러오지 못했어요. 네트워크를 확인한 뒤 새로고침해 주세요.",
       noRender: "이 브라우저에서는 PayPal 결제 버튼을 표시할 수 없어요. 다른 브라우저에서 열어 주세요.",
@@ -1214,30 +1216,30 @@
       dodoNewTab: "새 창에서 결제를 진행해 주세요. 결제가 끝나면 이 화면이 자동으로 열려요.",
       dodoSecure: "결제는 Dodo Payments에서 안전하게 처리되고, 카드 정보는 이 사이트에 저장되지 않아요.",
       payTitleD: "Dodo Payments로 결제하고 심화 리포트 바로 열기",
-      paySubD: "{n}일 이용권 · 카드·카카오페이·네이버페이·페이코로 결제하면 이 리포트가 바로 열려요",
-      lockFootD: "Dodo Payments에서 카드·카카오페이·네이버페이·페이코로 1회 결제하면 {n}일 동안 이 브라우저에서 타로 & 사주 심화 리포트가 열려요. 주문 ID는 화면과 이 브라우저에 남아 결제 확인에 쓸 수 있어요.",
+      paySubD: "24시간 이용권 · 카드·카카오페이·네이버페이·페이코로 결제하면 이 리포트가 바로 열려요",
+      lockFootD: "Dodo Payments에서 카드·카카오페이·네이버페이·페이코로 1회 결제하면 24시간 동안 이 브라우저에서 타로 & 사주 심화 리포트가 열려요. 주문 ID는 화면과 이 브라우저에 남아 결제 확인에 쓸 수 있어요.",
       openBarD: "심화 리포트 열림 · Dodo Payments 결제",
-      lockFoot: "PayPal 계정이나 카드로 1회 결제하면 {n}일 동안 이 브라우저에서 타로 & 사주 심화 리포트가 열려요. 주문 ID는 화면과 이 브라우저에 남아 결제 확인에 쓸 수 있어요.",
-      lockFootP: "페이앱에서 카드·계좌이체 등으로 1회 결제하면 {n}일 동안 이 브라우저에서 타로 & 사주 심화 리포트가 열려요. 주문 ID는 화면과 이 브라우저에 남아 결제 확인에 쓸 수 있어요.",
-      expired: "이용 기간({n}일)이 끝나 잠금 상태로 돌아갔어요. 다시 결제하면 바로 열려요.",
+      lockFoot: "PayPal 계정이나 카드로 1회 결제하면 24시간 동안 이 브라우저에서 타로 & 사주 심화 리포트가 열려요. 주문 ID는 화면과 이 브라우저에 남아 결제 확인에 쓸 수 있어요.",
+      lockFootP: "페이앱에서 카드·계좌이체 등으로 1회 결제하면 24시간 동안 이 브라우저에서 타로 & 사주 심화 리포트가 열려요. 주문 ID는 화면과 이 브라우저에 남아 결제 확인에 쓸 수 있어요.",
+      expired: "이용 기간(24시간)이 끝나 잠금 상태로 돌아갔어요. 다시 결제하면 바로 열려요.",
       openBar: "심화 리포트 열림 · PayPal 결제",
       openBarP: "심화 리포트 열림 · 페이앱 결제",
       orderIdLabel: "주문 ID",
       untilLabel: "{d}까지",
       copy: "주문 ID 복사",
       copied: "주문 ID를 복사했어요",
-      passBadge: "ceptall {n}일 심화 리포트",
-      passSub: "{n}일 · 이 앱 전용 이용권",
-      passLine: "결제 1회로 <b>타로 & 사주 심화 리포트</b>가 {n}일 동안 열려요.",
+      passBadge: "ceptall 24시간 심화 리포트",
+      passSub: "24시간 · 이 앱 전용 이용권",
+      passLine: "결제 1회로 <b>타로 & 사주 심화 리포트</b>가 24시간 동안 열려요.",
       appMbti: "MBTI 심화",
       appIdeal: "이상형 도감 심화",
       appTarot: "타로 & 사주 심화",
       featsHead: "결제 즉시 열리는 것",
-      priceSmall: "{n}일 이용권",
-      valueNote: "커피 한 잔보다 저렴한 30일",
+      priceSmall: "24시간 이용권",
+      valueNote: "커피 한 잔보다 저렴한 24시간",
       loadingP: "페이앱 결제창을 준비하는 중…",
       payTitleP: "페이앱으로 결제하고 심화 리포트 바로 열기",
-      paySubP: "{n}일 이용권 · 결제가 끝나면 이 브라우저에서 이 리포트가 열려요",
+      paySubP: "24시간 이용권 · 결제가 끝나면 이 브라우저에서 이 리포트가 열려요",
       payappSecure: "결제는 페이앱(PayApp)에서 안전하게 처리되고, 카드 정보는 이 사이트에 저장되지 않아요.",
       payappBtn: "페이앱으로 결제 · {amount}",
       payappPreparing: "페이앱 결제창을 여는 중이에요…",
@@ -1252,11 +1254,12 @@
       payappPhonePh: "010-1234-5678",
       payappPhoneHint: "페이앱 결제창으로 바로 이동하는 데 쓰여요. 문자는 발송하지 않아요.",
       payappPhoneReq: "휴대폰 번호를 입력해 주세요. (예: 010-1234-5678)",
-      payappPhoneBad: "휴대폰 번호를 다시 확인해 주세요. (예: 010-1234-5678)"
+      payappPhoneBad: "휴대폰 번호를 다시 확인해 주세요. (예: 010-1234-5678)",
+      keepNote: "결제한 브라우저에서 24시간 동안 유지됩니다"
     },
     en: {
       payTitle: "Pay with PayPal and unlock this deep report",
-      paySub: "{n}-day pass · this deep report opens in this browser once payment completes",
+      paySub: "24-hour pass · this deep report opens in this browser once payment completes",
       loading: "Loading PayPal checkout…",
       sdkFail: "Couldn't load the PayPal checkout button. Check your connection and refresh the page.",
       noRender: "PayPal checkout can't be shown in this browser. Please open this page in another browser.",
@@ -1276,30 +1279,30 @@
       dodoNewTab: "Please complete the payment in the new window. This screen unlocks automatically when it's done.",
       dodoSecure: "Payment is processed securely by Dodo Payments. Card details are never stored on this site.",
       payTitleD: "Pay with Dodo Payments and unlock this deep report",
-      paySubD: "{n}-day pass · pay by card, Kakao Pay, Naver Pay or PAYCO and this deep report unlocks right away",
-      lockFootD: "A single payment with Dodo Payments (card, Kakao Pay, Naver Pay or PAYCO) opens the Tarot & Saju deep report in this browser for {n} days. Your order ID stays on this screen and in this browser for payment support.",
+      paySubD: "24-hour pass · pay by card, Kakao Pay, Naver Pay or PAYCO and this deep report unlocks right away",
+      lockFootD: "A single payment with Dodo Payments (card, Kakao Pay, Naver Pay or PAYCO) opens the Tarot & Saju deep report in this browser for 24 hours. Your order ID stays on this screen and in this browser for payment support.",
       openBarD: "Deep report unlocked · Dodo Payments",
-      lockFoot: "One payment with PayPal or a card opens the Tarot & Saju deep report in this browser for {n} days. Your order ID stays on screen and in this browser so you can check the payment.",
-      lockFootP: "One payment with PayApp (card, bank transfer and other PayApp methods) opens the Tarot & Saju deep report in this browser for {n} days. Your order ID stays on screen and in this browser so you can check the payment.",
-      expired: "Your {n}-day pass has ended and the report is locked again. Pay again to reopen it.",
+      lockFoot: "One payment with PayPal or a card opens the Tarot & Saju deep report in this browser for 24 hours. Your order ID stays on screen and in this browser so you can check the payment.",
+      lockFootP: "One payment with PayApp (card, bank transfer and other PayApp methods) opens the Tarot & Saju deep report in this browser for 24 hours. Your order ID stays on screen and in this browser so you can check the payment.",
+      expired: "Your 24-hour pass has ended and the report is locked again. Pay again to reopen it.",
       openBar: "Deep report open · paid with PayPal",
       openBarP: "Deep report open · paid with PayApp",
       orderIdLabel: "Order ID",
       untilLabel: "until {d}",
       copy: "Copy order ID",
       copied: "Order ID copied",
-      passBadge: "ceptall {n}-day deep report",
-      passSub: "{n} days · this app only",
-      passLine: "One payment opens the <b>Tarot & Saju deep report</b> for {n} days.",
+      passBadge: "ceptall 24-hour deep report",
+      passSub: "24 hours · this app only",
+      passLine: "One payment opens the <b>Tarot & Saju deep report</b> for 24 hours.",
       appMbti: "MBTI deep",
       appIdeal: "Ideal Type deep",
       appTarot: "Tarot & Saju deep",
       featsHead: "Opens the moment you pay",
-      priceSmall: "{n}-day pass",
-      valueNote: "Less than one coffee for 30 days",
+      priceSmall: "24-hour pass",
+      valueNote: "Less than one coffee for 24 hours",
       loadingP: "Preparing the PayApp checkout…",
       payTitleP: "Pay with PayApp and unlock this deep report",
-      paySubP: "{n}-day pass · this deep report opens in this browser once payment completes",
+      paySubP: "24-hour pass · this deep report opens in this browser once payment completes",
       payappSecure: "Payment is processed securely by PayApp; card details are never stored on this site.",
       payappBtn: "Pay with PayApp · {amount}",
       payappPreparing: "Opening the PayApp checkout…",
@@ -1314,11 +1317,12 @@
       payappPhonePh: "010-1234-5678",
       payappPhoneHint: "Used to open the PayApp checkout directly. No SMS is sent.",
       payappPhoneReq: "Please enter your mobile number (e.g., 010-1234-5678).",
-      payappPhoneBad: "Please check your mobile number (e.g., 010-1234-5678)."
+      payappPhoneBad: "Please check your mobile number (e.g., 010-1234-5678).",
+      keepNote: "Stays active for 24 hours in the browser you paid with"
     },
     ja: {
       payTitle: "PayPalで支払って深掘りレポートをすぐ開く",
-      paySub: "{n}日利用券 · 決済が完了すると、このブラウザでこのレポートが開きます",
+      paySub: "24時間利用券 · 決済が完了すると、このブラウザでこのレポートが開きます",
       loading: "PayPal決済ボタンを読み込んでいます…",
       sdkFail: "PayPal決済ボタンを読み込めませんでした。通信状況を確認して再読み込みしてください。",
       noRender: "このブラウザではPayPal決済ボタンを表示できません。別のブラウザで開いてください。",
@@ -1338,30 +1342,30 @@
       dodoNewTab: "新しいウィンドウでお支払いを完了してください。完了するとこの画面が自動的に開きます。",
       dodoSecure: "決済はDodo Paymentsで安全に処理され、カード情報がこのサイトに保存されることはありません。",
       payTitleD: "Dodo Paymentsで決済して深掘りレポートをすぐに開く",
-      paySubD: "{n}日利用券 · カード・Kakao Pay・Naver Pay・PAYCOで決済するとこのレポートがすぐに開きます",
-      lockFootD: "Dodo Paymentsでカード・Kakao Pay・Naver Pay・PAYCOを使って1回決済すると、{n}日間このブラウザでタロット＆四柱の深掘りレポートが開きます。注文IDは画面とこのブラウザに残り、決済確認に使えます。",
+      paySubD: "24時間利用券 · カード・Kakao Pay・Naver Pay・PAYCOで決済するとこのレポートがすぐに開きます",
+      lockFootD: "Dodo Paymentsでカード・Kakao Pay・Naver Pay・PAYCOを使って1回決済すると、24時間このブラウザでタロット＆四柱の深掘りレポートが開きます。注文IDは画面とこのブラウザに残り、決済確認に使えます。",
       openBarD: "深読みレポート解放 · Dodo Payments決済",
-      lockFoot: "PayPalアカウントまたはカードで1回支払うと、{n}日間このブラウザでタロット＆四柱の深掘りレポートが開きます。注文IDは画面とこのブラウザに残るので、決済確認に使えます。",
-      lockFootP: "PayAppでカード・銀行振込などを使って1回決済すると、{n}日間このブラウザでタロット＆四柱の深掘りレポートが開きます。注文IDは画面とこのブラウザに残るので、決済確認に使えます。",
-      expired: "利用期間（{n}日）が終わり、再びロックされました。もう一度支払うとすぐに開きます。",
+      lockFoot: "PayPalアカウントまたはカードで1回支払うと、24時間このブラウザでタロット＆四柱の深掘りレポートが開きます。注文IDは画面とこのブラウザに残るので、決済確認に使えます。",
+      lockFootP: "PayAppでカード・銀行振込などを使って1回決済すると、24時間このブラウザでタロット＆四柱の深掘りレポートが開きます。注文IDは画面とこのブラウザに残るので、決済確認に使えます。",
+      expired: "利用期間（24時間）が終わり、再びロックされました。もう一度支払うとすぐに開きます。",
       openBar: "深掘りレポート表示中 · PayPal決済",
       openBarP: "深掘りレポート表示中 · PayApp決済",
       orderIdLabel: "注文ID",
       untilLabel: "{d}まで",
       copy: "注文IDをコピー",
       copied: "注文IDをコピーしました",
-      passBadge: "ceptall {n}日 深掘りレポート",
-      passSub: "{n}日 · このアプリ専用",
-      passLine: "1回の決済で<b>タロット＆四柱の深掘りレポート</b>が{n}日間開きます。",
+      passBadge: "ceptall 24時間 深掘りレポート",
+      passSub: "24時間 · このアプリ専用",
+      passLine: "1回の決済で<b>タロット＆四柱の深掘りレポート</b>が24時間開きます。",
       appMbti: "MBTI深掘り",
       appIdeal: "理想のタイプ深掘り",
       appTarot: "タロット＆四柱深掘り",
       featsHead: "決済するとすぐに開く内容",
-      priceSmall: "{n}日利用券",
-      valueNote: "コーヒー1杯より安い30日間",
+      priceSmall: "24時間利用券",
+      valueNote: "コーヒー1杯より安い24時間",
       loadingP: "PayAppの決済画面を準備しています…",
       payTitleP: "PayAppで支払って深掘りレポートをすぐ開く",
-      paySubP: "{n}日利用券 · 決済が完了すると、このブラウザでこのレポートが開きます",
+      paySubP: "24時間利用券 · 決済が完了すると、このブラウザでこのレポートが開きます",
       payappSecure: "決済はPayAppで安全に処理され、カード情報はこのサイトに保存されません。",
       payappBtn: "PayAppで決済 · {amount}",
       payappPreparing: "PayAppの決済画面を開いています…",
@@ -1376,11 +1380,12 @@
       payappPhonePh: "010-1234-5678",
       payappPhoneHint: "PayAppの決済画面へ直接移動するために使います。SMSは送信しません。",
       payappPhoneReq: "携帯電話番号を入力してください（例：010-1234-5678）。",
-      payappPhoneBad: "携帯電話番号をもう一度確認してください（例：010-1234-5678）。"
+      payappPhoneBad: "携帯電話番号をもう一度確認してください（例：010-1234-5678）。",
+      keepNote: "決済したブラウザで24時間有効です"
     },
     es: {
       payTitle: "Paga con PayPal y abre este informe profundo",
-      paySub: "Pase de {n} días · este informe se abre en este navegador en cuanto se completa el pago",
+      paySub: "Pase de 24 horas · este informe se abre en este navegador en cuanto se completa el pago",
       loading: "Cargando el botón de pago de PayPal…",
       sdkFail: "No se pudo cargar el botón de pago de PayPal. Revisa tu conexión y vuelve a cargar la página.",
       noRender: "PayPal no se puede mostrar en este navegador. Abre esta página en otro navegador.",
@@ -1400,30 +1405,30 @@
       dodoNewTab: "Completa el pago en la nueva ventana. Esta pantalla se abrirá automáticamente al terminar.",
       dodoSecure: "Dodo Payments procesa el pago de forma segura. Los datos de tu tarjeta no se guardan en este sitio.",
       payTitleD: "Paga con Dodo Payments y abre este informe profundo al instante",
-      paySubD: "Pase de {n} días · paga con tarjeta, Kakao Pay, Naver Pay o PAYCO y este informe profundo se abre al momento",
-      lockFootD: "Un solo pago con Dodo Payments (tarjeta, Kakao Pay, Naver Pay o PAYCO) abre el informe profundo de Tarot y Saju en este navegador durante {n} días. El ID de pedido queda en esta pantalla y en este navegador para consultas de pago.",
+      paySubD: "Pase de 24 horas · paga con tarjeta, Kakao Pay, Naver Pay o PAYCO y este informe profundo se abre al momento",
+      lockFootD: "Un solo pago con Dodo Payments (tarjeta, Kakao Pay, Naver Pay o PAYCO) abre el informe profundo de Tarot y Saju en este navegador durante 24 horas. El ID de pedido queda en esta pantalla y en este navegador para consultas de pago.",
       openBarD: "Informe profundo abierto · Dodo Payments",
-      lockFoot: "Con un solo pago por PayPal o tarjeta se abre en este navegador el informe profundo de Tarot y Saju durante {n} días. El ID de pedido queda en pantalla y en este navegador para que puedas comprobar el pago.",
-      lockFootP: "Con un solo pago por PayApp (tarjeta, transferencia y otros métodos de PayApp) se abre en este navegador el informe profundo de Tarot y Saju durante {n} días. El ID de pedido queda en pantalla y en este navegador para que puedas comprobar el pago.",
-      expired: "Tu pase de {n} días ha terminado y el informe está bloqueado otra vez. Paga de nuevo para reabrirlo.",
+      lockFoot: "Con un solo pago por PayPal o tarjeta se abre en este navegador el informe profundo de Tarot y Saju durante 24 horas. El ID de pedido queda en pantalla y en este navegador para que puedas comprobar el pago.",
+      lockFootP: "Con un solo pago por PayApp (tarjeta, transferencia y otros métodos de PayApp) se abre en este navegador el informe profundo de Tarot y Saju durante 24 horas. El ID de pedido queda en pantalla y en este navegador para que puedas comprobar el pago.",
+      expired: "Tu pase de 24 horas ha terminado y el informe está bloqueado otra vez. Paga de nuevo para reabrirlo.",
       openBar: "Informe profundo abierto · pagado con PayPal",
       openBarP: "Informe profundo abierto · pagado con PayApp",
       orderIdLabel: "ID de pedido",
       untilLabel: "hasta {d}",
       copy: "Copiar ID de pedido",
       copied: "ID de pedido copiado",
-      passBadge: "Informe profundo de {n} días · ceptall",
-      passSub: "{n} días · solo esta app",
-      passLine: "Un solo pago abre el <b>informe profundo de Tarot y Saju</b> durante {n} días.",
+      passBadge: "Informe profundo de 24 horas · ceptall",
+      passSub: "24 horas · solo esta app",
+      passLine: "Un solo pago abre el <b>informe profundo de Tarot y Saju</b> durante 24 horas.",
       appMbti: "MBTI profundo",
       appIdeal: "Tipo ideal profundo",
       appTarot: "Tarot y Saju profundo",
       featsHead: "Se abre en cuanto pagas",
-      priceSmall: "Pase de {n} días",
-      valueNote: "Menos que un café por 30 días",
+      priceSmall: "Pase de 24 horas",
+      valueNote: "Menos que un café por un día",
       loadingP: "Preparando el pago con PayApp…",
       payTitleP: "Paga con PayApp y abre este informe profundo",
-      paySubP: "Pase de {n} días · este informe se abre en este navegador al completarse el pago",
+      paySubP: "Pase de 24 horas · este informe se abre en este navegador al completarse el pago",
       payappSecure: "PayApp procesa el pago de forma segura. Los datos de tu tarjeta no se guardan en este sitio.",
       payappBtn: "Pagar con PayApp · {amount}",
       payappPreparing: "Abriendo el pago de PayApp…",
@@ -1438,11 +1443,12 @@
       payappPhonePh: "010-1234-5678",
       payappPhoneHint: "Se usa para abrir directamente el pago de PayApp. No se envía ningún SMS.",
       payappPhoneReq: "Introduce tu número de móvil (ej.: 010-1234-5678).",
-      payappPhoneBad: "Revisa tu número de móvil (ej.: 010-1234-5678)."
+      payappPhoneBad: "Revisa tu número de móvil (ej.: 010-1234-5678).",
+      keepNote: "Válido durante 24 horas en el navegador donde realizaste el pago"
     },
     zh: {
       payTitle: "用 PayPal 付款，立即打开这份深度报告",
-      paySub: "{n} 天访问券 · 付款完成后，这份报告将在此浏览器中打开",
+      paySub: "24 小时访问券 · 付款完成后，这份报告将在此浏览器中打开",
       loading: "正在加载 PayPal 付款按钮…",
       sdkFail: "无法加载 PayPal 付款按钮。请检查网络后刷新页面。",
       noRender: "此浏览器无法显示 PayPal 付款按钮。请换一个浏览器打开。",
@@ -1462,30 +1468,30 @@
       dodoNewTab: "请在新窗口中完成付款，完成后此页面会自动解锁。",
       dodoSecure: "付款由 Dodo Payments 安全处理，银行卡信息不会保存在本站。",
       payTitleD: "使用 Dodo Payments 付款，立即解锁这份深度报告",
-      paySubD: "{n} 天访问券 · 使用银行卡、Kakao Pay、Naver Pay 或 PAYCO 付款后，这份报告立即解锁",
-      lockFootD: "在 Dodo Payments 使用银行卡、Kakao Pay、Naver Pay 或 PAYCO 付款一次，即可在此浏览器中解锁 塔罗与四柱深度报告 {n} 天。订单 ID 会保留在页面和此浏览器中，用于付款确认。",
+      paySubD: "24 小时访问券 · 使用银行卡、Kakao Pay、Naver Pay 或 PAYCO 付款后，这份报告立即解锁",
+      lockFootD: "在 Dodo Payments 使用银行卡、Kakao Pay、Naver Pay 或 PAYCO 付款一次，即可在此浏览器中解锁 塔罗与四柱深度报告 24 小时。订单 ID 会保留在页面和此浏览器中，用于付款确认。",
       openBarD: "深度报告已解锁 · Dodo Payments 付款",
-      lockFoot: "用 PayPal 账户或银行卡付款一次，{n} 天内 塔罗与四柱深度报告 将在此浏览器中打开。订单号会显示在页面上并保存在此浏览器中，便于核对付款。",
-      lockFootP: "用 PayApp（银行卡、银行转账等 PayApp 付款方式）付款一次，{n} 天内 塔罗与四柱深度报告 将在此浏览器中打开。订单号会显示在页面上并保存在此浏览器中，便于核对付款。",
-      expired: "{n} 天访问期已结束，报告重新上锁。再次付款即可打开。",
+      lockFoot: "用 PayPal 账户或银行卡付款一次，24 小时内 塔罗与四柱深度报告 将在此浏览器中打开。订单号会显示在页面上并保存在此浏览器中，便于核对付款。",
+      lockFootP: "用 PayApp（银行卡、银行转账等 PayApp 付款方式）付款一次，24 小时内 塔罗与四柱深度报告 将在此浏览器中打开。订单号会显示在页面上并保存在此浏览器中，便于核对付款。",
+      expired: "24 小时访问期已结束，报告重新上锁。再次付款即可打开。",
       openBar: "深度报告已打开 · PayPal 付款",
       openBarP: "深度报告已打开 · PayApp 付款",
       orderIdLabel: "订单号",
       untilLabel: "至 {d}",
       copy: "复制订单号",
       copied: "订单号已复制",
-      passBadge: "ceptall {n} 天深度报告",
-      passSub: "{n} 天 · 仅限本应用",
-      passLine: "一次付款即可在 {n} 天内打开<b>塔罗与四柱深度报告</b>。",
+      passBadge: "ceptall 24 小时深度报告",
+      passSub: "24 小时 · 仅限本应用",
+      passLine: "一次付款即可在 24 小时内打开<b>塔罗与四柱深度报告</b>。",
       appMbti: "MBTI 深读",
       appIdeal: "理想型图鉴深读",
       appTarot: "塔罗 · 四柱深读",
       featsHead: "付款后立即打开",
-      priceSmall: "{n} 天访问券",
-      valueNote: "30 天不到一杯咖啡的价格",
+      priceSmall: "24 小时访问券",
+      valueNote: "24 小时不到一杯咖啡的价格",
       loadingP: "正在准备 PayApp 付款…",
       payTitleP: "用 PayApp 付款，立即打开这份深度报告",
-      paySubP: "{n} 天访问券 · 付款完成后，这份报告将在此浏览器中打开",
+      paySubP: "24 小时访问券 · 付款完成后，这份报告将在此浏览器中打开",
       payappSecure: "付款由 PayApp 安全处理，银行卡信息不会保存在本站。",
       payappBtn: "使用 PayApp 付款 · {amount}",
       payappPreparing: "正在打开 PayApp 付款页面…",
@@ -1500,7 +1506,8 @@
       payappPhonePh: "010-1234-5678",
       payappPhoneHint: "仅用于直接打开 PayApp 付款页面，不会发送短信。",
       payappPhoneReq: "请输入手机号码（例：010-1234-5678）。",
-      payappPhoneBad: "请再次确认手机号码（例：010-1234-5678）。"
+      payappPhoneBad: "请再次确认手机号码（例：010-1234-5678）。",
+      keepNote: "在付款的浏览器中保留 24 小时"
     }
   };
 

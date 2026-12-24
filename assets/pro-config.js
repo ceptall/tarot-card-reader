@@ -1,8 +1,8 @@
 /* =========================================================
-   결제 설정 — 타로 & 사주 심화 리포트 (앱 단독 24시간 이용권 · 2,900원 / $2.99)
+   결제 설정 — 타로 카드 리딩 심화 리포트 (앱 단독 24시간 이용권 · 1,900원 / $1.99)
    ---------------------------------------------------------
-   · 한국어(ko) 방문자 → 페이앱(PayApp · 원화 2,900원)
-   · 해외(en·ja·es·zh) 방문자 → PayPal (USD $2.99)
+   · 한국어(ko) 방문자 → 페이앱(PayApp · 원화 1,900원)
+   · 해외(en·ja·es·zh) 방문자 → PayPal (USD $1.99)
    · ?pay=payapp / ?pay=paypal 로 이 브라우저에서만 수동 전환(테스트)
    · ?pay=dodo 는 기존 Dodo Payments 테스트 분기
    ---------------------------------------------------------
@@ -19,10 +19,11 @@
       결제가 완료된 시점부터 24시간 동안 이 브라우저에서 '이 앱의' 심화 리포트가 열립니다.
       앱마다 저장 키가 달라서 다른 LAB 앱의 잠금은 열어 주지 않습니다.
 
-   4) storageKey / legacyStorageKey
+   4) storageKey / legacyStorageKeys
       storageKey: 이 앱 전용 이용권 기록 키.
-      legacyStorageKey: 예전 '30일 올패스'(3개 앱 공용) 기록 키 — 이미 결제했던 이용자가
-      잠기지 않도록 계속 인정한다. 새 결제는 앱 전용 키에만 저장된다.
+      legacyStorageKeys: 예전 기록 호환용 키 목록(읽기만 인정) — 타로&사주 통합 24시간 이용권 기록
+      (ceptall_pro_purchase_tarot_v1)과 구 30일 올패스 공용 기록(ceptall_pro_purchase_v1).
+      새 결제는 이 앱 전용 키에만 저장된다.
 
    5) payapp
       페이앱(원화) 결제 설정. 금액·결제 확인·피드백 웹훅은 ceptall.co.kr WordPress
@@ -35,21 +36,22 @@ window.PAYPAL_CONFIG = {
   clientId: "BAAeTO2wh0AOvZnensGcDulQF-lwOSKzJBvh9-LALhnGeVCalm7EO4eif_Hh4KZat4m03_AT6GLWE3zRik",
   currency: "USD",
   intent: "capture",
-  amount: "2.99",
-  priceText: "$2.99",
+  amount: "1.99",
+  priceText: "$1.99",
   // PayPal JavaScript SDK — Client ID / USD / capture
   sdkUrl: "https://www.paypal.com/sdk/js?client-id=BAAeTO2wh0AOvZnensGcDulQF-lwOSKzJBvh9-LALhnGeVCalm7EO4eif_Hh4KZat4m03_AT6GLWE3zRik&currency=USD&intent=capture",
   // 기간제 이용권 — 결제 완료 시점부터 accessDays일 (이 앱만)
   accessDays: 1,
   accessHours: 24,
-  priceNote: "24시간 이용권 · 타로 & 사주 심화 리포트",
-  productName: "타로 & 사주 심화 리포트",
-  itemDesc: "ceptall Tarot & Saju Deep Report",
+  priceNote: "24시간 이용권 · 타로 심화 리포트",
+  productName: "타로 심화 리포트",
+  itemDesc: "ceptall Tarot Deep Report",
   appId: "tarot",
   // 이 앱 전용 이용권 저장 키 (앱끼리 서로 열어 주지 않는다)
-  storageKey: "ceptall_pro_purchase_tarot_v1",
-  // 예전 '30일 올패스' 공용 기록 — 이미 결제한 이용자 호환용으로 계속 인정
-  legacyStorageKey: "ceptall_pro_purchase_v1",
+  storageKey: "ceptall_pro_purchase_tarot_v2",
+  // 예전 기록 호환(읽기만): 타로&사주 통합 24시간 이용권 → 구 30일 올패스
+  legacyStorageKeys: ["ceptall_pro_purchase_tarot_v1", "ceptall_pro_purchase_v1"],
+  legacyStorageKey: "",
   // 운영자 검수용 미리보기 파라미터 (?preview=pro)
   previewParam: "preview",
   previewValue: "pro",
@@ -58,7 +60,7 @@ window.PAYPAL_CONFIG = {
      라이브 전환: 아래 default 를 true 로 바꾸면 방문자 전부가 Dodo로 결제한다.
      상품 ID·API 키는 n8n 안에만 있고 프론트엔드에는 비밀값이 없다. */
   dodo: {
-    enabled: true,
+    enabled: false,
     default: false,
     payParam: "pay",
     appCode: "tarot",
@@ -66,15 +68,15 @@ window.PAYPAL_CONFIG = {
     verifyUrl: "https://n8n.ceptall.co.kr/webhook/dodo-verify"
   },
   /* ── PayApp (국내 원화 결제 · WordPress lab-payapp REST 경유) ──
-     한국어(ko) 방문자 → 페이앱(원화 2,900원) · 해외(en·ja·es·zh) → PayPal(USD $2.99)
+     한국어(ko) 방문자 → 페이앱(원화 1,900원) · 해외(en·ja·es·zh) → PayPal(USD $1.99)
      ?pay=payapp / ?pay=paypal 로 이 브라우저에서만 수동 전환(테스트) */
   payapp: {
     enabled: true,
     default: true,
     payParam: "pay",
     appId: "tarot",
-    krw: 2900,
-    krwText: "2,900원",
+    krw: 1900,
+    krwText: "1,900원",
     createUrl: "https://ceptall.co.kr/wp-json/lab-payapp/v1/create",
     verifyUrl: "https://ceptall.co.kr/wp-json/lab-payapp/v1/verify",
     healthUrl: "https://ceptall.co.kr/wp-json/lab-payapp/v1/health",

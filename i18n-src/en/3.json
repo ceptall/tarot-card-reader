@@ -145,8 +145,8 @@
   "keyBtnOnly": "Enter a license key to open",
   "lockfootSale": "This is a {days}-day pass. One purchase opens both the tarot and saju deep reports; enter the license key issued by Polar and it is saved in this browser for {days} days.",
   "lockfootOnly": "With a license key you can open the deep reports. Once entered, the key is saved in this browser for {days} days.",
-  "previewTagSaju": "🔒 The deep report opens after a license key is checked",
-  "previewTagTarot": "🔒 The extra two cards and action advice open after a license key is checked",
+  "previewTagSaju": "🔒 The deep report opens after payment",
+  "previewTagTarot": "🔒 The extra two cards and action advice open after payment",
   "kindSaju": "saju deep report",
   "kindTarot": "tarot deep reading"
  },
@@ -196,8 +196,8 @@
   "returned": "Back from Polar. Paste the license key from the payment email or the Polar customer portal and the deep report opens.",
   "noLinkSheet": "The Polar store isn't connected yet. Once the Checkout Link is set, this button opens the Polar checkout. For now you can look at the deep screens in preview."
  },
- "priceNote": "30-day pass · tarot + saju deep reports",
- "productName": "Tarot & Saju Deep Report",
+ "priceNote": "24-hour pass · Tarot Deep Report",
+ "productName": "Tarot Deep Report",
  "yearCard": "{y} · {gz}",
  "dayunCard": "{y1}–{y2} · {gz} cycle · {lv} {score}",
  "yearHead": "{y} · {gz} · {tg} · {lv} {score}",

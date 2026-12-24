@@ -145,8 +145,8 @@
   "keyBtnOnly": "输入密钥并打开",
   "lockfootSale": "这是{days}天通行证。付款后塔罗深度与八字深度一起打开，输入 Polar 发出的许可证密钥后保存在本浏览器{days}天。",
   "lockfootOnly": "有许可证密钥就能看深度报告。输入后保存在本浏览器{days}天。",
-  "previewTagSaju": "🔒 深度报告正文在确认许可证密钥后打开",
-  "previewTagTarot": "🔒 追加两张与行动建议在确认许可证密钥后打开",
+  "previewTagSaju": "🔒 深度报告正文在付款后打开",
+  "previewTagTarot": "🔒 追加两张与行动建议在付款后打开",
   "kindSaju": "八字深度报告",
   "kindTarot": "塔罗深度解读"
  },
@@ -196,8 +196,8 @@
   "returned": "已从 Polar 返回。粘贴付款完成邮件或 Polar 客户门户里的许可证密钥，深度报告就会打开。",
   "noLinkSheet": "Polar 商店尚未连接。Checkout Link 接上后，这个按钮会直接打开 Polar 结账页。现在可以用预览查看深度页面。"
  },
- "priceNote": "30天通行证 · 塔罗深度 + 八字深度",
- "productName": "塔罗 & 八字深度报告",
+ "priceNote": "24小时通行证 · 塔罗深度报告",
+ "productName": "塔罗深度报告",
  "yearCard": "{y}年 {gz}年",
  "dayunCard": "{y1}~{y2} · {gz} 大运 · {lv} {score}",
  "yearHead": "{y}年 {gz} · {tg} · {lv} {score}",

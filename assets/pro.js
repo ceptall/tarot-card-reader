@@ -1,8 +1,7 @@
 /* =========================================================
-   타로 & 사주 — 유료 심화 리포트 (PRO · 다국어)
-   · 사주 심화: 10년 대운 · 세운(2년) · 분야별 상세 · 용신 개운법
-   · 타로 심화: 추가 2장(장애물·조언) · 5장 종합 · 행동 조언
-   · PayPal Checkout (JavaScript SDK) $2.99 · 1건 결제로 타로·사주 심화가 24시간 열림
+   타로 카드 리딩 — 유료 심화 리포트 (PRO · 다국어)
+   · 타로 심화: 추가 2장(장애물·조언) · 5장 종합 · 카드별 심층 · 4영역(연애·재물·직장·건강) · 시기별 흐름 · 행동 조언
+   · PayPal Checkout (JavaScript SDK) $1.99 / 페이앱 1,900원 · 이 앱 전용 24시간 이용권
    · 모든 문구는 assets/lang/*.js 팩에서 온다 (계산은 키로만)
    ========================================================= */
 (function (window, document) {
@@ -13,17 +12,6 @@
   function T(k, v) { return I.t(k, v); }
   function F(s, v) { return I.fmt(s, v); }
   function PR() { return P().pro || {}; }
-  function SA() { return P().saju || {}; }
-
-  function eln(k) { const e = (SA().el || {})[k]; return e ? e.n : k; }
-  function elfull(k) { const e = (SA().el || {})[k]; return e ? e.full : k; }
-  function posName(p) { return (SA().pos || {})[p] || p; }
-  function tgName(t) { return (PR().tgNames || {})[t] || t; }
-  function grpName(g) { return (PR().groups || {})[g] || g; }
-  function remedyOf(k) { return (PR().remedy || {})[k] || {}; }
-  function organOf(k) { return (PR().organ || {})[k] || ""; }
-  function excessOf(k) { return (PR().excess || {})[k] || ""; }
-  function sibgOf(g) { return (PR().sibg || {})[g] || (PR().sibg || {}).비겁 || { theme: "", open: "", care: "" }; }
 
   const CONFIG = Object.assign(
     {
@@ -31,21 +19,22 @@
       clientId: "",
       currency: "USD",
       intent: "capture",
-      amount: "2.99",
-      priceText: "$2.99",
+      amount: "1.99",
+      priceText: "$1.99",
       // 기간제 이용권 — 결제 완료 시점부터 24시간 (accessDays: 1일) · 이 앱의 심화 리포트만 열림
       accessDays: 1,
       accessHours: 24,
-      priceNote: "24시간 이용권 · 타로 & 사주 심화 리포트",
-      productName: "타로 & 사주 심화 리포트",
+      priceNote: "24시간 이용권 · 타로 심화 리포트",
+      productName: "타로 심화 리포트",
       // PayPal 결제창에 표시되는 상품 설명
-      itemDesc: "ceptall Tarot & Saju Deep Report",
+      itemDesc: "ceptall Tarot Deep Report",
       sdkUrl: "",
       appId: "tarot",
       // 이 앱 전용 이용권 저장 키 (앱끼리 서로 열어 주지 않는다)
-      storageKey: "ceptall_pro_purchase_tarot_v1",
-      // 예전 '30일 올패스' 공용 기록 — 이미 결제한 이용자 호환용으로 계속 인정
-      legacyStorageKey: "ceptall_pro_purchase_v1",
+      storageKey: "ceptall_pro_purchase_tarot_v2",
+      // 예전 기록 호환(읽기만): 타로&사주 통합 24시간 이용권 → 구 30일 올패스
+      legacyStorageKeys: ["ceptall_pro_purchase_tarot_v1", "ceptall_pro_purchase_v1"],
+      legacyStorageKey: "",
       previewParam: "preview",
       previewValue: "pro",
       dodo: { enabled: false, default: false, payParam: "pay", appCode: "", checkoutUrl: "", verifyUrl: "" },
@@ -91,7 +80,6 @@
     preview: false,
     purch: null,
     expired: false,
-    saju: null,
     tarot: null,
     sheetKind: "saju",
     sheetNotice: null,
@@ -167,12 +155,21 @@
   }
   /* 이 앱 전용 기록을 먼저 보고, 없으면 예전 '30일 올패스' 공용 기록(legacyStorageKey)을 인정한다.
      (공용 기록으로 이미 결제했던 이용자가 잠기지 않도록 — 새 결제는 앱 전용 키에만 저장된다) */
+  function legacyKeys() {
+    const out = [];
+    if (Array.isArray(CONFIG.legacyStorageKeys)) { CONFIG.legacyStorageKeys.forEach(function (k) { if (k) out.push(k); }); }
+    if (CONFIG.legacyStorageKey) out.push(CONFIG.legacyStorageKey);
+    return out.filter(function (k, i, a) { return k !== CONFIG.storageKey && a.indexOf(k) === i; });
+  }
   function loadPurchase() {
     const own = readPurchaseKey(CONFIG.storageKey);
-    const legacy = (CONFIG.legacyStorageKey && CONFIG.legacyStorageKey !== CONFIG.storageKey) ? readPurchaseKey(CONFIG.legacyStorageKey) : null;
     if (own && recordValid(own)) return own;
-    if (legacy && recordValid(legacy)) return legacy;
-    return own || legacy;
+    const keys = legacyKeys();
+    for (let i = 0; i < keys.length; i++) {
+      const legacy = readPurchaseKey(keys[i]);
+      if (legacy && recordValid(legacy)) return legacy;
+    }
+    return own;
   }
   function savePurchase(rec) {
     state.purch = rec;
@@ -214,661 +211,6 @@
   }
   function isUnlocked() {
     return !!(state.preview || recordValid(state.purch));
-  }
-
-  /* =========================================================
-     사주 분석
-     ========================================================= */
-  function tenGod(dayGan, other) {
-    if (!GAN_EL[other]) return "";
-    const de = GAN_EL[dayGan];
-    const oe = GAN_EL[other];
-    const same = GAN_YANG[dayGan] === GAN_YANG[other];
-    if (oe === de) return same ? "비견" : "겁재";
-    if (SHENG[de] === oe) return same ? "식신" : "상관";
-    if (KE[de] === oe) return same ? "편재" : "정재";
-    if (KE[oe] === de) return same ? "편관" : "정관";
-    if (SHENG[oe] === de) return same ? "편인" : "정인";
-    return "";
-  }
-  // 지지는 본기 오행을 글자로 써서 십성을 구한다
-  function zhiTenGod(dayGan, zhi) {
-    const el = ZHI_EL[zhi];
-    if (!el) return "";
-    const de = GAN_EL[dayGan];
-    const same = GAN_YANG[dayGan] === (ZHI_YANG[zhi] === 1);
-    if (el === de) return same ? "비견" : "겁재";
-    if (SHENG[de] === el) return same ? "식신" : "상관";
-    if (KE[de] === el) return same ? "편재" : "정재";
-    if (KE[el] === de) return same ? "편관" : "정관";
-    if (SHENG[el] === de) return same ? "편인" : "정인";
-    return "";
-  }
-
-  function yearGanZhi(year) {
-    try {
-      return Solar.fromYmd(year, 7, 1).getLunar().getYearInGanZhiExact();
-    } catch (e) {
-      return "";
-    }
-  }
-
-  function analyzeSaju(s) {
-    const dayGan = s.dayGan;
-    const dayEl = GAN_EL[dayGan];
-    const pct = s.pct || {};
-    const cnt = s.cnt || {};
-    const gender = s.gender === 0 ? 0 : 1;
-
-    // 원국 (년·월·일·시 순)
-    const order = ["년", "월", "일", "시"];
-    const src = {};
-    (s.pillars || []).forEach((p) => (src[p.pos] = p));
-    const chart = order.map((pos) => {
-      const p = src[pos] || { pos: pos, gan: "", zhi: "", na: "", known: false };
-      return {
-        pos: pos,
-        gan: p.gan,
-        zhi: p.zhi,
-        na: p.na,
-        known: p.known,
-        ganEl: GAN_EL[p.gan] || null,
-        zhiEl: ZHI_EL[p.zhi] || null,
-        tg: p.known ? tenGod(dayGan, p.gan) : "",
-        ztg: p.known ? zhiTenGod(dayGan, p.zhi) : ""
-      };
-    });
-
-    // 신강·신약
-    const support = (pct[dayEl] || 0) + (pct[GEN[dayEl]] || 0);
-    const strength = support >= 56 ? "strong" : support <= 42 ? "weak" : "balanced";
-
-    // 용신 / 희신 / 기신 (억부 요약)
-    const candStrong = [KE[dayEl], INV_KE[dayEl], SHENG[dayEl]];
-    const candWeak = [dayEl, GEN[dayEl]];
-    const byPct = (a, b) => (pct[a] || 0) - (pct[b] || 0);
-    let yongEl, huiEl, giEl;
-    if (strength === "strong") {
-      const c = candStrong.slice().sort(byPct);
-      yongEl = c[0];
-      huiEl = c[1];
-      giEl = [dayEl, GEN[dayEl]].sort((a, b) => (pct[b] || 0) - (pct[a] || 0))[0];
-    } else if (strength === "weak") {
-      const c = candWeak.slice().sort(byPct);
-      yongEl = c[0];
-      huiEl = c[1];
-      giEl = candStrong.slice().sort((a, b) => (pct[b] || 0) - (pct[a] || 0))[0];
-    } else {
-      yongEl = ELS.slice().sort(byPct)[0];
-      huiEl = ELS.slice().sort(byPct)[1];
-      giEl = ELS.slice().sort((a, b) => (pct[b] || 0) - (pct[a] || 0))[0];
-    }
-    if (giEl === yongEl) giEl = ELS.filter((e) => e !== yongEl).sort((a, b) => (pct[b] || 0) - (pct[a] || 0))[0];
-
-    // 십성 분포 (일간 제외, 천간·지지 본기 기준)
-    const tgCount = {};
-    chart.forEach((c) => {
-      if (!c.known) return;
-      if (c.pos !== "일" && c.tg) tgCount[c.tg] = (tgCount[c.tg] || 0) + 1;
-      if (c.ztg) tgCount[c.ztg] = (tgCount[c.ztg] || 0) + 1;
-    });
-    const tgList = Object.keys(tgCount).sort((a, b) => tgCount[b] - tgCount[a] || (a < b ? -1 : 1));
-    const grpCount = {};
-    tgList.forEach((tg) => {
-      const g = TG_GROUP[tg] || "비겁";
-      grpCount[g] = (grpCount[g] || 0) + tgCount[tg];
-    });
-    const grpList = Object.keys(grpCount).sort((a, b) => grpCount[b] - grpCount[a] || (a < b ? -1 : 1));
-
-    const A = {
-      dayGan, dayEl, pct, cnt, gender, chart, support, strength,
-      yongEl, huiEl, giEl, tgCount, tgList, grpCount, grpList,
-      jaeEl: KE[dayEl], gwanEl: INV_KE[dayEl],
-      spouseEl: gender === 1 ? KE[dayEl] : INV_KE[dayEl],
-      bioEl: gender === 1 ? INV_KE[dayEl] : KE[dayEl],
-      strongest: ELS.slice().sort((a, b) => (pct[b] || 0) - (pct[a] || 0))[0],
-      weakest: ELS.slice().sort(byPct)[0],
-      chong: [], hap: []
-    };
-
-    // 원국 지지 관계
-    const zhis = chart.filter((c) => c.known && c.zhi);
-    for (let i = 0; i < zhis.length; i++) {
-      for (let j = i + 1; j < zhis.length; j++) {
-        if (CHONG[zhis[i].zhi] === zhis[j].zhi) A.chong.push({ a: zhis[i].pos, b: zhis[j].pos });
-        if (HAP[zhis[i].zhi] === zhis[j].zhi) A.hap.push({ a: zhis[i].pos, b: zhis[j].pos });
-      }
-    }
-
-    // 대운
-    A.yun = { list: [], startAge: null, forward: null, note: "", usable: false };
-    try {
-      const yun = s.ec.getYun(gender, 1);
-      A.yun.forward = !!yun.isForward();
-      const dy = yun.getDaYun(9) || [];
-      A.yun.usable = dy.length > 1;
-      if (dy.length > 1) A.yun.startAge = dy[1].getStartAge();
-      for (let i = 1; i < dy.length; i++) {
-        const d = dy[i];
-        const gz = d.getGanZhi();
-        if (!gz) continue;
-        const ganEl = GAN_EL[gz.charAt(0)];
-        const zhiEl = ZHI_EL[gz.charAt(1)];
-        const item = {
-          gz, ganEl, zhiEl,
-          gan: gz.charAt(0), zhi: gz.charAt(1),
-          startYear: d.getStartYear(), endYear: d.getEndYear(),
-          startAge: d.getStartAge(), endAge: d.getEndAge(),
-          tg: tenGod(dayGan, gz.charAt(0)),
-          ztg: zhiTenGod(dayGan, gz.charAt(1))
-        };
-        item.chong = [];
-        zhis.forEach((c) => {
-          if (CHONG[c.zhi] === gz.charAt(1)) item.chong.push({ pos: c.pos, zhi: c.zhi });
-        });
-        item.score = clamp(luckScore(ganEl, zhiEl, A) - item.chong.length * 5, 28, 96);
-        item.lv = lvOf(item.score);
-        A.yun.list.push(item);
-      }
-    } catch (e) {
-      A.yun.note = (PR().dayun || {}).noTimeNote || "";
-    }
-    if (!A.yun.usable) A.yun.note = (PR().dayun || {}).unusableNote || "";
-    const nowY = new Date().getFullYear();
-    A.yun.nowIndex = -1;
-    A.yun.list.forEach((d, i) => {
-      if (nowY >= d.startYear && nowY <= d.endYear) A.yun.nowIndex = i;
-    });
-
-    // 세운: 올해 · 내년 · 내후년
-    A.years = [];
-    [nowY, nowY + 1, nowY + 2].forEach((y) => {
-      const gz = yearGanZhi(y);
-      if (!gz || gz.length < 2) return;
-      const ganEl = GAN_EL[gz.charAt(0)];
-      const zhiEl = ZHI_EL[gz.charAt(1)];
-      const yr = {
-        y, gz, gan: gz.charAt(0), zhi: gz.charAt(1), ganEl, zhiEl,
-        tg: tenGod(dayGan, gz.charAt(0)),
-        ztg: zhiTenGod(dayGan, gz.charAt(1)),
-        chong: [], hap: []
-      };
-      zhis.forEach((c) => {
-        if (CHONG[c.zhi] === gz.charAt(1)) yr.chong.push({ pos: c.pos, zhi: c.zhi });
-        if (HAP[c.zhi] === gz.charAt(1)) yr.hap.push({ pos: c.pos, zhi: c.zhi });
-      });
-      yr.score = clamp(luckScore(ganEl, zhiEl, A) - yr.chong.length * 6 + yr.hap.length * 2, 28, 96);
-      yr.lv = lvOf(yr.score);
-      A.years.push(yr);
-    });
-
-    A.nowYear = A.years[0] || null;
-    A.nextYear = A.years[1] || null;
-    A.fields = buildFields(A);
-    return A;
-  }
-
-  function relDelta(elA, A) {
-    const de = A.dayEl;
-    if (elA === de) return A.strength === "strong" ? -2 : 6;
-    if (SHENG[elA] === de) return 8; // 인성: 나를 생함
-    if (SHENG[de] === elA) return 4; // 식상
-    if (KE[de] === elA) return A.strength === "strong" ? 7 : 2; // 재성
-    if (KE[elA] === de) return A.strength === "weak" ? 7 : 4; // 관성
-    return 0;
-  }
-  function luckScore(ganEl, zhiEl, A) {
-    let sc = 55;
-    sc += relDelta(ganEl, A) * 1.7;
-    sc += relDelta(zhiEl, A) * 1.4;
-    if (ganEl === A.yongEl) sc += 13; else if (ganEl === A.huiEl) sc += 6;
-    if (zhiEl === A.yongEl) sc += 9; else if (zhiEl === A.huiEl) sc += 4;
-    if (ganEl === A.giEl) sc -= 9;
-    if (zhiEl === A.giEl) sc -= 6;
-    if ((A.pct[ganEl] || 0) >= 40) sc -= 4;
-    return clamp(round(sc), 28, 96);
-  }
-  function lvOf(score) {
-    const lv = PR().lv || {};
-    if (score >= 78) return { k: "good", label: lv.good || "" };
-    if (score >= 62) return { k: "mid", label: lv.mid || "" };
-    if (score >= 48) return { k: "care", label: lv.warn || "" };
-    return { k: "care", label: lv.low || "" };
-  }
-  function stageOf(age) {
-    const arr = PR().stage || [];
-    const i = age < 10 ? 0 : age < 20 ? 1 : age < 30 ? 2 : age < 40 ? 3 : age < 50 ? 4 : age < 60 ? 5 : age < 70 ? 6 : 7;
-    return arr[i] || "";
-  }
-
-  function yongsinLine(A, els) {
-    const L = PR().yong || {};
-    const hit = els.filter(Boolean);
-    if (hit.indexOf(A.yongEl) >= 0) return F(L.hit, { el: elfull(A.yongEl) });
-    if (hit.indexOf(A.huiEl) >= 0) return F(L.hui, { el: elfull(A.huiEl) });
-    if (hit.indexOf(A.giEl) >= 0) return F(L.gi, { el: elfull(A.giEl) });
-    const rem = remedyOf(A.yongEl);
-    return F(L.none, { el: elfull(A.yongEl), color: rem.color || "", dir: rem.dir || "" });
-  }
-
-  function chongTag(c) {
-    return F((PR().tags || {}).chong, { a: posName(c.a), b: posName(c.b) });
-  }
-  function hapTag(c) {
-    return F((PR().tags || {}).hap, { a: posName(c.a), b: posName(c.b) });
-  }
-  function zhiHit(c) {
-    return F(PR().posZhi, { pos: posName(c.pos), zhi: c.zhi });
-  }
-
-  function dayunParagraph(A, d) {
-    const L = PR().dayun || {};
-    const grp = TG_GROUP[d.tg] || "비겁";
-    const zgrp = TG_GROUP[d.ztg] || grp;
-    const sb = sibgOf(grp);
-    const zsb = sibgOf(zgrp);
-    const oc = PR().outcome || {};
-    const p1 = F(L.p1, {
-      y1: d.startYear, y2: d.endYear, a1: d.startAge, a2: d.endAge,
-      theme: sb.theme, stage: stageOf(d.startAge), open: sb.open
-    });
-    const p2 = F(L.p2, {
-      tg: tgName(d.tg), grp: grpName(grp),
-      ztg: tgName(d.ztg), zgrp: grpName(zgrp),
-      zcare: zgrp !== grp ? " " + zsb.care : "",
-      care: sb.care,
-      chong: d.chong && d.chong.length ? F(L.chong, { list: d.chong.map(zhiHit).join(PR().chongListSep || ", ") }) : ""
-    });
-    const p3 = yongsinLine(A, [d.ganEl, d.zhiEl]) +
-      (d.score >= 78 ? oc.dayunGood : d.score >= 62 ? oc.dayunMid : oc.dayunLow);
-    return { p1, p2, p3 };
-  }
-
-  function yearReading(A, yr) {
-    const L = PR().year || {};
-    const grp = TG_GROUP[yr.tg] || "비겁";
-    const zgrp = TG_GROUP[yr.ztg] || grp;
-    const sb = sibgOf(grp);
-    const zsb = sibgOf(zgrp);
-    const oc = PR().outcome || {};
-    const p1 = F(L.p1, {
-      y: yr.y, gz: yr.gz, gan: A.dayGan,
-      tg: tgName(yr.tg), ztg: tgName(yr.ztg),
-      theme: sb.theme
-    });
-    const p2 = F(L.p2, { open: sb.open, zcare: zgrp !== grp ? " " + zsb.care : "", care: sb.care });
-    let rel = "";
-    if (yr.chong.length) rel += F(L.chong, { list: yr.chong.map(zhiHit).join(PR().chongListSep || ", ") });
-    if (yr.hap.length) rel += F(L.hap, { list: yr.hap.map(zhiHit).join(PR().chongListSep || ", ") });
-    if (!rel) rel = L.noRel || "";
-    const p3 = yongsinLine(A, [yr.ganEl, yr.zhiEl]) +
-      (yr.score >= 78 ? oc.yearGood : yr.score >= 62 ? oc.yearMid : oc.yearLow);
-    const doList = ((PR().tgDo || {})[grp] || (PR().tgDo || {}).비겁 || []).slice();
-    if (zgrp !== grp) ((PR().tgDo || {})[zgrp] || []).forEach((x) => { if (doList.indexOf(x) < 0 && doList.length < 3) doList.push(x); });
-    const avoidList = (PR().tgAvoid || {})[grp] || "";
-    return { p1, p2, p3, rel, do: doList, avoid: avoidList };
-  }
-
-  /* ---------- 분야별 상세 ---------- */
-  function buildFields(A) {
-    const p = A.pct;
-    const st = A.strength;
-    const yong = A.yongEl, hui = A.huiEl, gi = A.giEl;
-    const FL = PR().fields || {};
-    const rem = (k) => remedyOf(k);
-    const band = (score) => (score >= 70 ? "high" : score >= 50 ? "mid" : "low");
-
-    // 재물
-    const jae = A.jaeEl;
-    const mp = p[jae] || 0;
-    const moneyScore = clamp(round(
-      50 + (mp - 20) * 1.15 + (st === "strong" ? 7 : st === "weak" ? -3 : 2) +
-      (yong === jae ? 12 : hui === jae ? 6 : 0) - (gi === jae ? 8 : 0)
-    ), 28, 95);
-
-    // 직업·사업
-    const gwan = A.gwanEl;
-    const gp = p[gwan] || 0;
-    const workScore = clamp(round(
-      50 + (gp - 18) * 1.2 + (st === "weak" ? 6 : st === "strong" ? 0 : 4) +
-      (yong === gwan ? 10 : hui === gwan ? 5 : 0) - (gi === gwan ? 7 : 0) +
-      ((p[A.bioEl] || 0) >= 30 ? 4 : 0)
-    ), 28, 95);
-
-    // 연애·대인
-    const sp = A.spouseEl;
-    const spp = p[sp] || 0;
-    const loveScore = clamp(round(
-      50 + (spp - 20) * 1.05 + A.hap.length * 3 - A.chong.length * 4 +
-      (yong === sp ? 8 : hui === sp ? 4 : 0)
-    ), 28, 95);
-
-    // 건강
-    const maxP = Math.max(p.wood || 0, p.fire || 0, p.earth || 0, p.metal || 0, p.water || 0);
-    const minP = Math.min(p.wood || 0, p.fire || 0, p.earth || 0, p.metal || 0, p.water || 0);
-    const healthScore = clamp(round(74 - Math.max(0, maxP - 38) * 1.15 - (minP < 8 ? 7 : 0) + (st === "balanced" ? 4 : 0)), 28, 95);
-
-    const Fm = FL.money || {}, Fw = FL.work || {}, Fl = FL.love || {}, Fh = FL.health || {};
-    const F_ = {};
-
-    /* --- 재물운 --- */
-    const moneyLevel = mp >= 30 ? (Fm.level || {}).high : mp >= 15 ? (Fm.level || {}).mid : (Fm.level || {}).low;
-    const moneyOutcome = moneyScore >= 70 ? (Fm.outcome || {}).high : moneyScore >= 50 ? (Fm.outcome || {}).mid : (Fm.outcome || {}).low;
-    F_.money = {
-      ico: "🪙", title: Fm.title, score: moneyScore,
-      head: (Fm.head || {})[band(moneyScore)],
-      p1: F(Fm.p1, { el: elfull(jae), pct: mp, level: moneyLevel, body: (Fm.body || {})[st] }),
-      p2: F(Fm.p2, { outcome: moneyOutcome, el: elfull(jae), remedy: rem(jae).money || "" }),
-      act: moneyScore >= 70 ? (Fm.act || {}).high : (Fm.act || {}).low
-    };
-
-    /* --- 직업·사업운 --- */
-    const workBody = gp < 10 ? (Fw.body || {}).none : (Fw.body || {})[st];
-    const workEl = gp >= 10 ? gwan : A.yongEl;
-    const workOutcome = workScore >= 70 ? (Fw.outcome || {}).high : workScore >= 50 ? (Fw.outcome || {}).mid : (Fw.outcome || {}).low;
-    F_.work = {
-      ico: "💼", title: Fw.title, score: workScore,
-      head: (Fw.head || {})[band(workScore)],
-      p1: F(Fw.p1, { el: elfull(gwan), pct: gp, body: workBody }),
-      p2: F(Fw.p2, { outcome: workOutcome, el: elfull(workEl), remedy: rem(workEl).work || "" }),
-      act: workScore >= 70 ? (Fw.act || {}).high : (Fw.act || {}).low
-    };
-
-    /* --- 연애·대인운 --- */
-    const spouseName = A.gender === 1 ? grpName("재성") : grpName("관성");
-    const loveLevel = spp >= 25 ? (Fl.level || {}).high : spp >= 12 ? (Fl.level || {}).mid : (Fl.level || {}).low;
-    const loveOutcome = loveScore >= 70 ? (Fl.outcome || {}).high : loveScore >= 50 ? (Fl.outcome || {}).mid : (Fl.outcome || {}).low;
-    const loveChong = A.chong.length ? F(Fl.chong, { list: A.chong.map(chongTag).join(PR().chongListSep || ", ") }) : "";
-    const loveHap = A.hap.length ? F(Fl.hap, { list: A.hap.map(hapTag).join(PR().chongListSep || ", ") }) : (Fl.hapNone || "");
-    F_.love = {
-      ico: "💗", title: Fl.title, score: loveScore,
-      head: (Fl.head || {})[band(loveScore)],
-      p1: F(Fl.p1, { spouse: spouseName, el: elfull(sp), pct: spp, level: loveLevel }),
-      p2: loveChong + loveHap + loveOutcome,
-      act: spp >= 20 ? (Fl.act || {}).high : (Fl.act || {}).low
-    };
-
-    /* --- 건강운 --- */
-    const healthOutcome = healthScore >= 70 ? "high" : healthScore >= 50 ? "mid" : "low";
-    F_.health = {
-      ico: "🌿", title: Fh.title, score: healthScore,
-      head: (Fh.head || {})[healthOutcome],
-      p1: F(Fh.p1, {
-        strong: eln(A.strongest), sp: p[A.strongest] || 0,
-        weak: eln(A.weakest), wp: p[A.weakest] || 0,
-        strongOrgan: organOf(A.strongest), weakOrgan: organOf(A.weakest)
-      }),
-      p2: F(Fh.p2, {
-        minZero: minP < 8 ? F(Fh.minZero, { weakFull: elfull(A.weakest) }) : "",
-        maxOver: maxP >= 40 ? F(Fh.maxOver, { strongFull: elfull(A.strongest), excess: excessOf(A.strongest) }) : "",
-        remedy: rem(A.weakest).health || "",
-        strongOrgan: organOf(A.strongest)
-      }),
-      act: minP < 12 || maxP >= 40
-        ? F((Fh.act || {}).low, { habit: String(((rem(A.weakest).act || [""])[0] || "")).replace(/\s*\([^)]*\)/, "") })
-        : (Fh.act || {}).high
-    };
-
-    return F_;
-  }
-
-  /* =========================================================
-     사주 심화 HTML
-     ========================================================= */
-  function chartHTML(A) {
-    const L = PR().chart || {};
-    return '<div class="pro-chart">' + A.chart.map((c) => {
-      const me = c.pos === "일";
-      if (!c.known) {
-        return '<div class="pc"><div class="pos">' + posName(c.pos) + (SA().posUnit || "") + "</div>" +
-          '<span class="g" style="color:#5d5670">?</span><span class="z" style="color:#4b4560">?</span>' +
-          '<div class="tg">' + esc(L.unknown || "") + "</div><div class=\"elz\">" + esc(L.noHour || "") + "</div></div>";
-      }
-      return '<div class="pc' + (me ? " me" : "") + '">' +
-        '<div class="pos">' + posName(c.pos) + (SA().posUnit || "") + "</div>" +
-        '<span class="g">' + c.gan + "</span>" +
-        '<span class="z">' + c.zhi + "</span>" +
-        '<div class="tg">' + esc(tgName(c.tg)) + "</div>" +
-        '<div class="elz">' + eln(c.ganEl) + "·" + eln(c.zhiEl) + " · " + esc(tgName(c.ztg)) + "</div>" +
-        "</div>";
-    }).join("") + "</div>";
-  }
-
-  function chartTagsHTML(A) {
-    const L = PR().tags || {};
-    const tags = [];
-    tags.push('<span class="pro-tag is-gold">' + esc(F(L.dayGan, { gan: A.dayGan, el: eln(A.dayEl) })) + "</span>");
-    tags.push('<span class="pro-tag">' + esc(F(L.strength, { label: (L.strengthLabel || {})[A.strength], pct: A.support })) + "</span>");
-    tags.push('<span class="pro-tag is-violet">' + esc(F(L.yong, { el: elfull(A.yongEl) })) + "</span>");
-    tags.push('<span class="pro-tag">' + esc(F(L.hui, { el: elfull(A.huiEl) })) + "</span>");
-    A.chong.forEach((t) => tags.push('<span class="pro-tag">' + esc(chongTag(t)) + "</span>"));
-    A.hap.forEach((t) => tags.push('<span class="pro-tag">' + esc(hapTag(t)) + "</span>"));
-    if (A.yun.forward !== null)
-      tags.push('<span class="pro-tag">' + esc(F(L.dayun, {
-        dir: A.yun.forward ? L.fwd : L.back,
-        start: A.yun.startAge ? F(L.dayunStart, { age: A.yun.startAge }) : ""
-      })) + "</span>");
-    return '<div class="pro-chart-note">' + tags.join("") + "</div>";
-  }
-
-  function elBarsHTML(A) {
-    return '<div class="el-bars">' + ELS.map((k) =>
-      '<div class="elbar"><span>' + eln(k) + '</span><div class="t"><i class="el-' + k +
-      '" data-w="' + (A.pct[k] || 0) + '"></i></div><em>' + (A.pct[k] || 0) + "%</em></div>"
-    ).join("") + "</div>";
-  }
-
-  function dayunRailHTML(A) {
-    if (!A.yun.list.length) return '<p class="pro-sub">' + esc(A.yun.note) + "</p>";
-    const nowLabel = esc(PR().nowLabel || "");
-    return '<div class="pro-rail">' + A.yun.list.map((d, i) =>
-      '<div class="pro-railcard' + (i === A.yun.nowIndex ? " is-now" : "") + '" data-now-label="' + nowLabel + '">' +
-      '<div class="ry">' + d.startYear + "–" + d.endYear + "</div>" +
-      '<div class="rgz">' + d.gz + "</div>" +
-      '<div class="rage">' + esc(F(PR().ageRange, { a: d.startAge, b: d.endAge })) + "</div>" +
-      '<span class="rlv lv-' + d.lv.k + '">' + esc(d.lv.label) + " " + d.score + "</span>" +
-      "</div>"
-    ).join("") + "</div>";
-  }
-
-  function yearCardHTML(yr) {
-    const L = PR();
-    return '<div class="pro-year">' +
-      '<div class="yl"><b>' + esc(F(L.yearCard, { y: yr.y, gz: yr.gz })) + "</b><span>" + esc(tgName(yr.tg)) + " · " + esc(tgName(yr.ztg)) + " · " + esc(yr.lv.label) + "</span></div>" +
-      '<div class="ys"><b>' + yr.score + "</b><span>" + esc((L.fieldSec || {}).point || "") + "</span></div>" +
-      "</div>";
-  }
-
-  function deepSajuHTML(s, A) {
-    const L = PR();
-    const name = (s && s.name) || "";
-    const nowD = A.nowYear;
-    const nextD = A.nextYear;
-    const nowIdx = A.yun.nowIndex;
-    const cur = nowIdx >= 0 ? A.yun.list[nowIdx] : null;
-    const next = nowIdx >= 0 ? A.yun.list[nowIdx + 1] : A.yun.list[0];
-    const R = remedyOf(A.yongEl);
-    const CH = L.chart || {};
-    const D2 = L.sajuDeep2 || {};
-    const DG = (L.dayGanDeep || {})[A.dayGan] || {};
-    const SG = (L.strengthGuide || {})[A.strength] || {};
-    const SD = L.sibgDeep || {};
-    const TGL = L.tgLine || {};
-    const WK = L.weak || {};
-    const topGrp = (A.grpList && A.grpList[0]) || "비겁";
-    const topGrpDef = SD[topGrp] || {};
-
-    const dayunDetail = A.yun.list.map((d) => {
-      const t = dayunParagraph(A, d);
-      return '<div class="pro-card" style="padding:15px">' +
-        "<h4><span class=\"ico\">🕰</span>" + esc(F(L.dayunCard, { y1: d.startYear, y2: d.endYear, gz: d.gz, lv: d.lv.label, score: d.score })) + "</h4>" +
-        "<p>" + t.p1 + "</p><p>" + t.p2 + "</p><p>" + t.p3 + "</p>" +
-        "</div>";
-    }).join("");
-
-    const yearBlocks = A.years.map((yr) => {
-      const t = yearReading(A, yr);
-      return '<div class="pro-card" style="padding:16px">' +
-        "<h4><span class=\"ico\">📅</span>" + esc(F(L.yearHead, { y: yr.y, gz: yr.gz, tg: tgName(yr.tg), lv: yr.lv.label, score: yr.score })) + "</h4>" +
-        "<p>" + t.p1 + "</p>" +
-        "<p>" + t.p2 + t.rel + "</p>" +
-        "<p>" + t.p3 + "</p>" +
-        '<div class="pro-tip" style="margin-top:11px"><span class="ti">✅</span><span><b>' + esc((L.year || {}).doLabel || "") + "</b><br>" +
-        t.do.map((x) => "· " + esc(x)).join("<br>") + "</span></div>" +
-        '<div class="pro-tip" style="margin-top:7px;background:rgba(232,118,95,.09);border-color:rgba(232,118,95,.26);color:#f0b6a6"><span class="ti">⚠️</span><span><b>' + esc((L.year || {}).avoidLabel || "") + "</b><br>" +
-        esc(F((L.year || {}).avoidFoot, { avoid: t.avoid })) + "</span></div>" +
-        "</div>";
-    }).join("");
-
-    const fieldBlocks = ["money", "work", "love", "health"].map((k) => {
-      const f = A.fields[k];
-      return '<div class="pro-card">' +
-        "<h4><span class=\"ico\">" + f.ico + "</span>" + esc(f.title) + " · " + esc(f.head) + "</h4>" +
-        '<div class="pro-meter"><span>' + esc((L.fieldSec || {}).meter || "") + '</span><div class="bar"><i data-w="' + f.score + '"></i></div><em>' + f.score + "</em></div>" +
-        '<p style="margin-top:11px">' + f.p1 + "</p>" +
-        "<p>" + f.p2 + "</p>" +
-        '<div class="pro-tip"><span class="ti">👉</span><span>' + esc(f.act) + "</span></div>" +
-        "</div>";
-    }).join("");
-
-    const RL = (L.remedySec || {}).labels || {};
-    const remedyHTML =
-      '<div class="pro-remedy">' +
-      "<div><b>" + esc(RL.color) + '</b><span><i class="swatch" style="background:' + R.hex + '"></i>' + esc(R.color) + "</span></div>" +
-      "<div><b>" + esc(RL.dir) + "</b><span>" + esc(R.dir) + "</span></div>" +
-      "<div><b>" + esc(RL.nums) + "</b><span>" + esc(R.nums) + "</span></div>" +
-      "<div><b>" + esc(RL.time) + "</b><span>" + esc(R.time) + "</span></div>" +
-      "<div><b>" + esc(RL.season) + "</b><span>" + esc(R.season) + "</span></div>" +
-      "<div><b>" + esc(RL.food) + '</b><span style="font-size:11.5px">' + esc(R.food) + "</span></div>" +
-      '<div style="grid-column:1/-1"><b>' + esc(RL.place) + '</b><span style="font-size:12px">' + esc(R.place) + " · " + esc(R.item) + "</span></div>" +
-      "</div>";
-
-    return "" +
-      '<div class="pro-card">' +
-      "<h4><span class=\"ico\">🀄</span>" + esc(name ? F(CH.titleName, { name }) : CH.titlePlain) + "</h4>" +
-      chartHTML(A) +
-      chartTagsHTML(A) +
-      '<p style="margin-top:11px">' + F(CH.lead, {
-        gan: A.dayGan, el: eln(A.dayEl), support: A.support,
-        phrase: (CH.phrase || {})[A.strength], body: (CH.body || {})[A.strength],
-        yong: elfull(A.yongEl), hui: elfull(A.huiEl)
-      }) + "</p>" +
-      "</div>" +
-
-      '<div class="pro-card">' +
-      "<h4><span class=\"ico\">🪵</span>" + esc(F(D2.dayTitle || "", { gan: A.dayGan + "(" + eln(A.dayEl) + ")" })) + "</h4>" +
-      '<p class="pro-sub" style="margin:2px 0 10px">' + esc(DG.title || "") + "</p>" +
-      '<div class="pro-tip"><span class="ti">🧭</span><span><b>' + esc(D2.dayCoreLabel || "") + "</b><br>" + esc(DG.core || "") + "</span></div>" +
-      '<div class="pro-tip" style="margin-top:7px"><span class="ti">🌑</span><span><b>' + esc(D2.dayShadowLabel || "") + "</b><br>" + esc(DG.shadow || "") + "</span></div>" +
-      '<div class="pro-tip" style="margin-top:7px"><span class="ti">💼</span><span><b>' + esc(D2.dayWorkLabel || "") + "</b><br>" + esc(DG.work || "") + "</span></div>" +
-      '<div class="pro-tip" style="margin-top:7px"><span class="ti">💗</span><span><b>' + esc(D2.dayLoveLabel || "") + "</b><br>" + esc(DG.love || "") + "</span></div>" +
-      '<p style="margin-top:11px">' + esc(F(D2.dayStrength || "", { strength: ((L.tags || {}).strengthLabel || {})[A.strength] || A.strength, lead: SG.lead || "" })) + "</p>" +
-      "</div>" +
-
-      '<div class="pro-card">' +
-      "<h4><span class=\"ico\">🪐</span>" + esc(D2.sibgTitle || "") + "</h4>" +
-      '<p class="pro-lead">' + esc(F(D2.sibgLead || "", { top: grpName(topGrp) })) + "</p>" +
-      '<div class="tagline" style="margin-top:0;margin-bottom:10px">' + (A.tgList || []).slice(0, 6).map(function (tg) {
-        return "<span>" + esc(tgName(tg)) + " " + (A.tgCount[tg] || 0) + esc(D2.countUnit || "") + "</span>";
-      }).join("") + "</div>" +
-      '<div class="pro-tip"><span class="ti">🔺</span><span><b>' + esc(F(D2.sibgTop || "", { grp: grpName(topGrp) })) + "</b><br>" + esc(F(D2.sibgStrong || "", { text: topGrpDef.when || "" })) + "</span></div>" +
-      '<div class="pro-tip" style="margin-top:7px"><span class="ti">🔻</span><span>' + esc(F(D2.sibgLack || "", { text: topGrpDef.lack || "" })) + "</span></div>" +
-      '<div class="pro-tip" style="margin-top:7px"><span class="ti">🧭</span><span>' + esc(F(D2.sibgWork || "", { text: topGrpDef.work || "" })) + "</span></div>" +
-      '<h4 style="margin-top:15px"><span class="ico\">🔤</span>' + esc(D2.tgLead || "") + "</h4>" +
-      '<ul class="pro-signal" style="margin-top:8px">' + (A.tgList || []).slice(0, 3).map(function (tg) {
-        return '<li><span>·</span><span><b>' + esc(tgName(tg)) + "</b> — " + esc(TGL[tg] || "") + "</span></li>";
-      }).join("") + "</ul>" +
-      "</div>" +
-
-      '<div class="pro-card">' +
-      "<h4><span class=\"ico\">🌿</span>" + esc((L.balance || {}).title || "") + "</h4>" +
-      elBarsHTML(A) +
-      '<p style="margin-top:12px">' + F((L.balance || {}).p, {
-        strong: eln(A.strongest), sp: A.pct[A.strongest] || 0,
-        weak: eln(A.weakest), wp: A.pct[A.weakest] || 0,
-        gi: A.giEl === A.dayEl ? F((L.balance || {}).giDayGan, { gi: elfull(A.giEl) })
-          : (A.pct[A.giEl] || 0) >= 35 ? F((L.balance || {}).giStrong, { gi: elfull(A.giEl) })
-            : (L.balance || {}).giOk,
-        weakFull: elfull(A.weakest), yongFull: elfull(A.yongEl)
-      }) + "</p>" +
-      (WK[A.weakest] ? '<div class="pro-tip" style="margin-top:10px"><span class="ti">🫧</span><span>' + esc(F(D2.weakLead || "", { el: elfull(A.weakest), pct: A.pct[A.weakest] || 0, text: WK[A.weakest] })) + "</span></div>" : "") +
-      "</div>" +
-
-      '<div class="pro-card">' +
-      "<h4><span class=\"ico\">🔑</span>" + esc(D2.yongDeepTitle || "") + "</h4>" +
-      "<p>" + esc(F(D2.yongDeepLead || "", { yong: elfull(A.yongEl), hui: elfull(A.huiEl), gi: elfull(A.giEl) })) + "</p>" +
-      '<div class="pro-tip"><span class="ti">🔑</span><span>' + esc(F(D2.yongHit || "", { yong: elfull(A.yongEl) })) + "</span></div>" +
-      '<div class="pro-tip" style="margin-top:7px"><span class="ti">🤝</span><span>' + esc(F(D2.huiHit || "", { hui: elfull(A.huiEl) })) + "</span></div>" +
-      '<div class="pro-tip" style="margin-top:7px;background:rgba(232,118,95,.09);border-color:rgba(232,118,95,.26);color:#f0b6a6"><span class="ti">⚠️</span><span>' + esc(F(D2.giHit || "", { gi: elfull(A.giEl) })) + "</span></div>" +
-      (R.avoid ? '<div class="pro-tip" style="margin-top:7px"><span class="ti">🚫</span><span>' + esc(F(D2.giManage || "", { avoid: R.avoid })) + "</span></div>" : "") +
-      "</div>" +
-
-      '<div class="pro-sec"><div class="pro-sec-title">' + esc((L.dayunSec || {}).title || "") + "</div>" +
-      '<div class="pro-card">' +
-      "<h4><span class=\"ico\">🕰</span>" + esc((L.dayunSec || {}).head || "") + "</h4>" +
-      dayunRailHTML(A) +
-      '<p style="margin-top:8px">' +
-      (A.yun.startAge ? F((L.dayun || {}).start, { age: A.yun.startAge }) : "") +
-      (cur ? F((L.dayun || {}).now, { gz: cur.gz, y1: cur.startYear, y2: cur.endYear }) : "") +
-      esc((L.dayun || {}).scoreNote || "") + "</p>" +
-      "</div>" +
-      (cur
-        ? '<div class="pro-card"><h4><span class="ico">📍</span>' + esc(F((L.dayun || {}).nowHead, { y1: cur.startYear, y2: cur.endYear, gz: cur.gz })) + "</h4>" +
-        "<p>" + dayunParagraph(A, cur).p1 + "</p>" +
-        "<p>" + dayunParagraph(A, cur).p2 + "</p>" +
-        "<p>" + dayunParagraph(A, cur).p3 + "</p></div>"
-        : "") +
-      (next && next !== cur
-        ? '<div class="pro-card"><h4><span class="ico">➡️</span>' + esc(F((L.dayun || {}).nextHead, { y1: next.startYear, y2: next.endYear, gz: next.gz })) + "</h4>" +
-        "<p>" + dayunParagraph(A, next).p1 + "</p>" +
-        "<p>" + dayunParagraph(A, next).p3 + "</p></div>"
-        : "") +
-      '<div id="dayun-all" class="hidden">' + dayunDetail + "</div>" +
-      '<button class="pro-linkbtn" type="button" data-pro-toggle="dayun-all" data-label-open="' + esc((L.dayun || {}).toggleOpen) + '" data-label-close="' + esc((L.dayun || {}).toggleClose) + '" style="margin:2px 2px 0">' + esc((L.dayun || {}).toggleOpen) + "</button>" +
-      "</div>" +
-
-      '<div class="pro-sec"><div class="pro-sec-title">' + esc((A.years.length >= 3 && D2.yearSec3) ? F(D2.yearSec3, { y1: nowD ? nowD.y : "", y2: nextD ? nextD.y : "", y3: A.years[2].y }) : F((L.yearSec || {}).title, { y1: nowD ? nowD.y : "", y2: nextD ? nextD.y : "" })) + "</div>" +
-      A.years.map((yr) => yearCardHTML(yr)).join("") +
-      yearBlocks +
-      "</div>" +
-
-      '<div class="pro-sec"><div class="pro-sec-title">' + esc((L.fieldSec || {}).title || "") + "</div>" + fieldBlocks + "</div>" +
-
-      '<div class="pro-sec"><div class="pro-sec-title">' + esc(D2.strengthTitle || "") + "</div>" +
-      '<div class="pro-card">' +
-      "<h4><span class=\"ico\">🧬</span>" + esc(SG.title || "") + "</h4>" +
-      "<p>" + esc(SG.lead || "") + "</p>" +
-      '<p class="pro-lead" style="margin-top:10px">' + esc(D2.strengthActs || "") + "</p>" +
-      '<ul class="pro-steps">' + (SG.acts || []).map((a) => "<li>" + esc(a) + "</li>").join("") + "</ul>" +
-      '<div class="pro-tip" style="margin-top:11px;background:rgba(232,118,95,.09);border-color:rgba(232,118,95,.26);color:#f0b6a6"><span class="ti">⚠️</span><span>' + esc(F(D2.strengthAvoid || "", { avoid: SG.avoid || "" })) + "</span></div>" +
-      "</div></div>" +
-
-      '<div class="pro-sec"><div class="pro-sec-title">' + esc(F((L.remedySec || {}).title, { el: elfull(A.yongEl) })) + "</div>" +
-      '<div class="pro-card">' +
-      "<h4><span class=\"ico\">🍀</span>" + esc(F((L.remedySec || {}).head, { el: elfull(A.yongEl) })) + "</h4>" +
-      "<p>" + esc(F((L.remedySec || {}).intro, { el: elfull(A.yongEl) })) + "</p>" +
-      remedyHTML +
-      '<ul class="pro-steps" style="margin-top:4px">' +
-      (R.act || []).map((a) => "<li>" + esc(a) + "</li>").join("") +
-      "</ul>" +
-      '<div class="pro-tip"><span class="ti">🚫</span><span>' + esc(F((L.remedySec || {}).avoidTip, { avoid: R.avoid, gi: elfull(A.giEl) })) + "</span></div>" +
-      "</div></div>" +
-
-      '<p class="pro-fineprint">' + esc(L.fineprintSaju || "") + "</p>";
-  }
-
-  function sajuPreviewHTML(s, A) {
-    // 잠금 상태에서 보여줄 블러 미리보기 (원국 + 대운 일부)
-    const L = PR();
-    const CH = L.chart || {};
-    const cur = A.yun.nowIndex >= 0 ? A.yun.list[A.yun.nowIndex] : null;
-    return '<div class="pro-blur"><div class="pro-blur-in">' +
-      '<h4 style="margin:0 0 10px;font-size:13px;font-weight:800">🀄 ' + esc(s.name ? F(CH.titleName, { name: s.name }) : CH.titlePlain) + "</h4>" +
-      chartHTML(A) + chartTagsHTML(A) +
-      '<h4 style="margin:14px 0 8px;font-size:13px;font-weight:800">🕰 ' + esc((L.dayunSec || {}).head || "") + "</h4>" +
-      dayunRailHTML(A) +
-      (cur ? '<p style="margin-top:10px;font-size:12.5px">' + dayunParagraph(A, cur).p1 + "</p>" : "") +
-      '</div><span class="pro-blur-tag">' + esc((L.lock || {}).previewTagSaju) + "</span></div>";
   }
 
   /* 앱 단독 24시간 이용권 배지 (다른 앱의 잠금은 열지 않는다) */
@@ -938,14 +280,6 @@
   function proHeader(kind) {
     const L = PR();
     return '<div class="pro-hd"><h2><span class="spark">✦</span>' + esc(kind === "saju" ? L.titleSaju : L.titleTarot) + '</h2><span class="pro-badge">' + esc(L.badge || "PRO") + "</span></div>";
-  }
-
-  function sajuProHTML(s) {
-    const A = analyzeSaju(s);
-    return proHeader("saju") +
-      (isUnlocked()
-        ? openBarHTML() + '<div class="pro-wrap">' + deepSajuHTML(s, A) + "</div>"
-        : lockHTML("saju", sajuPreviewHTML(s, A)));
   }
 
   /* =========================================================
@@ -1315,24 +649,6 @@
     });
   }
 
-  function attachSaju(s) {
-    if (!s) return;
-    state.saju = s;
-    const host = document.getElementById("saju-result");
-    if (!host) return;
-    let box = document.getElementById("saju-pro");
-    if (!box) {
-      box = document.createElement("div");
-      box.id = "saju-pro";
-      host.appendChild(box);
-    }
-    box.innerHTML = sajuProHTML(s);
-    bindPro(box, "saju");
-    if (!isUnlocked()) mountPay("saju");
-    animateMeters(box);
-    sync();
-  }
-
   function attachTarot(cards, scores, keepExtra) {
     if (!cards || !cards.length) return;
     const reuse = (keepExtra || (state.tarot && state.tarot.cards === cards)) && state.tarot && state.tarot.extra;
@@ -1354,7 +670,6 @@
   }
 
   function rerender() {
-    if (state.saju) attachSaju(state.saju);
     if (state.tarot) attachTarot(state.tarot.cards, state.tarot.scores, true);
   }
 
@@ -1391,10 +706,10 @@
       dodoSecure: "결제는 Dodo Payments에서 안전하게 처리되고, 카드 정보는 이 사이트에 저장되지 않아요.",
       payTitleD: "Dodo Payments로 결제하고 심화 리포트 바로 열기",
       paySubD: "24시간 이용권 · 카드·카카오페이·네이버페이·페이코로 결제하면 이 리포트가 바로 열려요",
-      lockFootD: "Dodo Payments에서 카드·카카오페이·네이버페이·페이코로 1회 결제하면 24시간 동안 이 브라우저에서 타로 & 사주 심화 리포트가 열려요. 주문 ID는 화면과 이 브라우저에 남아 결제 확인에 쓸 수 있어요.",
+      lockFootD: "Dodo Payments에서 카드·카카오페이·네이버페이·페이코로 1회 결제하면 24시간 동안 이 브라우저에서 타로 심화 리포트가 열려요. 주문 ID는 화면과 이 브라우저에 남아 결제 확인에 쓸 수 있어요.",
       openBarD: "심화 리포트 열림 · Dodo Payments 결제",
-      lockFoot: "PayPal 계정이나 카드로 1회 결제하면 24시간 동안 이 브라우저에서 타로 & 사주 심화 리포트가 열려요. 주문 ID는 화면과 이 브라우저에 남아 결제 확인에 쓸 수 있어요.",
-      lockFootP: "페이앱에서 카드·계좌이체 등으로 1회 결제하면 24시간 동안 이 브라우저에서 타로 & 사주 심화 리포트가 열려요. 주문 ID는 화면과 이 브라우저에 남아 결제 확인에 쓸 수 있어요.",
+      lockFoot: "PayPal 계정이나 카드로 1회 결제하면 24시간 동안 이 브라우저에서 타로 심화 리포트가 열려요. 주문 ID는 화면과 이 브라우저에 남아 결제 확인에 쓸 수 있어요.",
+      lockFootP: "페이앱에서 카드·계좌이체 등으로 1회 결제하면 24시간 동안 이 브라우저에서 타로 심화 리포트가 열려요. 주문 ID는 화면과 이 브라우저에 남아 결제 확인에 쓸 수 있어요.",
       expired: "이용 기간(24시간)이 끝나 잠금 상태로 돌아갔어요. 다시 결제하면 바로 열려요.",
       openBar: "심화 리포트 열림 · PayPal 결제",
       openBarP: "심화 리포트 열림 · 페이앱 결제",
@@ -1404,10 +719,10 @@
       copied: "주문 ID를 복사했어요",
       passBadge: "ceptall 24시간 심화 리포트",
       passSub: "24시간 · 이 앱 전용 이용권",
-      passLine: "결제 1회로 <b>타로 & 사주 심화 리포트</b>가 24시간 동안 열려요.",
+      passLine: "결제 1회로 <b>타로 심화 리포트</b>가 24시간 동안 열려요.",
       appMbti: "MBTI 심화",
       appIdeal: "이상형 도감 심화",
-      appTarot: "타로 & 사주 심화",
+      appTarot: "타로 심화",
       featsHead: "결제 즉시 열리는 것",
       priceSmall: "24시간 이용권",
       valueNote: "커피 한 잔보다 저렴한 24시간",
@@ -1458,10 +773,10 @@
       dodoSecure: "Payment is processed securely by Dodo Payments. Card details are never stored on this site.",
       payTitleD: "Pay with Dodo Payments and unlock this deep report",
       paySubD: "24-hour pass · pay by card, Kakao Pay, Naver Pay or PAYCO and this deep report unlocks right away",
-      lockFootD: "A single payment with Dodo Payments (card, Kakao Pay, Naver Pay or PAYCO) opens the Tarot & Saju deep report in this browser for 24 hours. Your order ID stays on this screen and in this browser for payment support.",
+      lockFootD: "A single payment with Dodo Payments (card, Kakao Pay, Naver Pay or PAYCO) opens the Tarot deep report in this browser for 24 hours. Your order ID stays on this screen and in this browser for payment support.",
       openBarD: "Deep report unlocked · Dodo Payments",
-      lockFoot: "One payment with PayPal or a card opens the Tarot & Saju deep report in this browser for 24 hours. Your order ID stays on screen and in this browser so you can check the payment.",
-      lockFootP: "One payment with PayApp (card, bank transfer and other PayApp methods) opens the Tarot & Saju deep report in this browser for 24 hours. Your order ID stays on screen and in this browser so you can check the payment.",
+      lockFoot: "One payment with PayPal or a card opens the Tarot deep report in this browser for 24 hours. Your order ID stays on screen and in this browser so you can check the payment.",
+      lockFootP: "One payment with PayApp (card, bank transfer and other PayApp methods) opens the Tarot deep report in this browser for 24 hours. Your order ID stays on screen and in this browser so you can check the payment.",
       expired: "Your 24-hour pass has ended and the report is locked again. Pay again to reopen it.",
       openBar: "Deep report open · paid with PayPal",
       openBarP: "Deep report open · paid with PayApp",
@@ -1471,10 +786,10 @@
       copied: "Order ID copied",
       passBadge: "ceptall 24-hour deep report",
       passSub: "24 hours · this app only",
-      passLine: "One payment opens the <b>Tarot & Saju deep report</b> for 24 hours.",
+      passLine: "One payment opens the <b>Tarot deep report</b> for 24 hours.",
       appMbti: "MBTI deep",
       appIdeal: "Ideal Type deep",
-      appTarot: "Tarot & Saju deep",
+      appTarot: "Tarot deep",
       featsHead: "Opens the moment you pay",
       priceSmall: "24-hour pass",
       valueNote: "Less than one coffee for 24 hours",
@@ -1525,10 +840,10 @@
       dodoSecure: "決済はDodo Paymentsで安全に処理され、カード情報がこのサイトに保存されることはありません。",
       payTitleD: "Dodo Paymentsで決済して深掘りレポートをすぐに開く",
       paySubD: "24時間利用券 · カード・Kakao Pay・Naver Pay・PAYCOで決済するとこのレポートがすぐに開きます",
-      lockFootD: "Dodo Paymentsでカード・Kakao Pay・Naver Pay・PAYCOを使って1回決済すると、24時間このブラウザでタロット＆四柱の深掘りレポートが開きます。注文IDは画面とこのブラウザに残り、決済確認に使えます。",
+      lockFootD: "Dodo Paymentsでカード・Kakao Pay・Naver Pay・PAYCOを使って1回決済すると、24時間このブラウザでタロットの深掘りレポートが開きます。注文IDは画面とこのブラウザに残り、決済確認に使えます。",
       openBarD: "深読みレポート解放 · Dodo Payments決済",
-      lockFoot: "PayPalアカウントまたはカードで1回支払うと、24時間このブラウザでタロット＆四柱の深掘りレポートが開きます。注文IDは画面とこのブラウザに残るので、決済確認に使えます。",
-      lockFootP: "PayAppでカード・銀行振込などを使って1回決済すると、24時間このブラウザでタロット＆四柱の深掘りレポートが開きます。注文IDは画面とこのブラウザに残るので、決済確認に使えます。",
+      lockFoot: "PayPalアカウントまたはカードで1回支払うと、24時間このブラウザでタロットの深掘りレポートが開きます。注文IDは画面とこのブラウザに残るので、決済確認に使えます。",
+      lockFootP: "PayAppでカード・銀行振込などを使って1回決済すると、24時間このブラウザでタロットの深掘りレポートが開きます。注文IDは画面とこのブラウザに残るので、決済確認に使えます。",
       expired: "利用期間（24時間）が終わり、再びロックされました。もう一度支払うとすぐに開きます。",
       openBar: "深掘りレポート表示中 · PayPal決済",
       openBarP: "深掘りレポート表示中 · PayApp決済",
@@ -1538,10 +853,10 @@
       copied: "注文IDをコピーしました",
       passBadge: "ceptall 24時間 深掘りレポート",
       passSub: "24時間 · このアプリ専用",
-      passLine: "1回の決済で<b>タロット＆四柱の深掘りレポート</b>が24時間開きます。",
+      passLine: "1回の決済で<b>タロットの深掘りレポート</b>が24時間開きます。",
       appMbti: "MBTI深掘り",
       appIdeal: "理想のタイプ深掘り",
-      appTarot: "タロット＆四柱深掘り",
+      appTarot: "タロット深掘り",
       featsHead: "決済するとすぐに開く内容",
       priceSmall: "24時間利用券",
       valueNote: "コーヒー1杯より安い24時間",
@@ -1592,10 +907,10 @@
       dodoSecure: "Dodo Payments procesa el pago de forma segura. Los datos de tu tarjeta no se guardan en este sitio.",
       payTitleD: "Paga con Dodo Payments y abre este informe profundo al instante",
       paySubD: "Pase de 24 horas · paga con tarjeta, Kakao Pay, Naver Pay o PAYCO y este informe profundo se abre al momento",
-      lockFootD: "Un solo pago con Dodo Payments (tarjeta, Kakao Pay, Naver Pay o PAYCO) abre el informe profundo de Tarot y Saju en este navegador durante 24 horas. El ID de pedido queda en esta pantalla y en este navegador para consultas de pago.",
+      lockFootD: "Un solo pago con Dodo Payments (tarjeta, Kakao Pay, Naver Pay o PAYCO) abre el informe profundo de tarot en este navegador durante 24 horas. El ID de pedido queda en esta pantalla y en este navegador para consultas de pago.",
       openBarD: "Informe profundo abierto · Dodo Payments",
-      lockFoot: "Con un solo pago por PayPal o tarjeta se abre en este navegador el informe profundo de Tarot y Saju durante 24 horas. El ID de pedido queda en pantalla y en este navegador para que puedas comprobar el pago.",
-      lockFootP: "Con un solo pago por PayApp (tarjeta, transferencia y otros métodos de PayApp) se abre en este navegador el informe profundo de Tarot y Saju durante 24 horas. El ID de pedido queda en pantalla y en este navegador para que puedas comprobar el pago.",
+      lockFoot: "Con un solo pago por PayPal o tarjeta se abre en este navegador el informe profundo de tarot durante 24 horas. El ID de pedido queda en pantalla y en este navegador para que puedas comprobar el pago.",
+      lockFootP: "Con un solo pago por PayApp (tarjeta, transferencia y otros métodos de PayApp) se abre en este navegador el informe profundo de tarot durante 24 horas. El ID de pedido queda en pantalla y en este navegador para que puedas comprobar el pago.",
       expired: "Tu pase de 24 horas ha terminado y el informe está bloqueado otra vez. Paga de nuevo para reabrirlo.",
       openBar: "Informe profundo abierto · pagado con PayPal",
       openBarP: "Informe profundo abierto · pagado con PayApp",
@@ -1605,10 +920,10 @@
       copied: "ID de pedido copiado",
       passBadge: "Informe profundo de 24 horas · ceptall",
       passSub: "24 horas · solo esta app",
-      passLine: "Un solo pago abre el <b>informe profundo de Tarot y Saju</b> durante 24 horas.",
+      passLine: "Un solo pago abre el <b>informe profundo de tarot</b> durante 24 horas.",
       appMbti: "MBTI profundo",
       appIdeal: "Tipo ideal profundo",
-      appTarot: "Tarot y Saju profundo",
+      appTarot: "Tarot profundo",
       featsHead: "Se abre en cuanto pagas",
       priceSmall: "Pase de 24 horas",
       valueNote: "Menos que un café por un día",
@@ -1659,10 +974,10 @@
       dodoSecure: "付款由 Dodo Payments 安全处理，银行卡信息不会保存在本站。",
       payTitleD: "使用 Dodo Payments 付款，立即解锁这份深度报告",
       paySubD: "24 小时访问券 · 使用银行卡、Kakao Pay、Naver Pay 或 PAYCO 付款后，这份报告立即解锁",
-      lockFootD: "在 Dodo Payments 使用银行卡、Kakao Pay、Naver Pay 或 PAYCO 付款一次，即可在此浏览器中解锁 塔罗与四柱深度报告 24 小时。订单 ID 会保留在页面和此浏览器中，用于付款确认。",
+      lockFootD: "在 Dodo Payments 使用银行卡、Kakao Pay、Naver Pay 或 PAYCO 付款一次，即可在此浏览器中解锁 塔罗深度报告 24 小时。订单 ID 会保留在页面和此浏览器中，用于付款确认。",
       openBarD: "深度报告已解锁 · Dodo Payments 付款",
-      lockFoot: "用 PayPal 账户或银行卡付款一次，24 小时内 塔罗与四柱深度报告 将在此浏览器中打开。订单号会显示在页面上并保存在此浏览器中，便于核对付款。",
-      lockFootP: "用 PayApp（银行卡、银行转账等 PayApp 付款方式）付款一次，24 小时内 塔罗与四柱深度报告 将在此浏览器中打开。订单号会显示在页面上并保存在此浏览器中，便于核对付款。",
+      lockFoot: "用 PayPal 账户或银行卡付款一次，24 小时内 塔罗深度报告 将在此浏览器中打开。订单号会显示在页面上并保存在此浏览器中，便于核对付款。",
+      lockFootP: "用 PayApp（银行卡、银行转账等 PayApp 付款方式）付款一次，24 小时内 塔罗深度报告 将在此浏览器中打开。订单号会显示在页面上并保存在此浏览器中，便于核对付款。",
       expired: "24 小时访问期已结束，报告重新上锁。再次付款即可打开。",
       openBar: "深度报告已打开 · PayPal 付款",
       openBarP: "深度报告已打开 · PayApp 付款",
@@ -1672,10 +987,10 @@
       copied: "订单号已复制",
       passBadge: "ceptall 24 小时深度报告",
       passSub: "24 小时 · 仅限本应用",
-      passLine: "一次付款即可在 24 小时内打开<b>塔罗与四柱深度报告</b>。",
+      passLine: "一次付款即可在 24 小时内打开<b>塔罗深度报告</b>。",
       appMbti: "MBTI 深读",
       appIdeal: "理想型图鉴深读",
-      appTarot: "塔罗 · 四柱深读",
+      appTarot: "塔罗深读",
       featsHead: "付款后立即打开",
       priceSmall: "24 小时访问券",
       valueNote: "24 小时不到一杯咖啡的价格",
@@ -2203,7 +1518,7 @@
     if (bindStorageSync._bound) return;
     bindStorageSync._bound = true;
     window.addEventListener("storage", function (e) {
-      if (!e || (e.key !== CONFIG.storageKey && e.key !== CONFIG.legacyStorageKey)) return;
+      if (!e || (e.key !== CONFIG.storageKey && legacyKeys().indexOf(e.key) < 0)) return;
       const had = isUnlocked();
       state.purch = loadPurchase();
       if (state.purch) {
@@ -2211,10 +1526,10 @@
         if (exp !== null && exp <= Date.now()) { state.purch = null; state.expired = true; }
       }
       if (!had && isUnlocked()) {
-        if (state.saju || state.tarot) rerender();
+        if (state.tarot) rerender();
         toast(pt("opened"));
       } else {
-        if (state.saju || state.tarot) rerender();
+        if (state.tarot) rerender();
       }
     });
   }
@@ -2417,7 +1732,7 @@
     }
 
     // 결과 화면이 이미 그려진 뒤에 저장된 이용권을 읽은 경우 — 잠금→열림(또는 만료 안내)으로 다시 그린다
-    if ((isUnlocked() || state.expired) && (state.saju || state.tarot)) rerender();
+    if ((isUnlocked() || state.expired) && state.tarot) rerender();
 
     // ?preview=pro 안내
     if (state.preview) {
@@ -2427,7 +1742,6 @@
 
   /* 공개 API */
   window.Pro = {
-    attachSaju: attachSaju,
     attachTarot: attachTarot,
     isUnlocked: isUnlocked,
     config: CONFIG,

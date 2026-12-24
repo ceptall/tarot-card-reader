@@ -54,6 +54,87 @@
   }
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
+  /* ---------- 마지막 결과 저장 (결제 복귀·새로고침 뒤 결과 복원) ----------
+     · WP 셸에서 돌아오거나 새로고침하면 iframe 주소에 결과 파라미터가 빠져 결과 화면이 사라진다.
+     · 결과를 그릴 때마다 마지막 결과를 저장해 두고, 결제 복귀 직후이거나 이 앱의
+       24시간 이용권이 열려 있을 때만 되살린다. */
+  const LAB_STATE_KEY = "ceptall_lab_state_tarot_v1";
+  const LAB_STATE_TTL = 24 * 3600 * 1000;
+  function labClearState() { try { localStorage.removeItem(LAB_STATE_KEY); } catch (e) {} }
+  function labRestoreAllowed() {
+    try {
+      const q = new URLSearchParams(location.search);
+      if (q.get("payapp_order") && q.get("payapp_token")) return true;
+      const cfg = window.PAYPAL_CONFIG || {};
+      if (sessionStorage.getItem("ceptall_payapp_pending_" + (cfg.appId || "tarot"))) return true;
+      const keys = [cfg.storageKey, cfg.legacyStorageKey];
+      for (let i = 0; i < keys.length; i++) {
+        if (!keys[i]) continue;
+        try {
+          const r = JSON.parse(localStorage.getItem(keys[i]) || "null");
+          if (!r || !r.orderId) continue;
+          const exp = r.expiresAt ? Date.parse(r.expiresAt) : NaN;
+          if (isNaN(exp) || exp > Date.now()) return true;
+        } catch (e) {}
+      }
+    } catch (e) {}
+    return false;
+  }
+  function labSaveState(st) {
+    try { localStorage.setItem(LAB_STATE_KEY, JSON.stringify(Object.assign({ at: Date.now() }, st))); } catch (e) {}
+  }
+  function setSeg(sel, attr, val) {
+    $$(sel + " button").forEach(function (b) { b.classList.toggle("on", b.dataset[attr] === val); });
+  }
+  function restoreSaved() {
+    if (!labRestoreAllowed()) return false;
+    let st;
+    try { st = JSON.parse(localStorage.getItem(LAB_STATE_KEY) || "null"); } catch (e) { return false; }
+    if (!st || !st.tab) return false;
+    if (st.at && Date.now() - st.at > LAB_STATE_TTL) return false;
+    if (st.tab === "saju") {
+      if (!st.y || !st.m || !st.d) return false;
+      switchTab("saju");
+      setSeg("#cal-seg", "cal", st.cal === "lunar" ? "lunar" : "solar");
+      const leapWrap = $("#leap-wrap");
+      if (leapWrap) leapWrap.style.display = st.cal === "lunar" ? "block" : "none";
+      const chk = $("#chk-leap"); if (chk) chk.checked = !!st.leap;
+      const y = $("#sel-year"), m = $("#sel-month"), d = $("#sel-day"), h = $("#sel-hour");
+      if (y) y.value = String(st.y);
+      if (m) m.value = String(st.m);
+      fillDays();
+      if (d) d.value = String(Math.min(st.d, d.options.length || st.d));
+      if (h && st.hour != null) h.value = String(st.hour);
+      setSeg("#gender-seg", "gender", st.gender === 0 ? "f" : "m");
+      if ($("#inp-name")) $("#inp-name").value = st.name || "";
+      renderSaju(true);
+      return true;
+    }
+    if (st.tab === "tarot" && Array.isArray(st.cards) && st.cards.length) {
+      const picked = [];
+      st.cards.forEach(function (c) {
+        const card = (window.CARDS || []).find(function (x) { return x.id === c.id; });
+        if (card) picked.push({ card: card, rev: !!c.rev });
+      });
+      if (!picked.length) return false;
+      switchTab("tarot");
+      renderSlots();
+      tarot.cards = picked;
+      tarot.done = true;
+      picked.forEach(function (p, i) {
+        const el = $(`[data-front="${i}"]`);
+        if (el) el.innerHTML = CardArt.cardFace(Object.assign({}, p.card, { name: cardText(p).name, rev: p.rev }));
+        const slot = $$("#spread-row .card-slot")[i];
+        if (slot) { slot.classList.remove("unknown"); slot.classList.add("flipped"); }
+      });
+      const db = $("#draw-btn");
+      if (db) db.textContent = T("ui.tBtnAgain");
+      renderTarotResult();
+      return true;
+    }
+    return false;
+  }
+
   /* ---------- 카드 문구 헬퍼 ---------- */
   function cardText(c) { return I.card(c.card) || {}; }
   function sideText(c) {
@@ -154,6 +235,7 @@
 
   function renderTarotResult() {
     if (!tarot.cards.length) return;
+    labSaveState({ tab: "tarot", cards: tarot.cards.map(function (c) { return { id: c.card.id, rev: !!c.rev }; }) });
     const L = P();
     const TA = L.tarot;
     const list = tarot.cards;
@@ -435,6 +517,7 @@
     const name = ($("#inp-name").value || "").trim();
     s.name = name;
     saju.last = s;
+    labSaveState({ tab: "saju", name: name, y: s.y, m: s.m, d: s.d, hour: String($("#sel-hour").value), cal: s.cal, leap: !!s.leap, gender: s.gender });
     const p = s.pillars;
     const pillarHtml = p
       .map(
@@ -628,9 +711,12 @@
     if (qs.get("preview") === "pro" && qs.get("demo") !== "0") {
       renderSaju(true);
       drawCards(true);
+    } else if (tab === "saju") {
+      switchTab("saju");
+    } else if (!tab) {
+      /* 결제 복귀·새로고침 뒤 마지막 결과(사주 입력값·뽑은 카드) 복원 */
+      restoreSaved();
     }
-
-    if (tab === "saju") switchTab("saju");
 
     I.onChange(onLangChange);
   }
